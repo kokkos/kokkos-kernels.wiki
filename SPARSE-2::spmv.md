@@ -4,7 +4,10 @@ Header File: `KokkosSparse_spmv.hpp`
 
 Usage: `KokkosSparse::spmv(mode,alpha,A,x,beta,y);`
 
-Computes the product for matrix `A` and vector `x(:)` or each `x(:,j)` the absolute value, and assigns it to `y(:)` or `y(:,j)` respectively.
+Computes the product for matrix `A` and vector `x(:)` or each `x(:,j)` the absolute value, and assigns it to `y(:)` or `y(:,j)` respectively (assuming alpha == 1.0 and beta == 0.0)
+
+In general, computes 
+```y = beta*y + alpha*Op(A)*x```
 
 ## Interface
 
