@@ -3,5 +3,6 @@
 This section contains links to pages documenting how to compile and install
 KokkosKernels.
 
-## **[[Compiling|Compiling]]**
+## **[[Building|Building]]**
+## **[[Using|Using]]**
 

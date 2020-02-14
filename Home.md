@@ -22,8 +22,8 @@ Note: The Wiki is a work in progress.
 ```
 ## **[[Using KokkosKernels|UsingKokkosKernels]]**
 
-This section explains how to compile and install KokkosKernels, and possible
-ways of integrating it into your project. 
+This section explains how to buiild and install KokkosKernels and integrate it
+into your project.
 
 ## **[[API Reference|APIReference]]**
 
@@ -69,9 +69,13 @@ KokkosKernels is licensed under standard 3-clause BSD terms of use. For specific
 
 # New Developers
 
-## Compiling and Testing KokkosKernels
+## Building and Testing KokkosKernels
 
-See instructions on the **[[Compiling|Compiling]]** page.
+See instructions on the **[[Building|Building]]** page.
+
+## Using KokkosKernels Downstream
+
+See instructions on the **[[Using|Using]]** page.
 
 ## Scripted Testing
 

@@ -1,8 +1,7 @@
 # **[[Home|Home]]:**
 # **[[Using KokkosKernels|UsingKokkosKernels]]**
-* ## **[[Compiling|Compiling]]**
-* ## **[[Installing|Installation]]**
-* ## **[[Integration|Integration]]**
+* ## **[[Building|Building]]**
+* ## **[[Using|Using]]**
 # **[[API Reference|APIReference]]**
 * ## **[[BLAS|BLAS]]**
   * ### **[[BLAS-1|BLAS#blas-1-kernels]]**

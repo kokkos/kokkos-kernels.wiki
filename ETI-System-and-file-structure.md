@@ -2,17 +2,17 @@
 
 This wiki page is based on the following issue: https://github.com/kokkos/kokkos-kernels/issues/31.
 
-**KokkosKernels Eti Requirements**
+**KokkosKernels ETI Requirements**
 
 * Pre-compile functions, and prevent them from being implicitly instantiated (ETI)
 * Even with ETI on, allow other input types (say for example extended precision, or nonstandard data layouts)
-* call TPLs (MKL, CUBLAS etc.) for input types which allow it
-* disallow anything other than ETI types if requested (eti-only)
-* check what type of instantiation gets hit in apps (ETI, Non-ETI, TPL)
+* Call TPLs (MKL, CUBLAS etc.) for input types which allow it
+* Disallow anything other than ETI types if requested (eti-only)
+* Check what type of instantiation gets hit in apps (ETI, Non-ETI, TPL)
 
 In order to do all this we came up with a design which has 3 functionality layers (details later):
 
-1. User Interface: void foo(ViewType a, Scalar alpha): takes views accepts all kinds of combinations; calls the specialization layer
+1. User Interface: void foo(ViewType a, Scalar alpha): accepts views of all kinds and combinations; calls the specialization layer
 2. Specialization Layer: struct Foo { static void foo(ViewInternalType a, Scalar alpha); }; makes sure that only the minimally necessary number of instantiations exists, serves as ETI specialization layer, serves as TPL specialization layer
 3. Implementation Layer: This is called by the specialization layer, and has the actual functors etc.
 Now I want to go through a couple of design aspects in the next posts.
@@ -30,22 +30,30 @@ src/impl/tpl
   KokkosBlas1_foo_tpl_spec_avail.hpp: Availability of TPLs for particular types
   KokkosBlas1_foo_tpl_spec_decl.hpp: The Specialization declaration for using tuples
 src/impl/generated_specializations_hpp
-  KokkosBlas1_foo_eti_spec_avail.hpp: Availability declarations for ETI types
-  KokkosBlas1_foo_eti_spec_decl.hpp: Specialization declarations for ETI types
+  KokkosBlas1_foo_eti_spec_avail.hpp: Availability declarations for ETI types. Generated during configure from a template .in file.
+  KokkosBlas1_foo_eti_spec_decl.hpp: Specialization declarations for ETI types. Generated during configure from a template .in file.
 src/impl/generated_specializations_cpp/foo
-  KokkosBlas1_foo_eti_spec_inst_double_LayoutRight_Cuda_CudaSpace.cpp: one instantiation for an extern template
+  KokkosBlas1_abs_eti_spec_inst.cpp.in: a template file that will be used to create a source file for each extern template instantiation enabled.
 ```
 **Updating an existing code**
 
 1. Add a new function:
-   * Add all those files based on the template provided late
-   * Modify the scripts which generate the auto generated files
+   * Add all those files based on the template provided 
 
 2. Modify the implementation of a functon
    * Only src/impl/KokkosBlas1_foo_impl.hpp needs to be modified
 
 3. Add a new ETI type
-   * modify the scripts which generate the auto generated files
+   * Modify `src/CMakeLists.txt` to generate the required header and source files from the ETI templates. For example: 
+````
+KOKKOSKERNELS_GENERATE_ETI(Blas1_dot_mv dot
+  HEADER_LIST HEADERS
+  SOURCE_LIST SOURCES
+  TYPE_LISTS FLOATS LAYOUTS DEVICES
+)
+````
+  The first argument is the full kernel name, which will result in files such as `KokkosBlas1_dot_mv_eti_spec_avail.hpp` and `KokkosBlas1_dot_mv_eti_spec_decl.hpp`. The second argument is the subfolder in `src` and `impl` where the template files exist. The `KOKKOSKERNELS_GENERATE_ETI` function takes the `TYPE_LISTS` keyword argument. These define the template arguments that will have ETI versions generated. `DEVICES` provides two template arguments: an execution space and a corresponding valid memory space. The `dot` function expects 4 ETI parameters. Other functions may require more. This should match the number of arguments to macros like `KOKKOSBLAS1_IMPL_FOO_ETI_SPEC_AVAIL` (see below).
+
 4. Add a new TPL variant
    * Modify the files in impl/tpl/ to add the new TPL (declare its availability, and provide the implementation of how to call it)
 
