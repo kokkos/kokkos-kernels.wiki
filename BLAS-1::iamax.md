@@ -1,11 +1,11 @@
-# KokkosBlas::nrm_inf()
+# KokkosBlas::iamax()
 
-Header File: `KokkosBlas1_nrm_inf.hpp`
+Header File: `KokkosBlas1_iamax.hpp`
 
-Usage: `nrm = KokkosBlas::nrm_inf(x);`
-       `KokkosBlas::nrm_inf(r,x);`
+Usage: `nrm = KokkosBlas::iamax(x);`
+       `KokkosBlas::iamax(r,x);`
 
-Computes the max of all absolute values of `x`. 
+Return the (smallest) index of the element of the maximum magnitude of `x`. 
 
 ## Interface Single Vector Only
 
