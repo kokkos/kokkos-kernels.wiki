@@ -43,7 +43,7 @@ void iamax (const ReturnVector& r, const XVector& x);
 
 ```c++
 #include<Kokkos_Core.hpp>
-#include<KokkosBlas1_nrm_inf.hpp>
+#include<KokkosBlas1_iamax.hpp>
 
 int main(int argc, char* argv[]) {
    Kokkos::initialize();
