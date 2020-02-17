@@ -4,7 +4,8 @@ Header File: `KokkosBlas3_trsm.hpp`
 
 Usage: `KokkosBlas::trsm(modeSide, modeFill, modeOp, modeDiag, alpha, A, B);`
 
-Dense matrix-matrix multiply: `C = beta*C + alpha*op(A)*op(B)`
+Triangular linear system solve with multiple right-hand-sides: `C = beta*C + alpha*op(A)*op(B)`
+Triangular linear system solve with multiple right-hand-sides op(A)*X = alpha*B or X*op(A) = alpha*B
 
 ## Interface Single Vector only
 
