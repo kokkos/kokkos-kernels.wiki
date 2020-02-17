@@ -2,7 +2,7 @@
 
 Header File: `KokkosBlas3_trsm.hpp`
 
-Usage: `KokkosBlas::gemm(modeA, modeB, alpha, A, B, beta, C);`
+Usage: `KokkosBlas::trsm(modeSide, modeFill, modeOp, modeDiag, alpha, A, B);`
 
 Dense matrix-matrix multiply: `C = beta*C + alpha*op(A)*op(B)`
 
