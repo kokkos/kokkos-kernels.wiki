@@ -19,24 +19,25 @@ typename XVector::size_type iamax (const XVector& x);
 
 ### Requirements:
 
-  * `X.rank == 1`
+  * `x.rank == 1`
 
 ## Interface Single and MultiVector
 
 ```c++
-template<class ReturnVector, class VectorX>
-void nrm_inf (const ReturnVector& R, const VectorX& X);
+template<class ReturnVector, class XVector>
+void iamax (const ReturnVector& r, const XVector& x);
 ```
 ### Parameters:
   
-  * ReturnVector: A rank-0 or rank-1 `Kokkos::View`
-  * VectorX: A rank-1 or rank-2 `Kokkos::View`
+  * ReturnVector: a rank-0 or rank-1 `Kokkos::View`
+  * XVector: A rank-1 or rank-2 `Kokkos::View`
 
 ### Requirements:
 
-  * `X.rank == R.rank + 1`
-  * `R.extent(0) == X.extent(1)`
+  * `x.rank == r.rank + 1`
+  * `r.extent(0) == x.extent(1)`
   * `ReturnVector::non_const_value_type == ReturnVector::value_type`
+  * `ReturnVector::value_type == XVector::size_type
 
 ## Example
 
