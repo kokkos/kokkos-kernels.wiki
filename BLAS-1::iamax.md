@@ -15,7 +15,7 @@ typename XVector::size_type iamax (const XVector& x);
 ```
 ### Parameters:
 
-  * VectorX: a rank-1 `Kokkos::View`
+  * XVector: a rank-1 `Kokkos::View`
 
 ### Requirements:
 
