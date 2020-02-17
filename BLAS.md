@@ -10,7 +10,7 @@ Functions which use a full execution space instance:
 * [[axpby|BLAS-1::axpby]] Vector addition `y[i] = beta * y[i] + alpha * x[i]`
 * [[dot|BLAS-1::dot]] Inner product. `delta = SUM_i(y[i] * x[i])`
 * [[fill|BLAS-1::fill]] Setting each element of a vector. `x[i] = alpha`
-* [[iamax|BLAS-1::iamax]] Finding the (smallest) index of the element of the maximum magnitude of a vector. `argmax_i ( |x[i]| )`
+* [[iamax|BLAS-1::iamax]] Finding index of element of vector x having max. absolute value. `argmax_i ( |x[i]| )`
 * [[mult|BLAS-1::mult]] Elememt wise multiplication of two vectors `y[i] = beta * y[i] + alpha * a[i] * x[i]`
 * [[nrm1|BLAS-1::nrm1]] 1-Norm of a vector. `nrm1 = SUM_i( |x[i]| )`
 * [[nrm2|BLAS-1::nrm2]] 2-Norm of a vector. `nrm2 = SQRT(SUM_i( |x[i]| * |x[i]| ))`
