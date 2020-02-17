@@ -10,9 +10,8 @@ Return the (smallest) index of the element of the maximum magnitude of `x`.
 ## Interface Single Vector Only
 
 ```c++
-template<class VectorX, class VectorY>
-InnerProductSpaceTraits<VectorX::non_const_value_type>::mag_type
-nrm_inf (const VectorX& X);
+template<class XVector>
+typename XVector::size_type iamax (const XVector& x);
 ```
 ### Parameters:
 
