@@ -71,6 +71,8 @@ KokkosKernels allows calling cuBLAS functions through KokkosKernels interfaces. 
   * Equivalent cuBLAS functions: `cublasSaxpy`,`cublasDaxpy`, `cublasCaxpy`, `cublasZaxpy`
 * [[dot|BLAS-1::dot]] Inner product.
   * Equivalent cuBLAS functions: `cublasSdot`, `cublasDdot`, `cublasCdotu`, `cublasZdotu`
+* [[iamax|BLAS-1::iamax]] Find index of element having max. absolute value of a vector.
+  * Equivalent cuBLAS functions: `cublasIsamax`, `cublasIdamax`, `cublasIcamax`, `cublasIzamax`
 * [[nrm1|BLAS-1::nrm1]] 1-Norm of a vector.
   * Equivalent cuBLAS functions: `cublasSasum`, `cublasDasum`, `cublasScasum`, `cublasDzasum`
 * [[nrm2|BLAS-1::nrm2]] 2-Norm of a vector.
