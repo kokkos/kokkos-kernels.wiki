@@ -30,14 +30,14 @@ void iamax (const ReturnVector& r, const XVector& x);
 ### Parameters:
   
   * ReturnVector: a rank-0 or rank-1 `Kokkos::View`
-  * XVector: A rank-1 or rank-2 `Kokkos::View`
+  * XVector: a rank-1 or rank-2 `Kokkos::View`
 
 ### Requirements:
 
   * `x.rank == r.rank + 1`
   * `r.extent(0) == x.extent(1)`
   * `ReturnVector::non_const_value_type == ReturnVector::value_type`
-  * `ReturnVector::value_type == XVector::size_type
+  * `ReturnVector::value_type == XVector::size_type`
 
 ## Example
 
