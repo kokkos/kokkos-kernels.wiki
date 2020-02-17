@@ -75,7 +75,7 @@ int main(int argc, char* argv[]) {
      if(val > expected_result) { expected_result = val; expected_max_loc = i+1;}
    }
 
-   printf("Iamax of X: %i Expected: %i\n",max_loc,expected_max_loc);
+   printf("Iamax of X: %i, Expected: %i\n",max_loc,expected_max_loc);
 
    Kokkos::finalize();
 }
