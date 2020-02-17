@@ -43,6 +43,7 @@ void iamax (const ReturnVector& r, const XVector& x);
 
 ```c++
 #include<Kokkos_Core.hpp>
+#include<Kokkos_Random.hpp>
 #include<KokkosBlas1_iamax.hpp>
 
 int main(int argc, char* argv[]) {
@@ -50,14 +51,31 @@ int main(int argc, char* argv[]) {
 
    int N = atoi(argv[1]);
 
-   Kokkos::View<double*> x("X",N);
-   Kokkos::deep_copy(x,3.0);
-   Kokkos::View<double> x_5(x,5);
-   Kokkos::deep_copy(x,-7.5);
+   using ViewType = Kokkos::View<double*>;
+   using Scalar   = typename ViewType::non_const_value_type;
+   using AT       = Kokkos::Details::ArithTraits<Scalar>;
+   using mag_type = typename AT::mag_type;
+   using size_type= typename ViewType::size_type;
 
-   double x_nrm = KokkosBlas::nrm_inf(x);
+   ViewType x("X",N);
 
-   printf("X_nrm: %lf Expected: %lf Diff: %e\n",x_nrm,7.5,x_nrm-7.5);
+   typename ViewType::HostMirror h_x = Kokkos::create_mirror_view(x);
+
+   Kokkos::Random_XorShift64_Pool<typename ViewType::device_type::execution_space> rand_pool(13718);
+   Kokkos::fill_random(x,rand_pool,Scalar(10));
+
+   Kokkos::deep_copy(h_x,x);
+
+   size_type max_loc = KokkosBlas::iamax(x);
+
+   mag_type expected_result = Kokkos::Details::ArithTraits<mag_type>::min();
+   size_type expected_max_loc = 0;
+   for(int i=0; i<N; i++) {      
+     mag_type val = AT::abs(h_x(i));
+     if(val > expected_result) { expected_result = val; expected_max_loc = i+1;}
+   }
+
+   printf("Iamax of X: %i Expected: %i\n",max_loc,expected_max_loc);
 
    Kokkos::finalize();
 }
