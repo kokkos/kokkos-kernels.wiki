@@ -61,7 +61,7 @@ Functions in this category are the equivalent of standard BLAS-3 type functions.
 
 ## Functions: 
 * [[gemm|BLAS-3::gemm]] Matrix Matrix Multiplication `C[i,j] = gamma * C[i,j] + alpha * SUM_k(A[i,k] * B[k,j])`
-* [[trsm|BLAS-3::trsm]] Triangular linear system solve with multiple right-hand-sides ` op(A)X = αB or Xop(A) = αB`
+* [[trsm|BLAS-3::trsm]] Triangular linear system solve with multiple right-hand-sides ` op(A)*X = alpha*B or X*op(A) = alpha*B`
 
 
 # TPL Support for BLAS functions using cuBLAS
