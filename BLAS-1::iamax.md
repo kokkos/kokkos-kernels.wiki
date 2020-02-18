@@ -2,7 +2,7 @@
 
 Header File: `KokkosBlas1_iamax.hpp`
 
-Usage: `nrm = KokkosBlas::iamax(x);`
+Usage: `max_loc = KokkosBlas::iamax(x);`
        `KokkosBlas::iamax(r,x);`
 
 Return the (smallest) index of the element of the maximum magnitude of `x`. 
