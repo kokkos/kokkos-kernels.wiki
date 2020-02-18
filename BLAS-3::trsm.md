@@ -37,9 +37,8 @@ trsm (const char side[],
       for conjugate transpose.  All characters after the first are
       ignored.  This works just like the BLAS routines.
   * alpha [in] Input coefficient used for multiplication with B
-  * A [in] Input matrix, as a 2-D Kokkos::View
-  * A [in] Input matrix, as a 2-D Kokkos::View 
-           If side == "L" or "l", matrix A is a M-by-M triangular matrix;
+  * A [in] Input matrix, as a 2-D Kokkos::View. 
+           If side == "L" or "l", matrix A is a M-by-M triangular matrix; 
            otherwise, matrix A is a N-by-N triangular matrix
   * B [in] Input matrix, as a 2-D Kokkos::View
   * beta [in] Input coefficient of C
