@@ -7,7 +7,7 @@ Usage: `max_loc = KokkosBlas::iamax(x);`
 
 Return the (smallest) index of the element of the maximum magnitude of `x`. 
 
-## Interface Single Vector Only
+## Single Vector Interface
 
 ```c++
 template<class XVector>
@@ -21,7 +21,7 @@ typename XVector::size_type iamax (const XVector& x);
 
   * `x.rank == 1`
 
-## Interface Single and MultiVector
+## Single and MultiVector Interface
 
 ```c++
 template<class ReturnVector, class XVector>
