@@ -68,10 +68,10 @@ int main(int argc, char* argv[]) {
 
    ViewType A("A",K,K);
    ViewType B("B",M,N);
-   
+
    Kokkos::Random_XorShift64_Pool<typename ViewType::device_type::execution_space> rand_pool(13718);
-   Kokkos::fill_random(A, rand_pool,Kokkos::rand<Kokkos::Random_XorShift64<typename ViewType::device_type::execution_space>,Kokkos::complex<double> >::max());
-   Kokkos::fill_random(B,rand_pool,Kokkos::rand<Kokkos::Random_XorShift64<typename ViewType::device_type::execution_space>,Kokkos::complex<double> >::max());
+   Kokkos::fill_random(A,rand_pool,Scalar(10));
+   Kokkos::fill_random(B,rand_pool,Scalar(10));
 
    const Scalar alpha = 1.0;
    
