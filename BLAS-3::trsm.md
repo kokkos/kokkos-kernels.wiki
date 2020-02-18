@@ -6,7 +6,8 @@ Usage: `KokkosBlas::trsm(side, uplo, trans, diag, alpha, A, B);`
 
 Triangular linear system solve with multiple right-hand-sides: `op(A)*X = alpha*B` or `X*op(A) = alpha*B`
 `op(A)*X = alpha*B` if `side` == "L" or "l"
-///        X*op(A) = alpha*B if side == "R" or "r"
+
+`X*op(A) = alpha*B` if `side` == "R" or "r"
 ## Interface Single Vector only
 
 ```c++
