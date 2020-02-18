@@ -9,20 +9,19 @@ Triangular linear system solve with multiple right-hand-sides:
 `op(A)*X = alpha*B` if `side` == "L" or "l"
 
 `X*op(A) = alpha*B` if `side` == "R" or "r"
-## Interface Single Vector only
+## MultiVector Interface only
 
 ```c++
 template<class AViewType,
-         class BViewType,
-         class CViewType>
+         class BViewType>
 void
-gemm (const char transA[],
-      const char transB[],
-      typename AViewType::const_value_type& alpha,
+trsm (const char side[],
+      const char uplo[],
+      const char trans[],
+      const char diag[],
+      typename BViewType::const_value_type& alpha,
       const AViewType& A,
-      const BViewType& B,
-      typename CViewType::const_value_type& beta,
-      const CViewType& C)
+      const BViewType& B)
 ```
 
 ### Parameters:
