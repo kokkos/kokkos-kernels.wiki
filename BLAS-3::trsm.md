@@ -30,12 +30,13 @@ trsm (const char side[],
 
 ### Arguments:
 
-  * transA [in] "N" for non-transpose, "T" for transpose, "C"
-      for conjugate transpose.  All characters after the first are
-      ignored.  This works just like the BLAS routines.
-  * transB [in] "N" for non-transpose, "T" for transpose, "C"
-      for conjugate transpose.  All characters after the first are
-      ignored.  This works just like the BLAS routines.
+  * side [in] "L" or "l" indicates matrix A is on the left of X,
+              "R" or "r" indicates matrix A is on the right of X.
+  * uplo [in] "U" or "u" indicates matrix A upper part is stored (the other part is not referenced),
+              "L" or "l" indicates matrix A lower part is stored (the other part is not referenced).
+  * trans [in] "N" or "n" for non-transpose, "T" or "t" for transpose, "C" or "c" for conjugate transpose.  
+  * diag [in] "U" or "u" indicates the diagonal of A is assumed to be unit, 
+              "N" or "n" indicated the diagonal of A is assumed to be non-unit.
   * alpha [in] Input coefficient used for multiplication with B
   * A [in] Input matrix, as a 2-D Kokkos::View. 
            If side == "L" or "l", matrix A is a M-by-M triangular matrix; 
