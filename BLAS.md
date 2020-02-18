@@ -86,6 +86,8 @@ KokkosKernels allows calling cuBLAS functions through KokkosKernels interfaces. 
   * Equivalent cuBLAS functions: `cublasSgemv`, `cublasDgemv`, `cublasCgemv`, `cublasZgemv`
 * [[gemm|BLAS-3::gemm]] Matrix Matrix Multiplication `C = gamma * C + alpha * A * B`
   * Equivalent cuBLAS functions: `cublasSgemm`, `cublasDgemm`, `cublasCgemm`, `cublasZgemm`
+* [[trsm|BLAS-3::trsm]] Triangular solve with multiple right-hand-sides op(A)*X = alpha*B or X*op(A) = alpha*B
+  * Equivalent cuBLAS functions: `cublasStrsm`, `cublasDtrsm`, `cublasCtrsm`, `cublasZtrsm`
 
 Usage: Enable the use of TPL cuBLAS by adding `KOKKOSKERNELS_ENABLE_TPLS=cublas` in the Makefile.
 
