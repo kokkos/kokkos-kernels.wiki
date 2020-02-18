@@ -27,7 +27,6 @@ trsm (const char side[],
 ### Parameters:
   * AViewType: 2-D `Kokkos::View`
   * BViewType: 2-D `Kokkos::View`
-  * CViewType: Nonconst 2-D `Kokkos::View`
 
 ### Arguments:
 
@@ -37,8 +36,11 @@ trsm (const char side[],
   * transB [in] "N" for non-transpose, "T" for transpose, "C"
       for conjugate transpose.  All characters after the first are
       ignored.  This works just like the BLAS routines.
-  * alpha [in] Input coefficient of A*x
+  * alpha [in] Input coefficient used for multiplication with B
   * A [in] Input matrix, as a 2-D Kokkos::View
+  * A [in] Input matrix, as a 2-D Kokkos::View 
+           If side == "L" or "l", matrix A is a M-by-M triangular matrix;
+           otherwise, matrix A is a N-by-N triangular matrix
   * B [in] Input matrix, as a 2-D Kokkos::View
   * beta [in] Input coefficient of C
   * C [in/out] Output vector, as a nonconst 2-D Kokkos::View
