@@ -47,7 +47,7 @@ trsm (const char side[],
 
 ### Requirements:
 
-  * For a given mode, the dimensions of the matrices must align as necessary for matrix multiplication
+  * For a given set of side, uplo, trans, and diag, the dimensions of the matrices must align as necessary for Triangular linear system solve.
 
 ## Example
 
