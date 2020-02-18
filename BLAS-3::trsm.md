@@ -39,10 +39,10 @@ trsm (const char side[],
   * alpha [in] Input coefficient used for multiplication with B
   * A [in] Input matrix, as a 2-D Kokkos::View. 
            If side == "L" or "l", matrix A is a M-by-M triangular matrix; 
-           otherwise, matrix A is a N-by-N triangular matrix
-  * B [in] Input matrix, as a 2-D Kokkos::View
-  * beta [in] Input coefficient of C
-  * C [in/out] Output vector, as a nonconst 2-D Kokkos::View
+           otherwise, matrix A is a N-by-N triangular matrix.
+  * B [in,out] Input/Output matrix, as a 2-D Kokkos::View. 
+               On entry, M-by-N matrix of multile RHS.
+               On exit, overwritten with the solution X.
 
 ### Requirements:
 
