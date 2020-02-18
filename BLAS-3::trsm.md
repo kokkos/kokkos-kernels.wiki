@@ -75,7 +75,7 @@ int main(int argc, char* argv[]) {
 
    const Scalar alpha = 1.0;
    
-   KokkosBlas::trsm("R","L","C","N",alpha,A,B);
+   KokkosBlas::trsm("R","L","T","N",alpha,A,B);
 
    Kokkos::finalize();
 }
