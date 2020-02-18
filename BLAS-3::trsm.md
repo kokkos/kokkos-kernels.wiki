@@ -2,7 +2,7 @@
 
 Header File: `KokkosBlas3_trsm.hpp`
 
-Usage: `KokkosBlas::trsm(modeSide, modeFill, modeOp, modeDiag, alpha, A, B);`
+Usage: `KokkosBlas::trsm(side, uplo, trans, diag, alpha, A, B);`
 
 Triangular linear system solve with multiple right-hand-sides: `op(A)*X = alpha*B` or `X*op(A) = alpha*B`
 
