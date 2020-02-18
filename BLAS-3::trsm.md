@@ -37,7 +37,7 @@ trsm (const char side[],
   * trans [in] "N" or "n" for non-transpose, "T" or "t" for transpose, "C" or "c" for conjugate transpose.  
   * diag [in] "U" or "u" indicates the diagonal of A is assumed to be unit, 
               "N" or "n" indicated the diagonal of A is assumed to be non-unit.
-  * alpha [in] Input coefficient used for multiplication with B
+  * alpha [in] Input coefficient used for multiplication with B.
   * A [in] Input matrix, as a 2-D Kokkos::View. 
            If side == "L" or "l", matrix A is a M-by-M triangular matrix; 
            otherwise, matrix A is a N-by-N triangular matrix.
