@@ -53,7 +53,7 @@ trsm (const char side[],
 
 ```c++
 #include<Kokkos_Core.hpp>
-#include <Kokkos_Random.hpp>
+#include<Kokkos_Random.hpp>
 #include<KokkosBlas3_trsm.hpp>
 
 int main(int argc, char* argv[]) {
