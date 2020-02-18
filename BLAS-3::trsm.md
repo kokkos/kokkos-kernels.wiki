@@ -53,25 +53,29 @@ trsm (const char side[],
 
 ```c++
 #include<Kokkos_Core.hpp>
-#include<KokkosBlas3_gemm.hpp>
+#include <Kokkos_Random.hpp>
+#include<KokkosBlas3_trsm.hpp>
 
 int main(int argc, char* argv[]) {
    Kokkos::initialize();
 
    int M = atoi(argv[1]);
    int N = atoi(argv[2]);
+   int K = N;
 
-   Kokkos::View<double**> A("A",M,N);
-   Kokkos::View<double**> B("B",N,M);
-   Kokkos::View<double**> C("C",M,M);
-   
-   Kokkos::deep_copy(A,1.0);
-   Kokkos::deep_copy(B,2.0);
+   using ViewType = Kokkos::View<double**>;
+   using Scalar   = typename ViewType::value_type;
 
-   const double alpha = double(1.0);
-   const double beta = double(0.0);
+   ViewType A("A",K,K);
+   ViewType B("B",M,N);
    
-   KokkosBlas::gemm("N","N",alpha,A,B,beta,C);
+   Kokkos::Random_XorShift64_Pool<typename ViewType::device_type::execution_space> rand_pool(13718);
+   Kokkos::fill_random(A, rand_pool,Kokkos::rand<Kokkos::Random_XorShift64<typename ViewType::device_type::execution_space>,Kokkos::complex<double> >::max());
+   Kokkos::fill_random(B,rand_pool,Kokkos::rand<Kokkos::Random_XorShift64<typename ViewType::device_type::execution_space>,Kokkos::complex<double> >::max());
+
+   const Scalar alpha = 1.0;
+   
+   KokkosBlas::trsm("R","L","C","N",alpha,A,B);
 
    Kokkos::finalize();
 }
