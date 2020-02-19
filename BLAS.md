@@ -86,11 +86,16 @@ KokkosKernels allows calling cuBLAS functions through KokkosKernels interfaces. 
   * Equivalent cuBLAS functions: `cublasSgemv`, `cublasDgemv`, `cublasCgemv`, `cublasZgemv`
 * [[gemm|BLAS-3::gemm]] Matrix Matrix Multiplication `C = gamma * C + alpha * A * B`
   * Equivalent cuBLAS functions: `cublasSgemm`, `cublasDgemm`, `cublasCgemm`, `cublasZgemm`
-* [[trsm|BLAS-3::trsm]] Triangular solve with multiple right-hand-sides `op(A)*X = alpha*B` or `X*op(A) = alpha*B`
+* [[trsm|BLAS-3::trsm]] Triangular solve with multiple right-hand sides `op(A)*X = alpha*B` or `X*op(A) = alpha*B`.
   * Equivalent cuBLAS functions: `cublasStrsm`, `cublasDtrsm`, `cublasCtrsm`, `cublasZtrsm`
 
 Usage: Enable the use of TPL cuBLAS by adding `KOKKOSKERNELS_ENABLE_TPLS=cublas` in the Makefile.
 
 
+# TPL Support for BLAS/LAPACK functions using MAGMA
 
+KokkosKernels allows calling MAGMA functions through KokkosKernels interfaces. The current supported functions are:
+* [[gesv|BLAS::gesv]] Linear equation system solve with multiple right-hand sides `A*X = B` (partial pivoting variant and no pivoting variant).
+  * Equivalent MAGMA functions: `magma_sgesv_gpu`, `magma_dsgesv_gpu`, `magma_cgesv_gpu`, `magma_zgesv_gpu`, `magma_sgesv_nopiv_gpu`, `magma_dsgesv_nopiv_gpu`, `magma_cgesv_nopiv_gpu`, `magma_zgesv_nopiv_gpu`
 
+Usage: Enable the use of TPL MAGMA by adding `KOKKOSKERNELS_ENABLE_TPLS=magma` in the Makefile.
