@@ -84,11 +84,14 @@ spiluk_numeric
   * All Views must have rank 1
   * `ARowMapType::non_const_value_type`, `LRowMapType::non_const_value_type`, and `URowMapType::non_const_value_type` must match `KernelHandle::size_type`
   * `AEntriesType::non_const_value_type`, `LEntriesType::non_const_value_type`, and `UEntriesType::non_const_value_type` must match `KernelHandle::nnz_lno_t`
+  * `AValuesType::value_type`, `LValuesType::value_type`, and `UValuesType::value_type` must match `KernelHandle::nnz_scalar_t`
   * `LRowMapType::value_type` == `LRowMapType::non_const_value_type`
   * `LEntriesType::value_type` == `LEntriesType::non_const_value_type`
+  * `LValuesType::value_type` == `LValuesType::non_const_value_type`
   * `URowMapType::value_type` == `URowMapType::non_const_value_type`
   * `UEntriesType::value_type` == `UEntriesType::non_const_value_type`
-  * `ARowMapType`, `LRowMapType`, `URowMapType`, `AEntriesType`, `LEntriesType`, and `UEntriesType` have same `device_type`s
+  * `UValuesType::value_type` == `UValuesType::non_const_value_type`
+  * `ARowMapType`, `LRowMapType`, and `URowMapType`, `AEntriesType`, `LEntriesType`, and `UEntriesType`, `AValuesType`, `LValuesType`, and `UValuesType` have same `device_type`s
   * KernelHandle and Views have same execution spaces  
   * `fill_lev` >= 0
 
