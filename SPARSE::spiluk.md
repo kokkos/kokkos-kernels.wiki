@@ -55,18 +55,13 @@ Perform incomplete LU factorization ILU(k).
 spiluk_symbolic
 ```
   * KernelHandle
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * InputModeBool: Currently must be "false" (transpose not yet implemented)
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * InputModeBool: Currently must be "false" (transpose not yet implemented)
-  * Input/OutputRowMap: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputEntries: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputValues: A rank-1 `Kokkos::View` with non-const data type.
+  * InputLocalOrdinalType: Integral-type fill level
+  * ARowMapType: a rank-1 `Kokkos::View` of input matrix row map
+  * AEntriesType: a rank-1 `Kokkos::View` of input matrix entries
+  * LRowMapType: a rank-1 `Kokkos::View` of L matrix row map
+  * LEntriesType: a rank-1 `Kokkos::View` of L matrix entries
+  * URowMapType: a rank-1 `Kokkos::View` of U matrix row map
+  * UEntriesType: a rank-1 `Kokkos::View` of U matrix entries.
 
 ```c++
 spiluk_numeric
