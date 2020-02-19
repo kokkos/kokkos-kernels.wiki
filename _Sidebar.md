@@ -8,6 +8,7 @@
   * ### **[[BLAS-2|BLAS#blas-2-kernels]]**
   * ### **[[BLAS-3|BLAS#blas-3-kernels]]**
   * ### **[[cuBLAS Support|BLAS#TPLcuBLAS]]**
+  * ### **[[MAGMA Support|BLAS#TPLMAGMA]]**
 * ## **[[Batched BLAS and LAPACK|Batched-BLAS-and-LAPACK]]**
 * ## **[[SPARSE|SPARSE]]**
   * ### **[[SPARSE-1|SPARSE#sparse-1-kernels]]**
