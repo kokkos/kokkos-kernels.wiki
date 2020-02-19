@@ -18,15 +18,14 @@ Perform incomplete LU factorization ILU(k).
             typename LEntriesType,
             typename URowMapType,
             typename UEntriesType>
-  void spiluk_symbolic(
-      KernelHandle *handle,
-      typename KernelHandle::const_nnz_lno_t fill_lev,
-      ARowMapType&  A_rowmap,
-      AEntriesType& A_entries,
-      LRowMapType&  L_rowmap,
-      LEntriesType& L_entries,
-      URowMapType&  U_rowmap,
-      UEntriesType& U_entries);
+  void spiluk_symbolic(KernelHandle *handle,
+                       typename KernelHandle::const_nnz_lno_t fill_lev,
+                       ARowMapType&  A_rowmap,
+                       AEntriesType& A_entries,
+                       LRowMapType&  L_rowmap,
+                       LEntriesType& L_entries,
+                       URowMapType&  U_rowmap,
+                       UEntriesType& U_entries);
 
   template <typename KernelHandle,
             typename ARowMapType,
@@ -38,18 +37,17 @@ Perform incomplete LU factorization ILU(k).
             typename URowMapType,
             typename UEntriesType,
             typename UValuesType>
-  void spiluk_numeric(
-      KernelHandle *handle,
-      typename KernelHandle::const_nnz_lno_t fill_lev,
-      ARowMapType&  A_rowmap,
-      AEntriesType& A_entries,
-      AValuesType&  A_values,
-      LRowMapType&  L_rowmap,
-      LEntriesType& L_entries,
-      LValuesType&  L_values,
-      URowMapType&  U_rowmap,
-      UEntriesType& U_entries,
-      UValuesType&  U_values);
+  void spiluk_numeric(KernelHandle *handle,
+                      typename KernelHandle::const_nnz_lno_t fill_lev,
+                      ARowMapType&  A_rowmap,
+                      AEntriesType& A_entries,
+                      AValuesType&  A_values,
+                      LRowMapType&  L_rowmap,
+                      LEntriesType& L_entries,
+                      LValuesType&  L_values,
+                      URowMapType&  U_rowmap,
+                      UEntriesType& U_entries,
+                      UValuesType&  U_values);
 
 ```
 ### Parameters:
