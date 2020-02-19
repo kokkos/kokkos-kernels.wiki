@@ -26,7 +26,7 @@ gesv (const AMatrix& A,
 ### Arguments:
 
   * A [in,out] On entry, the N-by-N matrix to be solved.
-               On exit, the factors L and U from the factorization A = P*L*U; the unit diagonal elements of L are not stored.
+               On exit, the factors L and U from the factorization `A = P*L*U`; the unit diagonal elements of L are not stored.
   * B [in,out] On entry, the right hand side (multi)vector B. 
                On exit, the solution (multi)vector X.
   * IPIV [out] On exit, the pivot indices (for partial pivoting). 
