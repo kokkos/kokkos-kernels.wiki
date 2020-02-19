@@ -9,6 +9,10 @@ This Section documents the public user interface of KokkosKernels.
   BLAS-2 type functions involving matrices and vectors or multi-vectors.
 * ### **[[BLAS-3|BLAS#blas-3-kernels]]** 
   BLAS-3 type functions involving matrices
+* ### **[[cuBLAS Support|BLAS#TPLcuBLAS]]** 
+  Calling cuBLAS functions through KokkosKernels interfaces
+* ### **[[MAGMA Support|BLAS#TPLMAGMA]]** 
+  Calling MAGMA functions through KokkosKernels interfaces
 * ### **[[Blocked BLAS|BLAS#BlockedBLAS]]** 
   Block structured BLAS like operations. 
 
