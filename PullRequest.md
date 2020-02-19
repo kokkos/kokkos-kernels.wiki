@@ -37,7 +37,7 @@ When satisfied your code is ready to be considered for the kokkos-kernels repo, 
    **[[Compiling|Compiling]]**
    
    For users with access to systems supported by the `test_all_sandia` script, run a spot-check via instructions from the wiki page:
-   **[[test_all_sandia script|TestAllSandia.md]]**
+   **[[test_all_sandia script|TestAllSandia]]**
    
    Note: All PRs require a posted message that documents passing results of a spot-check run of the `test_all_sandia` script. Users without access to systems can request testing from one of the internal developers.
 
