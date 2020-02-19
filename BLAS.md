@@ -95,7 +95,7 @@ Usage: Enable the use of TPL cuBLAS by adding `KOKKOSKERNELS_ENABLE_TPLS=cublas`
 # TPL Support for BLAS/LAPACK functions using MAGMA
 
 KokkosKernels allows calling MAGMA functions through KokkosKernels interfaces. The current supported functions are:
-* [[gesv|BLAS::gesv]] Linear equation system solve with multiple right-hand sides `A*X = B` (partial pivoting variant and no pivoting variant).
+* [[gesv|BLAS::gesv]] Linear equation system solve using LU factorization with multiple right-hand sides `A*X = B` (partial pivoting variant and no pivoting variant).
   * Equivalent MAGMA functions: `magma_sgesv_gpu`, `magma_dsgesv_gpu`, `magma_cgesv_gpu`, `magma_zgesv_gpu`, `magma_sgesv_nopiv_gpu`, `magma_dsgesv_nopiv_gpu`, `magma_cgesv_nopiv_gpu`, `magma_zgesv_nopiv_gpu`
 
 Usage: Enable the use of TPL MAGMA by adding `KOKKOSKERNELS_ENABLE_TPLS=magma` in the Makefile.
