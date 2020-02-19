@@ -98,100 +98,68 @@ spiluk_numeric
 ## Example
 
 ```c++
-#include<Kokkos_Core.hpp>
-#include<KokkosSparse_CrsMatrix.hpp>
-#include<KokkosSparse_spgemm.hpp>
+#include <Kokkos_Core.hpp>
+#include <KokkosSparse_CrsMatrix.hpp>
+#include <KokkosSparse_spiluk.hpp>
+#include <KokkosKernels_IOUtils.hpp>
 
 int main(int argc, char* argv[]) {
    Kokkos::initialize();
 
-   typedef double scalar_t;
-   typedef int lno_t;
-   typedef Kokkos::DefaultExecutionSpace Device;
+   using scalar_t  = double;
+   using lno_t     = int;
+   using size_type = int;
+   using crsMat_t  = typename KokkosSparse::CrsMatrix<scalar_t, lno_t, Kokkos::DefaultExecutionSpace, void, size_type>;
 
-   typedef typename KokkosSparse::CrsMatrix<scalar_t, lno_t, Device> crsMat_t;
-   // Create and fill matrices to multiply, input_mat and input_mat2
-   // ...
+   using graph_t         = typename crsmat_t::StaticCrsGraphType;
+   using lno_view_t      = typename graph_t::row_map_type::non_const_type;
+   using lno_nnz_view_t  = typename graph_t::entries_type::non_const_type;
+   using scalar_view_t   = typename crsmat_t::values_type::non_const_type;
 
-   typedef typename crsMat_t::StaticCrsGraphType graph_t;
-   typedef typename graph_t::row_map_type::non_const_type lno_view_t;
-   typedef typename graph_t::entries_type::non_const_type   lno_nnz_view_t;
-   typedef typename crsMat_t::values_type::non_const_type scalar_view_t;
+   using ViewVectorType  = Kokkos::View<scalar_t*>;
+   using execution_space = typename ViewVectorType::device_type::execution_space;
+   using memory_space    = typename ViewVectorType::device_type::memory_space;
 
-   typedef typename lno_view_t::value_type size_type;
-   typedef typename lno_nnz_view_t::value_type lno_t;
-   typedef typename scalar_view_t::value_type scalar_t;
+   using KernelHandle    = KokkosKernels::Experimental::KokkosKernelsHandle <size_type, lno_t, scalar_t, execution_space, memory_space, memory_space> ;
 
-   // Create KokkosKernelHandle
-   typedef KokkosKernels::Experimental::KokkosKernelsHandle
-      <size_type, lno_t, scalar_t,
-      typename Device::execution_space, typename Device::memory_space,typename Device::memory_space > KernelHandle;
+   // Read and fill matrix
+   crsmat_t A        = KokkosKernels::Impl::read_kokkos_crst_matrix<crsmat_t>("mtx filename");
+   graph_t  graph    = A.graph;
+   const size_type N = graph.numRows();
+   typename KernelHandle::const_nnz_lno_t fill_lev = lno_t(2) ;
+   const size_type nnzA = A.graph.entries.extent(0);
 
-   KernelHandle kh; 
-   kh.set_team_work_size(16);
-   kh.set_dynamic_scheduling(true);
+   // Create KokkosKernelHandle with an spiluk algorithm, limited by configuration at compile-time and set via the handle
+   // Some options: {SEQLVLSCHD_RP, SEQLVLSCHD_TP1}
+   KernelHandle kh;
 
-   // Select an spgemm algorithm, limited by configuration at compile-time and set via the handle
-   // Some options: {SPGEMM_KK_MEMORY, SPGEMM_KK_SPEED, SPGEMM_KK_MEMSPEED, /*SPGEMM_CUSPARSE, */ SPGEMM_MKL}
-   KokkosSparse::SPGEMMAlgorithm spgemm_algorithm = SPGEMM_KK_MEMORY;
-   kh.create_spgemm_handle(spgemm_algorithm);
+   //kh.create_spiluk_handle(KokkosSparse::Experimental::SPILUKAlgorithm::SEQLVLSCHD_RP, N, EXPAND_FACT*nnzA*(fill_lev+1), EXPAND_FACT*nnzA*(fill_lev+1));
+   kh.create_spiluk_handle(KokkosSparse::Experimental::SPILUKAlgorithm::SEQLVLSCHD_TP1, N, EXPAND_FACT*nnzA*(fill_lev+1), EXPAND_FACT*nnzA*(fill_lev+1));
 
-   const size_t num_rows_1 = input_mat.numRows();
-   const size_t num_rows_2 = input_mat2.numRows();
-   const size_t num_cols_2 = input_mat2.numCols();
+   auto spiluk_handle = kh.get_spiluk_handle();
+  
+   lno_view_t     L_row_map("L_row_map", N + 1);
+   lno_nnz_view_t L_entries("L_entries", spiluk_handle->get_nnzL());
+   scalar_view_t  L_values ("L_values",  spiluk_handle->get_nnzL());
+   lno_view_t     U_row_map("U_row_map", N + 1);
+   lno_nnz_view_t U_entries("U_entries", spiluk_handle->get_nnzU());
+   scalar_view_t  U_values ("U_values",  spiluk_handle->get_nnzU());
+  
+   KokkosSparse::Experimental::spiluk_symbolic( &kh, fill_lev, A.graph.row_map, A.graph.entries, 
+                                                               L_row_map, L_entries, U_row_map, U_entries );
 
-   const size_t num_cols_1 = input_mat.numCols();
-   // Require num_rows_2 == num_cols_1 is true
+   Kokkos::resize(L_entries, spiluk_handle->get_nnzL());
+   Kokkos::resize(L_values,  spiluk_handle->get_nnzL());
+   Kokkos::resize(U_entries, spiluk_handle->get_nnzU());
+   Kokkos::resize(U_values,  spiluk_handle->get_nnzU());
 
-   // Prepare resultant matrix
-   lno_view_t row_mapC ("non_const_lnow_row", num_rows_1 + 1);
-   lno_nnz_view_t  entriesC;
-   scalar_view_t valuesC;
+   spiluk_handle->set_team_size(16);
+	  
+   KokkosSparse::Experimental::spiluk_numeric( &kh, fill_lev, 
+                                               A.graph.row_map, A.graph.entries, A.values, 
+                                               L_row_map, L_entries, L_values, U_row_map, U_entries, U_values );
 
-
-   KokkosSparse::Experimental::spgemm_symbolic (
-      &kh,
-      num_rows_1,
-      num_rows_2,
-      num_cols_2,
-      input_mat.graph.row_map,
-      input_mat.graph.entries,
-      false,
-      input_mat2.graph.row_map,
-      input_mat2.graph.entries,
-      false,
-      row_mapC
-   );
-
-   size_t c_nnz_size = kh.get_spgemm_handle()->get_c_nnz();
-   if (c_nnz_size){
-     entriesC = lno_nnz_view_t (Kokkos::ViewAllocateWithoutInitializing("entriesC"), c_nnz_size);
-     valuesC = scalar_view_t (Kokkos::ViewAllocateWithoutInitializing("valuesC"), c_nnz_size);
-   }
-
-   KokkosSparse::Experimental::spgemm_numeric(
-      &kh,
-      num_rows_1,
-      num_rows_2,
-      num_cols_2,
-      input_mat.graph.row_map,
-      input_mat.graph.entries,
-      input_mat.values,
-      false,
-      input_mat2.graph.row_map,
-      input_mat2.graph.entries,
-      input_mat2.values,
-      false,
-      row_mapC,
-      entriesC,
-      valuesC
-   );
-
-
-   graph_t static_graph (entriesC, row_mapC);
-   crsMat_t crsmat("CrsMatrix", num_cols_2, valuesC, static_graph);
-   
-   kh.destroy_spgemm_handle();
+   kh.destroy_spiluk_handle();
 
    Kokkos::finalize();
 }
