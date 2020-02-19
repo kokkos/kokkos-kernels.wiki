@@ -1,67 +1,60 @@
 # KokkosSparse::spiluk()
 
-Header File: `KokkosSparse_spgemm.hpp`
+Header File: `KokkosSparse_spiluk.hpp`
 
-Usage: `KokkosSparse::spgemm_symbolic(handle, m, n, k, row_mapA, entriesA, transposeA, row_mapB, entriesB, transposeB, row_mapC);`
+Usage: `KokkosSparse::spiluk_symbolic(handle, k, A_rowmap, A_entries, L_rowmap, L_entries, U_rowmap, U_entries);`
 
-Usage: `KokkosSparse::spgemm_numeric(handle, m, n, k, row_mapA, entriesA, valuesA, transposeA, row_mapB, entriesB, valuesB, transposeB, row_mapC, entriesC, valuesC);`
+Usage: `KokkosSparse::spiluk_numeric(handle, k, A_rowmap, A_entries, A_values, L_rowmap, L_entries, L_values, U_rowmap, U_entries, U_values);`
 
-Add two sparse matrices.
+Perform incomplete LU factorization ILU(k).
 
 ## Interface
 
 ```c++
-template <typename KernelHandle,
-typename alno_row_view_t_,
-typename alno_nnz_view_t_,
-typename blno_row_view_t_,
-typename blno_nnz_view_t_,
-typename clno_row_view_t_>
-void spgemm_symbolic(
-    KernelHandle *handle,
-    typename KernelHandle::const_nnz_lno_t m,
-    typename KernelHandle::const_nnz_lno_t n,
-    typename KernelHandle::const_nnz_lno_t k,
-    alno_row_view_t_ row_mapA,
-    alno_nnz_view_t_ entriesA,
-    bool transposeA,
-    blno_row_view_t_ row_mapB,
-    blno_nnz_view_t_ entriesB,
-    bool transposeB,
-    clno_row_view_t_ row_mapC);
+  template <typename KernelHandle,
+            typename ARowMapType,
+            typename AEntriesType,
+            typename LRowMapType,
+            typename LEntriesType,
+            typename URowMapType,
+            typename UEntriesType>
+  void spiluk_symbolic(
+      KernelHandle *handle,
+      typename KernelHandle::const_nnz_lno_t fill_lev,
+      ARowMapType&  A_rowmap,
+      AEntriesType& A_entries,
+      LRowMapType&  L_rowmap,
+      LEntriesType& L_entries,
+      URowMapType&  U_rowmap,
+      UEntriesType& U_entries);
 
-
-template <typename KernelHandle,
-typename alno_row_view_t_,
-typename alno_nnz_view_t_,
-typename ascalar_nnz_view_t_,
-typename blno_row_view_t_,
-typename blno_nnz_view_t_,
-typename bscalar_nnz_view_t_,
-typename clno_row_view_t_,
-typename clno_nnz_view_t_,
-typename cscalar_nnz_view_t_>
-void spgemm_numeric(
-    KernelHandle *handle,
-    typename KernelHandle::const_nnz_lno_t m,
-    typename KernelHandle::const_nnz_lno_t n,
-    typename KernelHandle::const_nnz_lno_t k,
-    alno_row_view_t_ row_mapA,
-    alno_nnz_view_t_ entriesA,
-    ascalar_nnz_view_t_ valuesA,
-    bool transposeA,
-    blno_row_view_t_ row_mapB,
-    blno_nnz_view_t_ entriesB,
-    bscalar_nnz_view_t_ valuesB,
-    bool transposeB,
-    clno_row_view_t_ row_mapC,
-    clno_nnz_view_t_ &entriesC,
-    cscalar_nnz_view_t_ &valuesC);
+  template <typename KernelHandle,
+            typename ARowMapType,
+            typename AEntriesType,
+            typename AValuesType,
+            typename LRowMapType,
+            typename LEntriesType,
+            typename LValuesType,
+            typename URowMapType,
+            typename UEntriesType,
+            typename UValuesType>
+  void spiluk_numeric(
+      KernelHandle *handle,
+      typename KernelHandle::const_nnz_lno_t fill_lev,
+      ARowMapType&  A_rowmap,
+      AEntriesType& A_entries,
+      AValuesType&  A_values,
+      LRowMapType&  L_rowmap,
+      LEntriesType& L_entries,
+      LValuesType&  L_values,
+      URowMapType&  U_rowmap,
+      UEntriesType& U_entries,
+      UValuesType&  U_values);
 
 ```
 ### Parameters:
 ```c++
-spgemm_symbolic
+spiluk_symbolic
 ```
   * KernelHandle
   * InputLocalOrdinalType: Integral-type size for matrix dimension
@@ -78,7 +71,7 @@ spgemm_symbolic
   * Input/OutputValues: A rank-1 `Kokkos::View` with non-const data type.
 
 ```c++
-spgemm_numeric
+spiluk_numeric
 ```
   * KernelHandle
   * InputLocalOrdinalType: Integral-type size for matrix dimension
