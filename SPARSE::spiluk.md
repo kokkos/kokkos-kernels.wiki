@@ -6,7 +6,7 @@ Usage: `KokkosSparse::spiluk_symbolic(handle, k, A_rowmap, A_entries, L_rowmap, 
 
 Usage: `KokkosSparse::spiluk_numeric(handle, k, A_rowmap, A_entries, A_values, L_rowmap, L_entries, L_values, U_rowmap, U_entries, U_values);`
 
-Perform incomplete LU factorization ILU(k).
+Perform incomplete LU factorization ILU(k) on matrices stored in compressed row sparse ("Crs") format.
 
 ## Interface
 
@@ -67,26 +67,30 @@ spiluk_symbolic
 spiluk_numeric
 ```
   * KernelHandle
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * InputMatrixValues: A rank-1 `Kokkos::View`
-  * InputModeBool: Currently must be "false" (transpose not yet implemented)
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * InputMatrixValues: A rank-1 `Kokkos::View`
-  * InputModeBool: Currently must be "false" (transpose not yet implemented)
-  * Input/OutputRowMap: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputEntries: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputValues: A rank-1 `Kokkos::View` with non-const data type.
+  * InputLocalOrdinalType: Integral-type fill level
+  * ARowMapType: a rank-1 `Kokkos::View` of input matrix row map
+  * AEntriesType: a rank-1 `Kokkos::View` of input matrix entries
+  * AValuesType: a rank-1 `Kokkos::View` of input matrix values
+  * LRowMapType: a rank-1 `Kokkos::View` of L matrix row map
+  * LEntriesType: a rank-1 `Kokkos::View` of L matrix entries
+  * LValuesType: a rank-1 `Kokkos::View` of L matrix values
+  * URowMapType: a rank-1 `Kokkos::View` of U matrix row map
+  * UEntriesType: a rank-1 `Kokkos::View` of U matrix entries
+  * UValuesType: a rank-1 `Kokkos::View` of U matrix values.
 
 ### Requirements:
 
   * Creation of a `KernelHandle`
-  * `Matrix::value_type == Matrix::non_const_value_type`
-  * `trasposeA==false && transposeB==false` (transpose is not yet implemented)
+  * All Views must have rank 1
+  * `ARowMapType::non_const_value_type`, `LRowMapType::non_const_value_type`, and `URowMapType::non_const_value_type` must match `KernelHandle::size_type`
+  * `AEntriesType::non_const_value_type`, `LEntriesType::non_const_value_type`, and `UEntriesType::non_const_value_type` must match `KernelHandle::nnz_lno_t`
+  * `LRowMapType::value_type` == `LRowMapType::non_const_value_type`
+  * `LEntriesType::value_type` == `LEntriesType::non_const_value_type`
+  * `URowMapType::value_type` == `URowMapType::non_const_value_type`
+  * `UEntriesType::value_type` == `UEntriesType::non_const_value_type`
+  * `ARowMapType`, `LRowMapType`, `URowMapType`, `AEntriesType`, `LEntriesType`, and `UEntriesType` have same `device_type`s
+  * KernelHandle and Views have same execution spaces  
+  * `fill_lev` >= 0
 
 ## Example
 
