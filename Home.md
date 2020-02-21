@@ -68,6 +68,8 @@ KokkosKernels is licensed under standard 3-clause BSD terms of use. For specific
 ----
 
 # New Developers
+## Get access to testbeds
+Check [cm_test_all_sandia](https://github.com/kokkos/kokkos-kernels/blob/develop/scripts/cm_test_all_sandia) to get a list of the `HOSTNAME` entries and request access to those testbeds.
 
 ## Building and Testing KokkosKernels
 
