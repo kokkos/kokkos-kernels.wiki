@@ -56,3 +56,16 @@ The first table shows the comparison of performance on 2D problems using FD (5pt
 | 200         | 1.92387    | 6.64503    | 5.90622   | 7.67507   |
 
 ### V100
+The first table shows the comparison of performance on 2D problems using FD (5pt) and FE (9pt) stencils
+
+| Matrix size | FD Struct  | FD Unstr   | FE Struct | FD Unstr  |
+|-------------|------------|------------|-----------|-----------|
+| 50          | 0.03056    | 0.02188    |    |    |
+| 100         | 0.03232    | 0.02172    |    |    |
+| 150         | 0.03136    | 0.02402    |    |    |
+| 225         | 0.03112    | 0.02805    |    |    |
+| 300         | 0.03637    | 0.03732    |    |    |
+| 400         | 0.04830    | 0.06672    |    |    |
+| 1,000       | 0.15807    | 0.26555    |    |    |
+| 2,000       | 0.54528    | 0.97901    |    |    |
+
