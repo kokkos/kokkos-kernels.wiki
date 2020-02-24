@@ -4,15 +4,18 @@ This page gathers instructions and references to conduct performance tests of th
 ## GPU performance
 
 ### K80
+The first table shows the comparison of performance on 2D problems using FD (5pt) and FE (9pt) stencils
 
-| Matrix size | 16 threads | 32 threads | 64 threads |
-|-------------|------------|------------|-----------|
-|27,000       | 0.154      | 0.084      | 0.051     |
-|64,000       | 0.310      | 0.155      | 0.091     |
-|128,000      | 0.664      | 0.311      | 0.158     |
-|216,000      | 1.081      | 0.570      | 0.329     |
-|512,000      | 2.661      | 1.409      | 0.932     |
-|1,000,000    | 5.320      | 2.841      | 1.915     |
+| Matrix size | FD Struct  | FD Unstr   | FE Struct | FD Unstr   |
+|-------------|------------|------------|-----------|------------|
+| 50          | 0.03615    | 0.02654    |    |    |
+| 100         | 0.04266    | 0.03411    |    |    |
+| 150         | 0.05323    | 0.05426    |    |    |
+| 225         | 0.07749    | 0.09979    |    |    |
+| 300         | 0.10972    | 0.15491    |    |    |
+| 400         | 0.16881    | 0.25213    |    |    |
+| 1,000       | 0.88039    | 1.42716    |    |    |
+| 2,000       | 3.30934    | 4.35175    |    |    |
 
 ### P100
 
