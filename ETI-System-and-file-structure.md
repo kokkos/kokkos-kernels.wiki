@@ -40,8 +40,8 @@ src/impl/generated_specializations_cpp/foo
 1. Add a new function:
    * Add all those files based on the template provided 
 
-2. Modify the implementation of a functon
-   * Only src/impl/KokkosBlas1_foo_impl.hpp needs to be modified
+2. Modify the implementation of a function
+   * Only src/{blas,sparse,graph}/impl/KokkosBlas1_foo_impl.hpp needs to be modified
 
 3. Add a new ETI type
    * Modify `src/CMakeLists.txt` to generate the required header and source files from the ETI templates. For example: 
