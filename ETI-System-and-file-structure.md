@@ -41,7 +41,7 @@ src/impl/generated_specializations_cpp/foo
    * Add all those files based on the template provided 
 
 2. Modify the implementation of a function
-   * Only src/{blas,sparse,graph}/impl/KokkosBlas1_foo_impl.hpp needs to be modified
+   * Only `src/{blas,sparse,graph,...}/impl/KokkosBlas1_foo_impl.hpp` needs to be modified
 
 3. Add a new ETI type
    * Modify `src/CMakeLists.txt` to generate the required header and source files from the ETI templates. For example: 
@@ -55,7 +55,7 @@ KOKKOSKERNELS_GENERATE_ETI(Blas1_dot_mv dot
   The first argument is the full kernel name, which will result in files such as `KokkosBlas1_dot_mv_eti_spec_avail.hpp` and `KokkosBlas1_dot_mv_eti_spec_decl.hpp`. The second argument is the subfolder in `src` and `impl` where the template files exist. The `KOKKOSKERNELS_GENERATE_ETI` function takes the `TYPE_LISTS` keyword argument. These define the template arguments that will have ETI versions generated. `DEVICES` provides two template arguments: an execution space and a corresponding valid memory space. The `dot` function expects 4 ETI parameters. Other functions may require more. This should match the number of arguments to macros like `KOKKOSBLAS1_IMPL_FOO_ETI_SPEC_AVAIL` (see below).
 
 4. Add a new TPL variant
-   * Modify the files in impl/tpl/ to add the new TPL (declare its availability, and provide the implementation of how to call it)
+   * Modify the files in `impl/tpl/` to add the new TPL (declare its availability, and provide the implementation of how to call it)
 
 **File Structure Details**
 ### Public API in `src/blas/KokkosBlas1_foo.hpp`
