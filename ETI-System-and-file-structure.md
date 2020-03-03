@@ -1,8 +1,8 @@
-**Reference**
+## Reference
 
 This wiki page is based on the following issue: https://github.com/kokkos/kokkos-kernels/issues/31.
 
-**KokkosKernels ETI Requirements**
+## KokkosKernels ETI Requirements
 
 * Pre-compile functions, and prevent them from being implicitly instantiated (ETI)
 * Even with ETI on, allow other input types (say for example extended precision, or nonstandard data layouts)
@@ -17,7 +17,7 @@ In order to do all this we came up with a design which has 3 functionality layer
 3. Implementation Layer: This is called by the specialization layer, and has the actual functors etc.
 Now I want to go through a couple of design aspects in the next posts.
 
-**File Structure Overview**
+## File Structure Overview
 
 ```
 src/blas:
@@ -35,7 +35,7 @@ src/impl/generated_specializations_hpp
 src/impl/generated_specializations_cpp/foo
   KokkosBlas1_abs_eti_spec_inst.cpp.in: a template file that will be used to create a source file for each extern template instantiation enabled.
 ```
-**Updating an existing code**
+## Updating an existing code
 
 1. Add a new function:
    * Add all those files based on the template provided 
@@ -57,7 +57,7 @@ KOKKOSKERNELS_GENERATE_ETI(Blas1_dot_mv dot
 4. Add a new TPL variant
    * Modify the files in `impl/tpl/` to add the new TPL (declare its availability, and provide the implementation of how to call it)
 
-**File Structure Details**
+## File Structure Details
 ### Public API in `src/blas/KokkosBlas1_foo.hpp`
 
 This file provides the public API for the function `foo`. The function internally calls the specialization layer after explicitly filling in all the necessary template arguments for the ViewTypes etc. For example for a `dot(a,b)` product, const modifiers should be added to the scalar type, if they are not already there. Otherwise this would require to compile the code potentially 4 times: 
