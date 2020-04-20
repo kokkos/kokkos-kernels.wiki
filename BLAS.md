@@ -62,6 +62,7 @@ Functions in this category are the equivalent of standard BLAS-3 type functions.
 ## Functions: 
 * [[gemm|BLAS-3::gemm]] Matrix Matrix Multiplication `C[i,j] = gamma * C[i,j] + alpha * SUM_k(A[i,k] * B[k,j])`
 * [[trsm|BLAS-3::trsm]] Triangular linear system solve with multiple right-hand-sides `op(A)*X = alpha*B` or `X*op(A) = alpha*B`
+* [[trmm|BLAS-3::trmm]] Triangular matrix multiply `B = alpha*B*op(A)` or `B = alpha*op(A)*B`
 
 
 # TPL Support for BLAS functions using cuBLAS
@@ -88,6 +89,8 @@ KokkosKernels allows calling cuBLAS functions through KokkosKernels interfaces. 
   * Equivalent cuBLAS functions: `cublasSgemm`, `cublasDgemm`, `cublasCgemm`, `cublasZgemm`
 * [[trsm|BLAS-3::trsm]] Triangular solve with multiple right-hand sides `op(A)*X = alpha*B` or `X*op(A) = alpha*B`.
   * Equivalent cuBLAS functions: `cublasStrsm`, `cublasDtrsm`, `cublasCtrsm`, `cublasZtrsm`
+* [[trmm|BLAS-3::trsm]] Triangular matrix multiply `B = alpha*B*op(A)` or `B = alpha*op(A)*B`.
+  * Equivalent cuBLAS functions: `cublasStrmm`, `cublasDtrmm`, `cublasCtrmm`, `cublasZtrmm`
 
 Usage: Enable the use of TPL cuBLAS by adding `KOKKOSKERNELS_ENABLE_TPLS=cublas` in the Makefile.
 
@@ -97,5 +100,7 @@ Usage: Enable the use of TPL cuBLAS by adding `KOKKOSKERNELS_ENABLE_TPLS=cublas`
 KokkosKernels allows calling MAGMA functions through KokkosKernels interfaces. The current supported functions are:
 * [[gesv|BLAS::gesv]] Linear equation system solve using LU factorization with multiple right-hand sides `A*X = B` (partial pivoting variant and no pivoting variant).
   * Equivalent MAGMA functions: `magma_sgesv_gpu`, `magma_dsgesv_gpu`, `magma_cgesv_gpu`, `magma_zgesv_gpu`, `magma_sgesv_nopiv_gpu`, `magma_dsgesv_nopiv_gpu`, `magma_cgesv_nopiv_gpu`, `magma_zgesv_nopiv_gpu`
+* [[trtri|BLAS::trtri]] Triangular matrix inverse.
+  * Equivalent MAGMA functions: `magma_strtri_gpu`, `magma_dtrtri_gpu`, `magma_ctrtri_gpu`, `magma_ztrtri_gpu`.
 
 Usage: Enable the use of TPL MAGMA by adding `KOKKOSKERNELS_ENABLE_TPLS=magma` in the Makefile.
