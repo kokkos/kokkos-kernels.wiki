@@ -4,7 +4,7 @@ Header File: `KokkosBlas1_scal.hpp`
 
 Usage: `KokkosBlas::scal(y,alpha,x);`
 
-Multiply each value of `x(i)` or `x(i,j)` with a scalar `alpha`, and assigns it to `y(i)` or `y(i,j)` respectively.
+Multiply each value of `x(i)` or `x(i,j)` with a scalar `alpha`(or `alpha(j)`), and assigns it to `y(i)` or `y(i,j)` respectively.
 
 ## Interface
 

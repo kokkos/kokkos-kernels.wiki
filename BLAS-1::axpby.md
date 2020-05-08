@@ -4,13 +4,13 @@ Header File: `KokkosBlas1_axpby.hpp`
 
 Usage: `KokkosBlas::axpby(alpha,x,beta,y);`
 
-Multiplies each value of `x(i)` or `x(i,j)` with `alpha` (or `alpha(j)`) and assigns it to `y(i)` or `y(i,j)` after scaling that value by `beta` (or `beta(j)`) respectively.
+Multiplies each value of `x(i)` or `x(i,j)` with `alpha` (or `alpha(j)`) and adds it to `y(i)` or `y(i,j)` after scaling the y-value by `beta` (or `beta(j)`) respectively. Resulting value is assigned to `y(i)` (or `y(i,j)`). 
 
 ## Interface
 
 ```c++
-template<class AlphaType, class InputVector, class BetaType, class InputVector>
-void abs (const AlphaType& alpha, const OutputVector& X, const BetaType& beta, const InputVector& Y);
+template<class AlphaType, class InputVector, class BetaType, class OutputVector>
+void axpby (const AlphaType& alpha, const InputVector& X, const BetaType& beta, const OutputVector& Y);
 ```
 ### Parameters:
 
