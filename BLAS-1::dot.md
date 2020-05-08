@@ -5,13 +5,13 @@ Header File: `KokkosBlas1_dot.hpp`
 Usage: `result = KokkosBlas::dot(x,y);`
        `KokkosBlas::dot(r,x,y);`
 
-Multiplies each value of `x(i)` [`x(i,j)`] with `y(i)` or [`y(i,j)`] and computes the total. 
+Multiplies each value of `x(i)` [`x(i,j)`] with `y(i)` or [`y(i,j)`] and computes the sum. 
+(If x and y have scalar type `Kokkos::complex`, the complex conjugate of `x(i)` or `x(i,j)` will be used.) 
 
 ## Interface Single Vector only
 
 ```c++
 template<class VectorX, class VectorY>
-InnerProductSpaceTraits<VectorX::non_const_value_type>::dot_type
 dot (const VectorX& X, const VectorY& Y);
 ```
 ### Parameters:

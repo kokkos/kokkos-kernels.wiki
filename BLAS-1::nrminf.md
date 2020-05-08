@@ -1,9 +1,9 @@
-# KokkosBlas::nrm_inf()
+# KokkosBlas::nrminf()
 
-Header File: `KokkosBlas1_nrm_inf.hpp`
+Header File: `KokkosBlas1_nrminf.hpp`
 
-Usage: `nrm = KokkosBlas::nrm_inf(x);`
-       `KokkosBlas::nrm_inf(r,x);`
+Usage: `nrm = KokkosBlas::nrminf(x);`
+       `KokkosBlas::nrminf(r,x);`
 
 Computes the max of all absolute values of `x`. 
 
@@ -12,7 +12,7 @@ Computes the max of all absolute values of `x`.
 ```c++
 template<class VectorX, class VectorY>
 InnerProductSpaceTraits<VectorX::non_const_value_type>::mag_type
-nrm_inf (const VectorX& X);
+nrminf (const VectorX& X);
 ```
 ### Parameters:
 
@@ -26,7 +26,7 @@ nrm_inf (const VectorX& X);
 
 ```c++
 template<class ReturnVector, class VectorX>
-void nrm_inf (const ReturnVector& R, const VectorX& X);
+void nrminf (const ReturnVector& R, const VectorX& X);
 ```
 ### Parameters:
   
@@ -43,7 +43,7 @@ void nrm_inf (const ReturnVector& R, const VectorX& X);
 
 ```c++
 #include<Kokkos_Core.hpp>
-#include<KokkosBlas1_nrm_inf.hpp>
+#include<KokkosBlas1_nrminf.hpp>
 
 int main(int argc, char* argv[]) {
    Kokkos::initialize();
@@ -55,7 +55,7 @@ int main(int argc, char* argv[]) {
    Kokkos::View<double> x_5(x,5);
    Kokkos::deep_copy(x,-7.5);
 
-   double x_nrm = KokkosBlas::nrm_inf(x);
+   double x_nrm = KokkosBlas::nrminf(x);
 
    printf("X_nrm: %lf Expected: %lf Diff: %e\n",x_nrm,7.5,x_nrm-7.5);
 

@@ -4,13 +4,14 @@ Header File: `KokkosBlas1_axpby.hpp`
 
 Usage: `KokkosBlas::axpy(alpha,x,y);`
 
-Multiplies each value of `x(i)` or `x(i,j)` with `alpha` (or `alpha(j)`) and assigns it to `y(i)` or `y(i,j)` respectively.
+Multiplies each value of `x(i)` or `x(i,j)` with `alpha` (or `alpha(j)`) and adds it to `y(i)` or `y(i,j)` respectively. 
+Resulting value is assigned to `y(i)` (or `y(i,j)`). 
 
 ## Interface
 
 ```c++
 template<class AlphaType, class InputVector, class OutputVector>
-void abs (const AlphaType& alpha, const InputVector& X, const OutputVector& Y);
+void axpy (const AlphaType& alpha, const InputVector& X, const OutputVector& Y);
 ```
 ### Parameters:
 
