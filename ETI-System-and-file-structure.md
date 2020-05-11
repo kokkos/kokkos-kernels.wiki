@@ -1,8 +1,8 @@
-**Reference**
+## Reference
 
 This wiki page is based on the following issue: https://github.com/kokkos/kokkos-kernels/issues/31.
 
-**KokkosKernels ETI Requirements**
+## KokkosKernels ETI Requirements
 
 * Pre-compile functions, and prevent them from being implicitly instantiated (ETI)
 * Even with ETI on, allow other input types (say for example extended precision, or nonstandard data layouts)
@@ -17,7 +17,7 @@ In order to do all this we came up with a design which has 3 functionality layer
 3. Implementation Layer: This is called by the specialization layer, and has the actual functors etc.
 Now I want to go through a couple of design aspects in the next posts.
 
-**File Structure Overview**
+## File Structure Overview
 
 ```
 src/blas:
@@ -35,13 +35,13 @@ src/impl/generated_specializations_hpp
 src/impl/generated_specializations_cpp/foo
   KokkosBlas1_abs_eti_spec_inst.cpp.in: a template file that will be used to create a source file for each extern template instantiation enabled.
 ```
-**Updating an existing code**
+## Updating an existing code
 
 1. Add a new function:
    * Add all those files based on the template provided 
 
-2. Modify the implementation of a functon
-   * Only src/impl/KokkosBlas1_foo_impl.hpp needs to be modified
+2. Modify the implementation of a function
+   * Only `src/{blas,sparse,graph,...}/impl/KokkosBlas1_foo_impl.hpp` needs to be modified
 
 3. Add a new ETI type
    * Modify `src/CMakeLists.txt` to generate the required header and source files from the ETI templates. For example: 
@@ -55,9 +55,9 @@ KOKKOSKERNELS_GENERATE_ETI(Blas1_dot_mv dot
   The first argument is the full kernel name, which will result in files such as `KokkosBlas1_dot_mv_eti_spec_avail.hpp` and `KokkosBlas1_dot_mv_eti_spec_decl.hpp`. The second argument is the subfolder in `src` and `impl` where the template files exist. The `KOKKOSKERNELS_GENERATE_ETI` function takes the `TYPE_LISTS` keyword argument. These define the template arguments that will have ETI versions generated. `DEVICES` provides two template arguments: an execution space and a corresponding valid memory space. The `dot` function expects 4 ETI parameters. Other functions may require more. This should match the number of arguments to macros like `KOKKOSBLAS1_IMPL_FOO_ETI_SPEC_AVAIL` (see below).
 
 4. Add a new TPL variant
-   * Modify the files in impl/tpl/ to add the new TPL (declare its availability, and provide the implementation of how to call it)
+   * Modify the files in `impl/tpl/` to add the new TPL (declare its availability, and provide the implementation of how to call it)
 
-**File Structure Details**
+## File Structure Details
 ### Public API in `src/blas/KokkosBlas1_foo.hpp`
 
 This file provides the public API for the function `foo`. The function internally calls the specialization layer after explicitly filling in all the necessary template arguments for the ViewTypes etc. For example for a `dot(a,b)` product, const modifiers should be added to the scalar type, if they are not already there. Otherwise this would require to compile the code potentially 4 times: 
