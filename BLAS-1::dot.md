@@ -12,6 +12,7 @@ Multiplies each value of `x(i)` [`x(i,j)`] with `y(i)` or [`y(i,j)`] and compute
 
 ```c++
 template<class VectorX, class VectorY>
+InnerProductSpaceTraits<VectorX::non_const_value_type>::dot_type
 dot (const VectorX& X, const VectorY& Y);
 ```
 ### Parameters:

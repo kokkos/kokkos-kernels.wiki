@@ -19,7 +19,7 @@ Functions which use a full execution space instance:
   `nrm2 = SQRT(SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| ))`
 * [[nrm2w_squared|BLAS-1::nrm2w_squared]] Square of a weighted 2-Norm of a vector. 
   `nrm2 = SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| )`
-* [[nrm_inf|BLAS-1::nrm_inf]] Inf-Norm of a vector. `nrm_inf = MAX_i( |x[i]| )`
+* [[nrminf|BLAS-1::nrminf]] Inf-Norm of a vector. `nrminf = MAX_i( |x[i]| )`
 * [[reciprocal|BLAS-1::reciprocal]] Element wise reciprocal of a vector. `y[i] = 1/x[i]`
 * [[scal|BLAS-1::scal]] Element wise multiplication of a vector with a scalar. `y[i] = alpha * x[i]`
 * [[sum|BLAS-1::sum]] Sum of all elements in a vector. `sum = SUM_i( x[i] )`
@@ -41,7 +41,7 @@ Functions which use a full execution space instance:
   `nrm2 = SQRT(SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| ))`
 * [[nrm2w_squared|BLAS-1::team-nrm2w_squared]] Square of a weighted 2-Norm of a vector. 
   `nrm2 = SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| )`
-* [[nrm_inf|BLAS-1::team-nrm_inf]] Inf-Norm of a vector. `nrm_inf = MAX_i( |x[i]| )`
+* [[nrminf|BLAS-1::team-nrminf]] Inf-Norm of a vector. `nrminf = MAX_i( |x[i]| )`
 * [[reciprocal|BLAS-1::team-reciprocal]] Element wise reciprocal of a vector. `y[i] = 1/x[i]`
 * [[scal|BLAS-1::team-scal]] Element wise multiplication of a vector with a scalar. `y[i] = alpha * x[i]`
 * [[sum|BLAS-1::team-sum]] Sum of all elements in a vector. `sum = SUM_i( x[i] )`
