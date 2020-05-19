@@ -64,3 +64,4 @@ int main(int argc, char* argv[]) {
 }
 ```
 ## TPL support
+cuSparse is now an officially supported TPL for SpMV.
