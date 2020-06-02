@@ -53,5 +53,18 @@ public:
   //! Nonconst version of the type of the entries in the sparse matrix.
   typedef typename values_type::non_const_value_type non_const_value_type;
 
+
+  /// \name Storage of the actual sparsity structure and values.
+  ///
+  /// CrsMatrix uses the compressed sparse row (CSR) storage format to
+  /// store the sparse matrix.  CSR is also called "compressed row
+  /// storage"; hence the name, which it inherits from Tpetra and from
+  /// Epetra before it.
+  //@{
+  //! The graph (sparsity structure) of the sparse matrix.
+  staticcrsgraph_type graph;
+  //! The 1-D array of values of the sparse matrix.
+  values_type values;
+  //@}
 }
 ```
