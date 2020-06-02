@@ -2,7 +2,7 @@
 
 ## KokkosSparse::CrsMatrix API
 
-```
+```C++
 template<class ScalarType,
          class OrdinalType,
          class Device,
