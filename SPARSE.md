@@ -1,3 +1,8 @@
+# Containers
+
+Sparse containers are data structures that store indices and values associated with linear algebra objects, they allow storage savings all values associated with indices not explicitly stored are assumed to be zeros.
+* [CrsMatrix](CrsMatrix)
+
 # SPARSE 1 Kernels
 
 No level 1 kernels have been implemented so far.
