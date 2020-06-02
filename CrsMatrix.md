@@ -178,6 +178,7 @@ public:
 ## Sparse linear algebra functions that support a CrsMatrix interface
 
 1. SpMV
+
 New interfaces under development
 2. SpADD
 3. SpGEMM
