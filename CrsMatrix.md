@@ -174,3 +174,7 @@ public:
   //! The number of stored entries in the sparse matrix.
   KOKKOS_INLINE_FUNCTION size_type nnz () const
 ```
+
+## Sparse linear algebra functions that support a CrsMatrix interface
+
+1. SpMV
