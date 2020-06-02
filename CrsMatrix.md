@@ -1,4 +1,5 @@
 # CrsMatrix class
+The CrsMatrix class provides a compressed sparse row implementation of a sparse matrix, as described, for example, in Saad (2nd ed.).
 
 ## KokkosSparse::CrsMatrix API
 
