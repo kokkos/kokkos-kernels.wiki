@@ -179,5 +179,5 @@ public:
 
 1. SpMV
 New interfaces under development
-2. SpAdd
-3. SpGemm
+2. SpADD
+3. SpGEMM
