@@ -175,6 +175,14 @@ public:
   KOKKOS_INLINE_FUNCTION size_type nnz () const
 ```
 
+## Example
+
+```C++
+#include "KokkosSparse_CrsMatrix.hpp"
+
+
+```
+
 ## Sparse linear algebra functions that support a CrsMatrix interface
 
 1. SpMV
