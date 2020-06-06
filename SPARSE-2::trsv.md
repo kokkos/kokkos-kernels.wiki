@@ -23,9 +23,9 @@ trsv (const char uplo[],
   * SolverMode: "U" (for upper triangular) or "L" (for lower triangular).
   * InputMode: "N" for no transpose, "T" for transpose, or "C" for conjugate transpose.
   * DiagonalMode: "U" (for implicit unit diagonal) or "N" (for not).
-  * InputMatrix: A `KokkosSparse::CrsMatrix`
-  * InputVector: A rank-1 or rank-2 `Kokkos::View` with non-const data type.
-  * Input/OutputVector: A rank-1 or rank-2 `Kokkos::View` with non-const data type.
+  * InputMatrix: a `KokkosSparse::CrsMatrix`
+  * InputVector: a rank-1 or rank-2 `Kokkos::View` with non-const data type.
+  * Input/OutputVector: a rank-1 or rank-2 `Kokkos::View` with non-const data type.
 
 ### Requirements:
 
