@@ -279,6 +279,8 @@ First, we need to choose a different vector size for a different device code. As
 * [[ [Serial/Team]Gemm  | List-Functor-level-Interface-in-Batched-Functions#Gemm ]] 
 * [[ [Serial/Team]LU (no pivot) | List-Functor-level-Interface-in-Batched-Functions#LU ]] 
 * [[ [Serial/Team]Trsm  | List-Functor-level-Interface-in-Batched-Functions#Trsm ]] 
+* [[ [Serial]Trmm  | List-Functor-level-Interface-in-Batched-Functions#Trmm ]] 
+* [[ [Serial]Trtri  | List-Functor-level-Interface-in-Batched-Functions#Trtri ]] 
 
 ## [[ Vector SIMD      | List-Functor-level-Interface-in-Batched-Functions#SIMD ]] 
 
