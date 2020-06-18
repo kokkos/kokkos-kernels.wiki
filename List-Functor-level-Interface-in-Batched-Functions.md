@@ -203,6 +203,44 @@ KokkosBatched_Trsm_Serial_Impl.hpp
 KokkosBatched_Trsm_Team_Impl.hpp 
 ```
 
+## Trmm
+```
+/// [template]SideType: Side::Left or Side::Right
+/// [template]UploType: Uplo::Upper or Uplo::Lower
+/// [template]TransType: Trans::NoTranspose or Trans::Transpose
+/// [template]DiagType: Diag::Unit or Diag::NonUnit
+/// [template]AlgoType: Unblocked
+/// [in]alpha: a scalar value
+/// [in]A: 2d view
+/// [in/out]B: 2d view
+int SerialTrmm<SideType,UploType,TransType,DiagType,AlgoType>
+    ::invoke(const ScalarType alpha, const AViewType &A, const BViewType &B); 
+```
+Solves triangular matrix multiply with multiple right-hand sides. With ``Side::Left``, it solves ``B = alpha * op(A) * B``. With ``Side::Right``, it solves ``B = alpha * B * op(A)``. op is non-transpose, transpose, or conjugate transpose if trans is "n", "t", or "c", respectivley.
+
+### Headers
+```
+KokkosBatched_Trmm_Decl.hpp
+KokkosBatched_Trmm_Serial_Impl.hpp
+```
+
+## Trtri
+```
+/// [template]UploType: Uplo::Upper or Uplo::Lower
+/// [template]DiagType: Diag::Unit or Diag::NonUnit
+/// [template]AlgoType: Unblocked
+/// [in/out]A: 2d view
+int SerialTrtri<UploType,DiagType,AlgoType>
+    ::invoke(const AViewType &A); 
+```
+Finds the inverse of the triangular matrix, A. A = inv(A).
+
+### Headers
+```
+KokkosBatched_Trtri_Decl.hpp
+KokkosBatched_Trtri_Serial_Impl.hpp
+```
+
 ## SIMD
 
 ### DefaultVectorLength
