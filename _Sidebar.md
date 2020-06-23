@@ -15,7 +15,7 @@
   * ### **[[SPARSE-2|SPARSE#sparse-2-kernels]]**
   * ### **[[SPARSE-3|SPARSE#sparse-3-kernels]]**
 * ## **[[GRAPH|GRAPH]]**
-  * ### **[[Graph Coloring D1|GRAPH#distance-1-graph-coloring]]**
+  * ### **[[Graph Coloring D1|Graph-Coloring]]**
 
 # **[[Benchmarks|Benchmarks]]**
 * ## **[[BLAS|Benchmarks::BLAS]]**
