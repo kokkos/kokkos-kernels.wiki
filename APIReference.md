@@ -27,5 +27,5 @@ This Section documents the public user interface of KokkosKernels.
   Functions in this category are extra SPARSE type functions. 
 
 ## **[[GRAPH|GRAPH]]**
-* ### **[[GraphColoring D1|GRAPH#distance-1-graph-coloring]]** 
+* ### **[[Graph Coloring|GRAPH#distance-1-graph-coloring]]** 
 
