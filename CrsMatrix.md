@@ -175,7 +175,8 @@ public:
   KOKKOS_INLINE_FUNCTION size_type nnz () const
 ```
 
-## Example
+## Example 
+Location: [example/wiki/sparse/KokkosSparse_wiki_crsmatrix.cpp](https://github.com/kokkos/kokkos-kernels/blob/develop/example/wiki/sparse/KokkosSparse_wiki_crsmatrix.cpp)
 
 ```C++
 #include <sstream>
