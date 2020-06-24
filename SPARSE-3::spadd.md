@@ -2,6 +2,8 @@
 
 Header File: `KokkosSparse_spadd.hpp`
 
+Simplified usage: `KokkosSparse::spadd_symbolic(handle, a, b, c);`
+
 Usage: `KokkosSparse::Experimental::spadd_symbolic(handle, a_rowmap, a_entries, b_rowmap, b_entries, c_rowmap);`
 
 Usage: `KokkosSparse::Experimental::spadd_numeric(handle, a_rowmap, a_entries, a_values, alpha, b_rowmap, b_entries, b_values, beta, c_rowmap, c_entries, c_values);`
