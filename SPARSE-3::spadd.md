@@ -16,6 +16,30 @@ Add two sparse matrices.
 
 ```c++
   template <typename KernelHandle,
+            typename AMatrix,
+            typename BMatrix,
+            typename CMatrix>
+  void spadd_symbolic(
+      KernelHandle* handle,
+      const AMatrix& A,
+      const BMatrix& B,
+      CMatrix& C);
+
+  template <typename KernelHandle,
+            typename AScalar,
+            typename AMatrix,
+            typename BScalar,
+            typename BMatrix,
+            typename CMatrix>
+  void spadd_numeric(
+      KernelHandle* handle,
+      const AScalar alpha,
+      const AMatrix& A,
+      const BScalar beta,
+      const BMatrix& B,
+      CMatrix& C);
+
+  template <typename KernelHandle,
             typename alno_row_view_t_,
             typename alno_nnz_view_t_,
             typename blno_row_view_t_,
