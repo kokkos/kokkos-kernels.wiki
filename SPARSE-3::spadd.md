@@ -2,13 +2,9 @@
 
 Header File: `KokkosSparse_spadd.hpp`
 
-Simplified usage: `KokkosSparse::spadd_symbolic(handle, a, b, c);`
+Usage: `KokkosSparse::spadd_symbolic(handle, a, b, c);`
 
-Simplified usage: `KokkosSparse::spadd_numeric (handle, alpha, a, beta, b, c);`
-
-Usage: `KokkosSparse::Experimental::spadd_symbolic(handle, a_rowmap, a_entries, b_rowmap, b_entries, c_rowmap);`
-
-Usage: `KokkosSparse::Experimental::spadd_numeric(handle, a_rowmap, a_entries, a_values, alpha, b_rowmap, b_entries, b_values, beta, c_rowmap, c_entries, c_values);`
+Usage: `KokkosSparse::spadd_numeric (handle, alpha, a, beta, b, c);`
 
 Add two sparse matrices.
 
@@ -38,47 +34,6 @@ Add two sparse matrices.
       const BScalar beta,
       const BMatrix& B,
       CMatrix& C);
-
-  template <typename KernelHandle,
-            typename alno_row_view_t_,
-            typename alno_nnz_view_t_,
-            typename blno_row_view_t_,
-            typename blno_nnz_view_t_,
-            typename clno_row_view_t_,
-            typename clno_nnz_view_t_>
-  void spadd_symbolic(
-      KernelHandle* handle, 
-      const alno_row_view_t_ a_rowmap,
-      const alno_nnz_view_t_ a_entries,
-      const blno_row_view_t_ b_rowmap,
-      const blno_nnz_view_t_ b_entries,
-      clno_row_view_t_ c_rowmap);
-
-  template <typename KernelHandle,
-            typename alno_row_view_t_,
-            typename alno_nnz_view_t_,
-            typename ascalar_t_,
-            typename ascalar_nnz_view_t_,
-            typename blno_row_view_t_,
-            typename blno_nnz_view_t_,
-            typename bscalar_t_,
-            typename bscalar_nnz_view_t_,
-            typename clno_row_view_t_,
-            typename clno_nnz_view_t_,
-            typename cscalar_nnz_view_t_>
-  void spadd_numeric(
-      KernelHandle* kernel_handle,
-      const alno_row_view_t_ a_rowmap,
-      const alno_nnz_view_t_ a_entries,
-      const ascalar_nnz_view_t_ a_values,
-      const ascalar_t_ alpha,
-      const blno_row_view_t_ b_rowmap,
-      const blno_nnz_view_t_ b_entries,
-      const bscalar_nnz_view_t_ b_values,
-      const bscalar_t_ beta,
-      const clno_row_view_t_ c_rowmap,
-      clno_nnz_view_t_ c_entries,
-      cscalar_nnz_view_t_ c_values);
 ```
 ### Parameters:
 
