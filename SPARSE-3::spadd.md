@@ -62,7 +62,7 @@ spadd_numeric
 
 ## Example
 
-source code location: `example/wiki/sparse/KokkosSparse_wiki_spadd.cpp`
+example source location: `example/wiki/sparse/KokkosSparse_wiki_spadd.cpp`
 
 ```c++
 #include "Kokkos_Core.hpp"
