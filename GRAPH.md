@@ -9,10 +9,12 @@ The graph coloring handle is extending the KokkosKernels handle to provide optio
 
 # Distance 1 graph coloring
 
-Distance 1 coloring algorithms will ensure that each node and its neighbors have different colors.
+Distance 1 coloring algorithms will ensure that each node has a different color than all of its neighbors.
 
 * [[Graph Coloring|Graph-Coloring]]
 
-# Distance 2 graph coloring
+# Distance 2 and One-sided Bipartite graph coloring
 
-Distance 2 coloring algorithms will ensure that each node, its neighbors and its neighbors' nightbors have different colors.
+Distance 2 coloring algorithms will ensure that each node has a different color than its neighbors and its neighbors' neighbors.
+
+* [[Graph Coloring|D2-Graph-Coloring]]
