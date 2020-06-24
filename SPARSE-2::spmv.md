@@ -41,6 +41,8 @@ spmv(const char mode[],
 
 ## Example
 
+example source location: `example/wiki/sparse/KokkosSparse_wiki_spmv.cpp`
+
 ```c++
 #include "Kokkos_Core.hpp"
 
