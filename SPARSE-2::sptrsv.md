@@ -76,6 +76,13 @@ sptrsv_solve
 #include <KokkosKernels_SparseUtils.hpp>
 
 int main(int argc, char* argv[]) {
+
+  using namespace KokkosSparse;
+  using namespace KokkosSparse::Experimental;
+  using namespace KokkosKernels;
+  using namespace KokkosKernels::Impl;
+  using namespace KokkosKernels::Experimental;
+  
    Kokkos::initialize();
    {
      using scalar_t  = double;
