@@ -41,6 +41,8 @@ spmv(const char mode[],
 
 ## Example
 
+source location: ``
+
 ```c++
 #include "Kokkos_Core.hpp"
 
