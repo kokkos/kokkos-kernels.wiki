@@ -15,6 +15,7 @@ Functions in this category are the equivalent of standard SPARSE-2 type function
 * [[spmv|SPARSE-2::spmv]] Matrix Vector Multiplication
 * [[spmv-struct|SPARSE-2::spmv_struct]] Matrix Vector Multiplication for structured problems
 * [[trsv|SPARSE-2::trsv]] Triangular Solve for `A*x=b`
+* [[sptrsv|SPARSE-2::sptrsv]] Parallelized Sparse Triangular Solve for `L*x=b` or `U*x=b`
 
 # SPARSE 3 Kernels
 

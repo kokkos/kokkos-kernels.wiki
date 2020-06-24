@@ -2,11 +2,13 @@
 
 Header File: `KokkosSparse_sptrsv.hpp`
 
-Usage: `KokkosSparse::sptrsv_symbolic(handle, rowmap, entries, values);`
+Usage: `KokkosSparse::Experimental::sptrsv_symbolic(handle, rowmap, entries, values);`
 
-Usage: `KokkosSparse::sptrsv_solve(handle, rowmap, entries, values, b, x);`
+Usage: `KokkosSparse::Experimental::sptrsv_solve(handle, rowmap, entries, values, b, x);`
 
 Perform sparse triangular solve of linear system with triangular matrix stored in compressed row sparse ("Crs") format.
+
+* Note: This capability is in the `Experimental` namespace, which indicates the interface is subject to change.
 
 ## Interface
 
