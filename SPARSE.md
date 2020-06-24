@@ -30,6 +30,6 @@ Functions in this category are the equivalent of standard SPARSE-3 type function
 Functions in this category are extra SPARSE type functions.
 
 ## Functions: 
-* [[gauss_seidel|SPARSE-2::gauss_seidel]] Iterative method to solve `A*x=b`
+* [[gauss_seidel|SPARSE::gauss_seidel]] Iterative method to solve `A*x=b`
 * [[spiluk|SPARSE::spiluk]] Incomplete LU factorization ILU(k) - symbolic and numeric phases
 
