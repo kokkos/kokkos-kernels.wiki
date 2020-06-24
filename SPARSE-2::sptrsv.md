@@ -235,3 +235,8 @@ int main(int argc, char* argv[]) {
 }
 ```
 
+## TPL support
+
+When the CuSPARSE TPL is enabled at configuration the algorithm is available as an option for sptrsv.
+Set the solver to use CuSPARSE during handle creation with the option `SPTRSVAlgorithm::SPTRSV_CUSPARSE`
+
