@@ -2,61 +2,39 @@
 
 Header File: `KokkosSparse_spgemm.hpp`
 
-Usage: `KokkosSparse::spgemm_symbolic(handle, m, n, k, row_mapA, entriesA, transposeA, row_mapB, entriesB, transposeB, row_mapC);`
+Usage: `KokkosSparse::spgemm_symbolic(handle, A, transposeA, B, transpose, B, C);`
 
-Usage: `KokkosSparse::spgemm_numeric(handle, m, n, k, row_mapA, entriesA, valuesA, transposeA, row_mapB, entriesB, valuesB, transposeB, row_mapC, entriesC, valuesC);`
+Usage: `KokkosSparse::spgemm_numeric(handle, A, transposeA, B, transpose, B, C);`
 
-Add two sparse matrices.
+Multiply two sparse matrices.
 
 ## Interface
 
 ```c++
-template <typename KernelHandle,
-typename alno_row_view_t_,
-typename alno_nnz_view_t_,
-typename blno_row_view_t_,
-typename blno_nnz_view_t_,
-typename clno_row_view_t_>
+template <class KernelHandle,
+          class AMatrix,
+          class BMatrix,
+          class CMatrix>
 void spgemm_symbolic(
-    KernelHandle *handle,
-    typename KernelHandle::const_nnz_lno_t m,
-    typename KernelHandle::const_nnz_lno_t n,
-    typename KernelHandle::const_nnz_lno_t k,
-    alno_row_view_t_ row_mapA,
-    alno_nnz_view_t_ entriesA,
-    bool transposeA,
-    blno_row_view_t_ row_mapB,
-    blno_nnz_view_t_ entriesB,
-    bool transposeB,
-    clno_row_view_t_ row_mapC);
+    KernelHandle& handle,
+    const AMatrix& A,
+    const bool transposeA,
+    const BMatrix& B,
+    const bool transposeB,
+    CMatrix& C);
 
 
-template <typename KernelHandle,
-typename alno_row_view_t_,
-typename alno_nnz_view_t_,
-typename ascalar_nnz_view_t_,
-typename blno_row_view_t_,
-typename blno_nnz_view_t_,
-typename bscalar_nnz_view_t_,
-typename clno_row_view_t_,
-typename clno_nnz_view_t_,
-typename cscalar_nnz_view_t_>
+template <class KernelHandle,
+          class AMatrix,
+          class BMatrix,
+          class CMatrix>
 void spgemm_numeric(
-    KernelHandle *handle,
-    typename KernelHandle::const_nnz_lno_t m,
-    typename KernelHandle::const_nnz_lno_t n,
-    typename KernelHandle::const_nnz_lno_t k,
-    alno_row_view_t_ row_mapA,
-    alno_nnz_view_t_ entriesA,
-    ascalar_nnz_view_t_ valuesA,
-    bool transposeA,
-    blno_row_view_t_ row_mapB,
-    blno_nnz_view_t_ entriesB,
-    bscalar_nnz_view_t_ valuesB,
-    bool transposeB,
-    clno_row_view_t_ row_mapC,
-    clno_nnz_view_t_ &entriesC,
-    cscalar_nnz_view_t_ &valuesC);
+    KernelHandle& handle,
+    const AMatrix& A,
+    const bool transposeA,
+    const BMatrix& B,
+    const bool transposeB,
+    CMatrix& C);
 
 ```
 ### Parameters:
@@ -64,37 +42,21 @@ void spgemm_numeric(
 spgemm_symbolic
 ```
   * KernelHandle
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
+  * InputMatrix: A `KokkosSparse::CrsMatrix`
   * InputModeBool: Currently must be "false" (transpose not yet implemented)
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
+  * InputMatrix: A `KokkosSparse::CrsMatrix`
   * InputModeBool: Currently must be "false" (transpose not yet implemented)
-  * Input/OutputRowMap: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputEntries: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputValues: A rank-1 `Kokkos::View` with non-const data type.
+  * Input/OutputMatrix: A `KokkosSparse::CrsMatrix` with non-const data type and no views allocated.
 
 ```c++
 spgemm_numeric
 ```
   * KernelHandle
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputLocalOrdinalType: Integral-type size for matrix dimension
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * InputMatrixValues: A rank-1 `Kokkos::View`
+  * InputMatrix: A `KokkosSparse::CrsMatrix`
   * InputModeBool: Currently must be "false" (transpose not yet implemented)
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * InputMatrixValues: A rank-1 `Kokkos::View`
+  * InputMatrix: A `KokkosSparse::CrsMatrix`
   * InputModeBool: Currently must be "false" (transpose not yet implemented)
-  * Input/OutputRowMap: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputEntries: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputValues: A rank-1 `Kokkos::View` with non-const data type.
+  * Input/OutputMatrix: A `KokkosSparse::CrsMatrix` with non-const data type, all view allocated and a valid row map.
 
 ### Requirements:
 
@@ -104,103 +66,82 @@ spgemm_numeric
 
 ## Example
 
+example source location: `example/wiki/sparse/KokkosSparse_wiki_spgemm.cpp`
+
 ```c++
-#include<Kokkos_Core.hpp>
-#include<KokkosSparse_CrsMatrix.hpp>
-#include<KokkosSparse_spgemm.hpp>
+#include "Kokkos_Core.hpp"
+
+#include "KokkosKernels_default_types.hpp"
+#include "KokkosSparse_spgemm.hpp"
+
+#include "KokkosKernels_Test_Structured_Matrix.hpp"
+
+using Scalar  = default_scalar;
+using Ordinal = default_lno_t;
+using Offset  = default_size_type;
+using Layout  = default_layout;
 
 int main(int argc, char* argv[]) {
-   Kokkos::initialize();
+  Kokkos::initialize();
 
-   typedef double scalar_t;
-   typedef int lno_t;
-   typedef Kokkos::DefaultExecutionSpace Device;
+  using device_type = typename Kokkos::Device<
+      Kokkos::DefaultExecutionSpace,
+      typename Kokkos::DefaultExecutionSpace::memory_space>;
+  using execution_space = typename device_type::execution_space;
+  using memory_space    = typename device_type::memory_space;
+  using matrix_type =
+      typename KokkosSparse::CrsMatrix<Scalar, Ordinal, device_type, void,
+                                       Offset>;
 
-   typedef typename KokkosSparse::CrsMatrix<scalar_t, lno_t, Device> crsMat_t;
-   // Create and fill matrices to multiply, input_mat and input_mat2
-   // ...
+  int return_value = 0;
 
-   typedef typename crsMat_t::StaticCrsGraphType graph_t;
-   typedef typename graph_t::row_map_type::non_const_type lno_view_t;
-   typedef typename graph_t::entries_type::non_const_type   lno_nnz_view_t;
-   typedef typename crsMat_t::values_type::non_const_type scalar_view_t;
+  {
+    // The mat_structure view is used to generate a matrix using
+    // finite difference (FD) or finite element (FE) discretization
+    // on a cartesian grid.
+    // Each row corresponds to an axis (x, y and z)
+    // In each row the first entry is the number of grid point in
+    // that direction, the second and third entries are used to apply
+    // BCs in that direction.
+    Kokkos::View<Ordinal* [3], Kokkos::HostSpace> mat_structure(
+        "Matrix Structure", 2);
+    mat_structure(0, 0) = 10;  // Request 10 grid point in 'x' direction
+    mat_structure(0, 1) = 1;   // Add BC to the left
+    mat_structure(0, 2) = 1;   // Add BC to the right
+    mat_structure(1, 0) = 10;  // Request 10 grid point in 'y' direction
+    mat_structure(1, 1) = 1;   // Add BC to the bottom
+    mat_structure(1, 2) = 1;   // Add BC to the top
 
-   typedef typename lno_view_t::value_type size_type;
-   typedef typename lno_nnz_view_t::value_type lno_t;
-   typedef typename scalar_view_t::value_type scalar_t;
+    matrix_type A =
+        Test::generate_structured_matrix2D<matrix_type>("FD", mat_structure);
+    matrix_type B =
+        Test::generate_structured_matrix2D<matrix_type>("FE", mat_structure);
+    matrix_type C;
 
-   // Create KokkosKernelHandle
-   typedef KokkosKernels::Experimental::KokkosKernelsHandle
-      <size_type, lno_t, scalar_t,
-      typename Device::execution_space, typename Device::memory_space,typename Device::memory_space > KernelHandle;
+    // Create KokkosKernelHandle
+    using KernelHandle = KokkosKernels::Experimental::KokkosKernelsHandle<
+        Offset, Ordinal, Scalar, execution_space, memory_space, memory_space>;
+    KernelHandle kh;
+    kh.set_team_work_size(16);
+    kh.set_dynamic_scheduling(true);
 
-   KernelHandle kh; 
-   kh.set_team_work_size(16);
-   kh.set_dynamic_scheduling(true);
+    // Select an spgemm algorithm, limited by configuration at compile-time and
+    // set via the handle Some options: {SPGEMM_KK_MEMORY, SPGEMM_KK_SPEED,
+    // SPGEMM_KK_MEMSPEED, /*SPGEMM_CUSPARSE, */ SPGEMM_MKL}
+    std::string myalg("SPGEMM_KK_MEMORY");
+    KokkosSparse::SPGEMMAlgorithm spgemm_algorithm =
+        KokkosSparse::StringToSPGEMMAlgorithm(myalg);
+    kh.create_spgemm_handle(spgemm_algorithm);
 
-   // Select an spgemm algorithm, limited by configuration at compile-time and set via the handle
-   // Some options: {SPGEMM_KK_MEMORY, SPGEMM_KK_SPEED, SPGEMM_KK_MEMSPEED, /*SPGEMM_CUSPARSE, */ SPGEMM_MKL}
-   KokkosSparse::SPGEMMAlgorithm spgemm_algorithm = SPGEMM_KK_MEMORY;
-   kh.create_spgemm_handle(spgemm_algorithm);
+    KokkosSparse::spgemm_symbolic(kh, A, false, B, false, C);
+    KokkosSparse::spgemm_numeric(kh, A, false, B, false, C);
 
-   const size_t num_rows_1 = input_mat.numRows();
-   const size_t num_rows_2 = input_mat2.numRows();
-   const size_t num_cols_2 = input_mat2.numCols();
+    std::cout << "spgemm was performed correctly!" << std::endl;
+  }
 
-   const size_t num_cols_1 = input_mat.numCols();
-   // Require num_rows_2 == num_cols_1 is true
+  Kokkos::finalize();
 
-   // Prepare resultant matrix
-   lno_view_t row_mapC ("non_const_lnow_row", num_rows_1 + 1);
-   lno_nnz_view_t  entriesC;
-   scalar_view_t valuesC;
-
-
-   KokkosSparse::Experimental::spgemm_symbolic (
-      &kh,
-      num_rows_1,
-      num_rows_2,
-      num_cols_2,
-      input_mat.graph.row_map,
-      input_mat.graph.entries,
-      false,
-      input_mat2.graph.row_map,
-      input_mat2.graph.entries,
-      false,
-      row_mapC
-   );
-
-   size_t c_nnz_size = kh.get_spgemm_handle()->get_c_nnz();
-   if (c_nnz_size){
-     entriesC = lno_nnz_view_t (Kokkos::ViewAllocateWithoutInitializing("entriesC"), c_nnz_size);
-     valuesC = scalar_view_t (Kokkos::ViewAllocateWithoutInitializing("valuesC"), c_nnz_size);
-   }
-
-   KokkosSparse::Experimental::spgemm_numeric(
-      &kh,
-      num_rows_1,
-      num_rows_2,
-      num_cols_2,
-      input_mat.graph.row_map,
-      input_mat.graph.entries,
-      input_mat.values,
-      false,
-      input_mat2.graph.row_map,
-      input_mat2.graph.entries,
-      input_mat2.values,
-      false,
-      row_mapC,
-      entriesC,
-      valuesC
-   );
-
-
-   graph_t static_graph (entriesC, row_mapC);
-   crsMat_t crsmat("CrsMatrix", num_cols_2, valuesC, static_graph);
-   
-   kh.destroy_spgemm_handle();
-
-   Kokkos::finalize();
+  return return_value;
 }
 ```
 
