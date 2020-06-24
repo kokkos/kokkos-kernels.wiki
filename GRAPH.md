@@ -17,4 +17,4 @@ Distance 1 coloring algorithms will ensure that each node has a different color 
 
 Distance 2 coloring algorithms will ensure that each node has a different color than its neighbors and its neighbors' neighbors.
 
-* [[Graph Coloring|D2-Graph-Coloring]]
+* [[Distance-2 Graph Coloring|D2-Graph-Coloring]]
