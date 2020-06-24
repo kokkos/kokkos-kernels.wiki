@@ -63,75 +63,75 @@ spadd_numeric
 ## Example
 
 ```c++
-#include<Kokkos_Core.hpp>
-#include<KokkosSparse_CrsMatrix.hpp>
-#include<KokkosSparse_spadd.hpp>
+#include "Kokkos_Core.hpp"
+
+#include "KokkosKernels_default_types.hpp"
+#include "KokkosSparse_spadd.hpp"
+
+#include "KokkosKernels_Test_Structured_Matrix.hpp"
+
+using Scalar  = default_scalar;
+using Ordinal = default_lno_t;
+using Offset  = default_size_type;
+using Layout  = default_layout;
 
 int main(int argc, char* argv[]) {
-   Kokkos::initialize();
+  Kokkos::initialize();
 
-   int numRows = atoi(argv[1]);
+  using device_type = typename Kokkos::Device<
+      Kokkos::DefaultExecutionSpace,
+      typename Kokkos::DefaultExecutionSpace::memory_space>;
+  using execution_space = typename device_type::execution_space;
+  using memory_space    = typename device_type::memory_space;
+  using matrix_type =
+      typename KokkosSparse::CrsMatrix<Scalar, Ordinal, device_type, void,
+                                       Offset>;
 
-   typedef scalar_t double;
-   typedef lno_t int;
-   typedef Kokkos::DefaultExecutionSpace Device;
+  int return_value = 0;
 
-   typedef typename KokkosSparse::CrsMatrix<scalar_t, lno_t, Device> crsMat_t;
+  {
+    // The mat_structure view is used to generate a matrix using
+    // finite difference (FD) or finite element (FE) discretization
+    // on a cartesian grid.
+    // Each row corresponds to an axis (x, y and z)
+    // In each row the first entry is the number of grid point in
+    // that direction, the second and third entries are used to apply
+    // BCs in that direction.
+    Kokkos::View<Ordinal* [3], Kokkos::HostSpace> mat_structure(
+        "Matrix Structure", 2);
+    mat_structure(0, 0) = 10;  // Request 10 grid point in 'x' direction
+    mat_structure(0, 1) = 1;   // Add BC to the left
+    mat_structure(0, 2) = 1;   // Add BC to the right
+    mat_structure(1, 0) = 10;  // Request 10 grid point in 'y' direction
+    mat_structure(1, 1) = 1;   // Add BC to the bottom
+    mat_structure(1, 2) = 1;   // Add BC to the top
 
-   typedef typename crsMat_t::size_type size_t;
+    matrix_type A =
+        Test::generate_structured_matrix2D<matrix_type>("FD", mat_structure);
+    matrix_type B =
+        Test::generate_structured_matrix2D<matrix_type>("FE", mat_structure);
+    matrix_type C;
 
-   typedef typename crsMat_t::row_map_type::non_const_type row_map_type;
-   typedef typename crsMat_t::index_type::non_const_type entries_type;
-   typedef typename crsMat_t::values_type::non_const_type values_type;
-   // Now create and fill crsMat_t matrices A and B
-   // ...
-   
+    // Create KokkosKernelHandle
+    using KernelHandle = KokkosKernels::Experimental::KokkosKernelsHandle<
+        Offset, Ordinal, Scalar, execution_space, memory_space, memory_space>;
+    KernelHandle kh;
+    kh.create_spadd_handle(false);
 
-   // Create a KokkosKernelsHandle
-   typedef typename KokkosKernels::Experimental::KokkosKernelsHandle<size_type, lno_t, scalar_t,
-     typename Device::execution_space, typename Device::memory_space, typename Device::memory_space> KernelHandle;
-
-   KernelHandle handle;
-   handle.create_spadd_handle(false);
-   auto addHandle = handle.get_spadd_handle();
-
-   // Create View components for result crsMat_t matrix C
-   row_map_type c_row_map("C row map", numRows + 1);
-
-   KokkosSparse::Experimental::spadd_symbolic<
-    KernelHandle,
-    typename row_map_type::const_type,
-    typename entries_type::const_type,
-    typename row_map_type::const_type,
-    typename entries_type::const_type,
-    row_map_type,
-    entries_type>
-    (&handle, A.graph.row_map, A.graph.entries, B.graph.row_map, B.graph.entries, c_row_map);
-
-   values_type c_values("C values", addHandle->get_max_result_nnz());
-   entries_type c_entries("C entries", addHandle->get_max_result_nnz());
-
-   KokkosSparse::Experimental::spadd_numeric<
-    KernelHandle,
-    typename row_map_type::const_type,
-    typename entries_type::const_type,
-    scalar_t, typename values_type::const_type,
-    typename row_map_type::const_type,
-    typename entries_type::const_type,
-    scalar_t, typename values_type::const_type,
-    row_map_type, entries_type, values_type>
-    (&handle, A.graph.row_map, A.graph.entries, A.values, 1,
-     B.graph.row_map, B.graph.entries, B.values, 1,
-     c_row_map, c_entries, c_values);
+    const Scalar alpha = 2.5;
+    const Scalar beta  = 1.2;
 
 
-   // Create a CrsMatrix to store the resultant matrix C
-   crsMat_t C("C", numRows, numRows, addHandle->get_max_result_nnz(), c_values, c_row_map, c_entries);
+    KokkosSparse::spadd_symbolic(&kh, A, B, C);
+    KokkosSparse::spadd_numeric(&kh, alpha, A, beta, B, C);
+    kh.destroy_spadd_handle();
 
-   // Destroy the handle
-   handle.destroy_spadd_handle();
+    std::cout << "spadd was performed correctly!" << std::endl;
+  }
 
-   Kokkos::finalize();
+  Kokkos::finalize();
+
+  return return_value;
 }
 ```
 
