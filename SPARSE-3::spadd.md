@@ -41,27 +41,19 @@ Add two sparse matrices.
 spadd_symbolic
 ```
   * KernelHandle
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * Input/OutputRowMap: A rank-1 `Kokkos::View` with non-const data type.
+  * InputMatrix: A `KokkosSparse::CrsMatrix`
+  * InputMatrix: A `KokkosSparse::CrsMatrix`
+  * Input/OutputMatrix: A `KokkosSparse::CrsMatrix` preferably with no views allocated.
 
 ```c++
 spadd_numeric
 ```
   * KernelHandle
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * InputMatrixValues: A rank-1 `Kokkos::View`
   * InputScalarType: Scalar multiplier for first input matrix
-  * InputMatrixRowMap: A rank-1 `Kokkos::View`
-  * InputMatrixEntries: A rank-1 `Kokkos::View`
-  * InputMatrixValues: A rank-1 `Kokkos::View`
+  * InputMatrix: A `KokkosSparse::CrsMatrix`
   * InputScalarType: Scalar multiplier for second input matrix
-  * Input/OutputRowMap: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputEntries: A rank-1 `Kokkos::View` with non-const data type.
-  * Input/OutputValues: A rank-1 `Kokkos::View` with non-const data type.
+  * InputMatrix: A `KokkosSparse::CrsMatrix`
+  * Input/OutputMatrix: A `KokkosSparse::CrsMatrix` with all views allocated and a valid row_map.
 
 ### Requirements:
 
