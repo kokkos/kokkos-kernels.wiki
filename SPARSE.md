@@ -16,13 +16,13 @@ Functions in this category are the equivalent of standard SPARSE-2 type function
 * [[spmv-struct|SPARSE-2::spmv_struct]] Matrix Vector Multiplication for structured problems
 * [[trsv|SPARSE-2::trsv]] Triangular Solve for `A*x=b`
 * [[sptrsv|SPARSE-2::sptrsv]] Parallelized Sparse Triangular Solve for `L*x=b` or `U*x=b`
+* [[spadd|SPARSE-3::spadd]] Matrix Matrix Addition - symbolic and numeric phases
 
 # SPARSE 3 Kernels
 
 Functions in this category are the equivalent of standard SPARSE-3 type functions.
 
 ## Functions: 
-* [[spadd|SPARSE-3::spadd]] Matrix Matrix Addition - symbolic and numeric phases
 * [[spgemm|SPARSE-3::spgemm]] Matrix Matrix Multiplication - symbolic and numeric phases
 
 # SPARSE Extra Kernels
