@@ -15,6 +15,7 @@ In order to do all this we came up with a design which has 3 functionality layer
 1. User Interface: void foo(ViewType a, Scalar alpha): accepts views of all kinds and combinations; calls the specialization layer
 2. Specialization Layer: struct Foo { static void foo(ViewInternalType a, Scalar alpha); }; makes sure that only the minimally necessary number of instantiations exists, serves as ETI specialization layer, serves as TPL specialization layer
 3. Implementation Layer: This is called by the specialization layer, and has the actual functors etc.
+
 Now I want to go through a couple of design aspects in the next posts.
 
 ## File Structure Overview
