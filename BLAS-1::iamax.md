@@ -22,7 +22,7 @@ typename XVector::size_type iamax (const XVector& x);
   * `x.rank == 1`
 
 ## Single and MultiVector Interface
-
+This non-blocking interface executes in `XVector::execution_space`.
 ```c++
 template<class ReturnVector, class XVector>
 void iamax (const ReturnVector& r, const XVector& x);
