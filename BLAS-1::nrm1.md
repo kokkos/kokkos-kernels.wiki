@@ -23,7 +23,7 @@ nrm1 (const VectorX& X);
   * `X.rank == 1`
 
 ## Interface Single and MultiVector
-This non-blocking function executes in `VectorX::execution_space`.
+This non-blocking interface executes in `VectorX::execution_space`.
 ```c++
 template<class ReturnVector, class VectorX>
 void nrm1 (const ReturnVector& R, const VectorX& X);
