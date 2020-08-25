@@ -26,7 +26,7 @@ dot (const VectorX& X, const VectorY& Y);
   * `Y.extent(0) == X.extent(0)`
 
 ## Interface Single and MultiVector
-
+This non-blocking interface executes in `VectorX::execution_space`.
 ```c++
 template<class ReturnVector, class VectorX, class VectorY>
 void dot (const ReturnVector& R, const VectorX& X, const VectorY& Y);
