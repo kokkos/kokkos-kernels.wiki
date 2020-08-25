@@ -8,9 +8,9 @@ Usage: `nrm = KokkosBlas::nrminf(x);`
 Computes the max of all absolute values of `x`. 
 
 ## Interface Single Vector Only
-
+This blocking interface calls `Kokkos::fence` on all execution spaces.
 ```c++
-template<class VectorX, class VectorY>
+template<class VectorX>
 InnerProductSpaceTraits<VectorX::non_const_value_type>::mag_type
 nrminf (const VectorX& X);
 ```
@@ -23,7 +23,7 @@ nrminf (const VectorX& X);
   * `X.rank == 1`
 
 ## Interface Single and MultiVector
-
+This non-blocking interface executes in `VectorX::execution_space`.
 ```c++
 template<class ReturnVector, class VectorX>
 void nrminf (const ReturnVector& R, const VectorX& X);
