@@ -8,7 +8,7 @@ Usage: `nrm = KokkosBlas::nrm1(x);`
 Computes the sum of all absolute values of `x`. 
 
 ## Interface Single Vector Only
-
+This blocking interface calls `Kokkos::fence` on all execution spaces.
 ```c++
 template<class VectorX, class VectorY>
 InnerProductSpaceTraits<VectorX::non_const_value_type>::mag_type
