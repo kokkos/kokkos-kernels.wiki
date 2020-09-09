@@ -1,29 +1,45 @@
+# Overview
+The intended use-case for `KokkosBlas` functions is for operating on a single set of vectors. For operating on multiple sets of vectors, see the [[KokkosBatched|Batched-BLAS-and-LAPACK]] BLAS and LAPACK functions. There are nine BLAS-1 functions listed [[below|BLAS#functions-with-an-overload-that-calls-kokkosfence]] which call `Kokkos::fence` internally; all other `KokkosBlas` functions do not call `Kokkos::fence`. If the caller specifies the result vector type as a template argument, the caller is responsible for determining when to `Kokkos::fence`.
+
 # BLAS 1 Kernels
 
 Functions in this category are the equivalent of standard BLAS-1 type functions. In addition to taking `Kokkos::View` instead of raw pointers, these functions are also able to operate on multi-vectors, that is 2D-objects, where the second dimension is treated as a vector id, and the 1D BLAS operations are applied to each vector respectively. 
 
 ## Top Level Functions:
 Functions which use a full execution space instance:
- 
 * [[abs|BLAS-1::abs]] Element wise absolute value. `y[i] = |x[i]|`
 * [[axpy|BLAS-1::axpy]] Vector addition `y[i] = y[i] + alpha * x[i]`
 * [[axpby|BLAS-1::axpby]] Vector addition `y[i] = beta * y[i] + alpha * x[i]`
-* [[dot|BLAS-1::dot]] Inner product. `delta = SUM_i(y[i] * x[i])`
 * [[fill|BLAS-1::fill]] Setting each element of a vector. `x[i] = alpha`
-* [[iamax|BLAS-1::iamax]] Finding index of element having max. absolute value of a vector. `ARGMAX_i( |x[i]| )`
+* [[dot|BLAS-1::dot#interface-single-and-multivector]] Inner product. `delta = SUM_i(y[i] * x[i])`
 * [[mult|BLAS-1::mult]] Elememt wise multiplication of two vectors `y[i] = beta * y[i] + alpha * a[i] * x[i]`
-* [[nrm1|BLAS-1::nrm1]] 1-Norm of a vector. `nrm1 = SUM_i( |x[i]| )`
-* [[nrm2|BLAS-1::nrm2]] 2-Norm of a vector. `nrm2 = SQRT(SUM_i( |x[i]| * |x[i]| ))`
-* [[nrm2_squared|BLAS-1::nrm2_squared]] Square of a 2-Norm of a vector. `nrm2 = SUM_i( |x[i]| * |x[i]| )`
-* [[nrm2w|BLAS-1::nrm2w]] Weighted 2-Norm of a vector. 
-  `nrm2 = SQRT(SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| ))`
-* [[nrm2w_squared|BLAS-1::nrm2w_squared]] Square of a weighted 2-Norm of a vector. 
-  `nrm2 = SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| )`
-* [[nrminf|BLAS-1::nrminf]] Inf-Norm of a vector. `nrminf = MAX_i( |x[i]| )`
+* [[iamax|BLAS-1::iamax#single-and-multivector-interface]] Finding index of element having max. absolute value of a vector. `ARGMAX_i( |x[i]| )`
 * [[reciprocal|BLAS-1::reciprocal]] Element wise reciprocal of a vector. `y[i] = 1/x[i]`
 * [[scal|BLAS-1::scal]] Element wise multiplication of a vector with a scalar. `y[i] = alpha * x[i]`
-* [[sum|BLAS-1::sum]] Sum of all elements in a vector. `sum = SUM_i( x[i] )`
+* [[nrm1|BLAS-1::nrm1#interface-single-and-multivector]] 1-Norm of a vector. `nrm1 = SUM_i( |x[i]| )`
+* [[nrm2|BLAS-1::nrm2#interface-single-and-multivector]] 2-Norm of a vector. `nrm2 = SQRT(SUM_i( |x[i]| * |x[i]| ))`
+* [[nrm2_squared|BLAS-1::nrm2_squared#interface-single-and-multivector]] Square of a 2-Norm of a vector. `nrm2 = SUM_i( |x[i]| * |x[i]| )`
+* [[nrm2w|BLAS-1::nrm2w#interface-single-and-multivector]] Weighted 2-Norm of a vector. 
+  `nrm2 = SQRT(SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| ))`
+* [[nrm2w_squared|BLAS-1::nrm2w_squared#interface-single-and-multivector]] Square of a weighted 2-Norm of a vector. 
+  `nrm2 = SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| )`
+* [[nrminf|BLAS-1::nrminf#interface-single-and-multivector]] Inf-Norm of a vector. `nrminf = MAX_i( |x[i]| )`
 * [[update|BLAS-1::update]] Vector addition `z[i] = gamma * z[i] + alpha * x[i] + beta * y[i]`
+* [[sum|BLAS-1::sum#single-and-multivector-interface]] Sum of all elements in a vector. `sum = SUM_i( x[i] )`
+
+### Functions with an overload that calls Kokkos::fence
+The following BLAS-1 functions provide a single vector interface that calls `Kokkos::fence` internally due to the result vector residing on the host. For details about which execution space `Kokkos::fence` is called on, see the link to each functions' documentation. Use any overload which accepts a result vector type as a template argument to avoid `Kokkos::fence` being called within these BLAS-1 functions.
+* [[dot|BLAS-1::dot#interface-single-vector-only]] Inner product. `delta = SUM_i(y[i] * x[i])`
+* [[iamax|BLAS-1::iamax#single-vector-interface]] Finding index of element having max. absolute value of a vector. `ARGMAX_i( |x[i]| )`
+* [[nrm1|BLAS-1::nrm1#interface-single-vector-only]] 1-Norm of a vector. `nrm1 = SUM_i( |x[i]| )`
+* [[nrm2|BLAS-1::nrm2#interface-single-vector-only]] 2-Norm of a vector. `nrm2 = SQRT(SUM_i( |x[i]| * |x[i]| ))`
+* [[nrm2_squared|BLAS-1::nrm2_squared#interface-single-vector-only]] Square of a 2-Norm of a vector. `nrm2 = SUM_i( |x[i]| * |x[i]| )`
+* [[nrm2w|BLAS-1::nrm2w#interface-single-vector-only]] Weighted 2-Norm of a vector. 
+  `nrm2 = SQRT(SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| ))`
+* [[nrm2w_squared|BLAS-1::nrm2w_squared#interface-single-vector-only]] Square of a weighted 2-Norm of a vector. 
+  `nrm2 = SUM_i( |x[i]| / |w[i]| * |x[i]| / |w[i]| )`
+* [[nrminf|BLAS-1::nrminf#interface-single-vector-only]] Inf-Norm of a vector. `nrminf = MAX_i( |x[i]| )`
+* [[sum|BLAS-1::sum#single-vector-interface]] Sum of all elements in a vector. `sum = SUM_i( x[i] )`
 
 ## Team Level Functions:
 Functions which use a full execution space instance:

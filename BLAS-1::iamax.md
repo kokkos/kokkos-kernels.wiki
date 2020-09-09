@@ -8,7 +8,7 @@ Usage: `max_loc = KokkosBlas::iamax(x);`
 Return the (smallest) index of the element of the maximum magnitude of `x`. 
 
 ## Single Vector Interface
-
+This blocking interface calls `Kokkos::fence` on all execution spaces.
 ```c++
 template<class XVector>
 typename XVector::size_type iamax (const XVector& x);
@@ -22,7 +22,7 @@ typename XVector::size_type iamax (const XVector& x);
   * `x.rank == 1`
 
 ## Single and MultiVector Interface
-
+This non-blocking interface executes in `XVector::execution_space`.
 ```c++
 template<class ReturnVector, class XVector>
 void iamax (const ReturnVector& r, const XVector& x);

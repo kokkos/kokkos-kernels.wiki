@@ -8,7 +8,7 @@ Usage: `sum = KokkosBlas::sum(x);`
 Return the sum of elements of `x`, or replace entry of `r` with sum of corresponding multi-vector entries of `x`. 
 
 ## Single Vector Interface
-
+This blocking interface calls `Kokkos::fence` on all execution spaces.
 ```c++
 template<class XVector>
 typename XVector::size_type sum (const XVector& x);
@@ -22,7 +22,7 @@ typename XVector::size_type sum (const XVector& x);
   * `x.rank == 1`
 
 ## Single and MultiVector Interface
-
+This non-blocking interface executes in `XVector::execution_space`.
 ```c++
 template<class ReturnVector, class XVector>
 void sum (const ReturnVector& r, const XVector& x);

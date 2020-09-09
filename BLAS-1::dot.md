@@ -9,7 +9,7 @@ Multiplies each value of `x(i)` [`x(i,j)`] with `y(i)` or [`y(i,j)`] and compute
 (If x and y have scalar type `Kokkos::complex`, the complex conjugate of `x(i)` or `x(i,j)` will be used.) 
 
 ## Interface Single Vector only
-
+This blocking interface calls `Kokkos::fence` on all execution spaces.
 ```c++
 template<class VectorX, class VectorY>
 InnerProductSpaceTraits<VectorX::non_const_value_type>::dot_type
@@ -26,7 +26,7 @@ dot (const VectorX& X, const VectorY& Y);
   * `Y.extent(0) == X.extent(0)`
 
 ## Interface Single and MultiVector
-
+This non-blocking interface executes in `VectorX::execution_space`.
 ```c++
 template<class ReturnVector, class VectorX, class VectorY>
 void dot (const ReturnVector& R, const VectorX& X, const VectorY& Y);
