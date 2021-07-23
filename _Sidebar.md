@@ -19,7 +19,8 @@
 * ## **[[GRAPH|GRAPH]]**
   * ### **[[Graph Coloring (Distance-1)|Graph-Coloring]]**
   * ### **[[Graph Coloring (Distance-2)|D2-Graph-Coloring]]**
-
+# **[[Examples|Examples]]**
+* ## **[[GMRES Solver|GMRESSolverEx]]**
 # **[[Benchmarks|Benchmarks]]**
 * ## **[[BLAS|Benchmarks::BLAS]]**
 * ## **[[SPARSE|Benchmarks::SPARSE]]**
