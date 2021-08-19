@@ -74,28 +74,33 @@ public:
     numCols_ (0)
   {}
 
-  //! Copy constructor (shallow copy).
-  template<typename SType,
-           typename OType,
-           class DType,
-           class MTType,
-           typename IType>
+  //! Copy constructor (shallow copy - views of B must be assignable to views of *this).
+  template<typename InScalar,
+           typename InOrdinal,
+           class InDevice,
+           class InMemTraits,
+           typename InSizeType>
   KOKKOS_INLINE_FUNCTION
-  CrsMatrix (const CrsMatrix<SType,OType,DType,MTType,IType> & B)
-}
+  CrsMatrix (const CrsMatrix<InScalar,InOrdinal,InDevice,InMemTraits,InSizeType> & B);
 
-  /// \brief Construct with a graph that will be shared.
+  //! Deep copy constructor (can cross spaces)
+  template<typename InScalar, typename InOrdinal, typename InDevice, typename InMemTraits, typename InSizeType>
+  CrsMatrix (const std::string&,
+      const CrsMatrix<InScalar, InOrdinal, InDevice, InMemTraits, InSizeType>& mat_);
+
+  /// \brief Construct with a graph that will be shared. graph_'s views must be assignable to this->graph's views.
   ///
-  /// Allocate the values array for subsquent fill.
-  CrsMatrix (const std::string& arg_label,
-             const staticcrsgraph_type& arg_graph)
+  /// Allocate the values array for subsequent fill.
+  template<typename InOrdinal, typename InLayout, typename InDevice, typename InMemTraits, typename InSizeType>
+  CrsMatrix (const std::string& label,
+             const Kokkos::StaticCrsGraph<InOrdinal, InLayout, InDevice, InMemTraits, InSizeType>& graph_);
 
   /// \brief Constructor that copies raw arrays of host data in
-  ///   coordinate format.
+  ///   3-array CRS (compresed row storage) format.
   ///
-  /// On input, each entry of the sparse matrix is stored in val[k],
-  /// with row index rows[k] and column index cols[k].  We assume that
-  /// the entries are sorted in increasing order by row index.
+  /// On input, the entries must be sorted by row. \c rowmap determines where each row begins
+  /// and ends. For each entry k (0 <= k < annz), \c cols[k] gives the adjacent column,
+  /// and \c val[k] gives the corresponding matrix value.
   ///
   /// This constructor is mainly useful for benchmarking or for
   /// reading the sparse matrix's data from a file.
@@ -104,21 +109,19 @@ public:
   /// \param nrows [in] The number of rows.
   /// \param ncols [in] The number of columns.
   /// \param annz [in] The number of entries.
-  /// \param val [in] The entries.
-  /// \param rows [in] The row indices.  rows[k] is the row index of
-  ///   val[k].
-  /// \param cols [in] The column indices.  cols[k] is the column
-  ///   index of val[k].
-  /// \param pad [in] If true, pad the sparse matrix's storage with
-  ///   zeros in order to improve cache alignment and / or
-  ///   vectorization.
+  /// \param val [in] The values.
+  /// \param rowmap [in] The row offsets. The values/columns in row k begin at index
+  ///   \c rowmap[k] and end at \c rowmap[k+1]-1 (inclusive). This means the array
+  ///   must have length \c nrows+1.
+  /// \param cols [in] The column indices. \c cols[k] is the column
+  ///   index of entry k, with a corresponding value of \c val[k] .
   CrsMatrix (const std::string &label,
              OrdinalType nrows,
              OrdinalType ncols,
              size_type annz,
              ScalarType* val,
-             OrdinalType* rows,
-             OrdinalType* cols)
+             OrdinalType* rowmap,
+             OrdinalType* cols);
 
   /// \brief Constructor that accepts a row map, column indices, and
   ///   values.
@@ -140,12 +143,12 @@ public:
              const size_type annz,
              const values_type& vals,
              const row_map_type& rows,
-             const index_type& cols)
+             const index_type& cols);
 
   /// \brief Constructor that accepts a a static graph, and values.
   ///
   /// The matrix will store and use the row map, indices, and values
-  /// directly (by view, not by deep copy).
+  /// directly (by view, not by deep copy), so they must be directly assignable to the views of *this.
   ///
   /// \param label [in] The sparse matrix's label.
   /// \param nrows [in] The number of rows.
@@ -155,24 +158,25 @@ public:
   /// \param rows [in/out] The row map (containing the offsets to the
   ///   data in each row).
   /// \param cols [in/out] The column indices.
-  CrsMatrix (const std::string& /* label */,
+  template<typename InOrdinal, typename InLayout, typename InDevice, typename InMemTraits, typename InSizeType>
+  CrsMatrix (const std::string&,
              const OrdinalType& ncols,
              const values_type& vals,
-             const staticcrsgraph_type& graph_)
+             const Kokkos::StaticCrsGraph<InOrdinal, InLayout, InDevice, InMemTraits, InSizeType>& graph_);
 
   //! Attempt to assign the input matrix to \c *this.
   template<typename aScalarType, typename aOrdinalType, class aDevice, class aMemoryTraits,typename aSizeType>
   CrsMatrix&
-  operator= (const CrsMatrix<aScalarType, aOrdinalType, aDevice, aMemoryTraits, aSizeType>& mtx)
+  operator= (const CrsMatrix<aScalarType, aOrdinalType, aDevice, aMemoryTraits, aSizeType>& mtx);
 
   //! The number of rows in the sparse matrix.
-  KOKKOS_INLINE_FUNCTION ordinal_type numRows () const
+  KOKKOS_INLINE_FUNCTION ordinal_type numRows () const;
 
   //! The number of columns in the sparse matrix.
-  KOKKOS_INLINE_FUNCTION ordinal_type numCols () const
+  KOKKOS_INLINE_FUNCTION ordinal_type numCols () const;
 
   //! The number of stored entries in the sparse matrix.
-  KOKKOS_INLINE_FUNCTION size_type nnz () const
+  KOKKOS_INLINE_FUNCTION size_type nnz () const;
 ```
 
 ## Example 
