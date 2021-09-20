@@ -10,6 +10,7 @@
   * ### **[[cuBLAS Support|BLAS#TPLcuBLAS]]**
   * ### **[[MAGMA Support|BLAS#TPLMAGMA]]**
 * ## **[[Batched BLAS and LAPACK|Batched-BLAS-and-LAPACK]]**
+  * ### **[[Available Functions|Batched-BLAS-and-LAPACK#list-of-available-functions]]**
 * ## **[[SPARSE|SPARSE]]**
   * ### **[[CONTAINERS CRSMatrix|SPARSE#containers]]**
   * ### **[[SPARSE-1|SPARSE#sparse-1-kernels]]**
