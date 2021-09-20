@@ -241,6 +241,66 @@ KokkosBatched_Trtri_Decl.hpp
 KokkosBatched_Trtri_Serial_Impl.hpp
 ```
 
+## SVD (singular value decomposition)
+### Full decomposition
+```
+/// [template] AViewType
+/// [template] UViewType
+/// [template] VtViewType
+/// [template] SViewType
+/// [template] WViewType
+/// [in] A: 2D view (m x n).
+///      Will be overwritten by routine and contents after return are undefined.
+/// [out] U: 2D view (m x m).
+///       Will contain left singular vectors (in columns).
+/// [out] s: 1D view (min(m, n)).
+///       Will contain singular values.
+/// [out] Vt: 2D view (n x n).
+///       Will contain right singular vectors, transposed (in rows).
+/// W: 1D work view (length max(m, n) or greater).
+///      Must be contiguous. Contents undefined after return.
+///      Unlike LAPACK, there's no faster path for when it's larger than the minimum.
+int KokkosBatched::SerialSVD::invoke(
+  KokkosBatched::SVD_USV_Tag,
+  const AViewType &A,
+  const UViewType &U,
+  const SViewType &s,
+  const VtViewType &Vt,
+  const WViewType &W);
+```
+Computes the full singular value decomposition (SVD) of a general matrix A. On output, ``A == U * diag(s) * Vt``. ``U`` and ``Vt`` will be orthogonal. ``s`` will contain the singular values: nonnegative values in descending order. Note that Vt (V^T) is the transposed right singular vectors, like in LAPACK's dgesvd interface.
+### Singular values only
+```
+/// [template] AViewType
+/// [template] SViewType
+/// [template] WViewType
+/// [in] A: 2D view (m x n).
+///      Will be overwritten by routine and contents after return are undefined.
+/// [out] s: 1D view (min(m, n)).
+///       Will contain singular values.
+/// W: 1D work view (length at least max(m, n)).
+///       Must be contiguous. Contents undefined after return.
+int KokkosBatched::SerialSVD::invoke(
+  KokkosBatched::SVD_S_Tag,
+  const AViewType &A,
+  const SViewType &s,
+  const WViewType &W);
+```
+Computes the singular value decomposition (SVD) of a general matrix A, producing just the singular values (not vectors). Otherwise, the same as the full version above.
+
+### Example usage
+```
+KokkosBatched::SerialSVD::invoke(KokkosBatched::SVD_USV_Tag(), A, U, sigma, Vt, work);
+KokkosBatched::SerialSVD::invoke(KokkosBatched::SVD_S_Tag(), A, sigma, work);
+```
+
+### Headers
+```
+KokkosBatched_SVD_Decl.hpp
+```
+
+SAND2021-11374 O
+
 ## SIMD
 
 ### DefaultVectorLength
