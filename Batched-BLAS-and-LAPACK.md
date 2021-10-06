@@ -1,7 +1,7 @@
 # Motivation
 
 The Kokkos batched interface provides multiple functor-level interfaces for dense linear algebra (DLA), which corresponds to Kokkos hierarchical parallelism. Unlike other batched BLAS and LAPACK interface<sup>[0](#kj0)</sup>., we do not provide a front-level (or subroutine) interface that launches a streaming parallel kernels. Instead, we provide a functor-level interface that can be used in a Kokkos parallel expressions e.g., parallel for, reduce and scan. The advantage of this approach is that a user can compose various batched dense linear algebra exploiting temporal locality via the functor-level interfaces. For example, consider a use case that small element matrices are created via ``dgemm`` and those matrix are triangular solved by ``lu`` and ``trsv``. A conventional approach using batched BLAS interface would be like the following pseudo code.
-```
+```c++
 int N = 1000; /// # of batch items
 int m = 8;    /// a square matrix size
 
@@ -16,7 +16,7 @@ batched_dtrsv('Lower', AA, BB) /// perform forward substitution
 batched_dtrsv('Upper', AA, BB) /// perform backward substituion
 ```
 Clearly, a performance problem of the above code example comes from the fact that the sequence of the batched functions does not exploit the temporal locality between DLA functions as each batched function sweeps the entire batched matrices or vectors in parallel for a single DLA operation. On the other hand, Kokkos batched APIs provide functor-level interfaces and a user can compose a new batched function. The following example performs the same functionality as the above.
-```
+```c++
 int N = 1000; /// # of batch items
 int m = 8;    /// a square matrix size
 
@@ -49,7 +49,7 @@ In this section, we describe the functor-level parallel interface and Kokkos vie
 ## Array of Matrices and Vectors (Multidimensional Arrays)
 
 Kokkos provides a multidimensional array object, called a View. A Kokkos view has a template argument called array layout to determine the access pattern of the view. The following example shows how a 3d view is indexed according to a different array layout.
-```
+```c++
 /// AA(i,j,k) is mapped to AA.data()[i*AA.stride(0)+j*AA.stride(1)+k*AA.stride(2)]
 
 Kokkos::View<double***,Kokkos::LayoutRight> AA("AA", p, m, n);
@@ -61,7 +61,7 @@ Kokkos::View<double***,Kokkos::LayoutLeft> AA("AA", p, m, n);
 /// AA.stride(0) = 1; AA.stride(1) = p; AA.stride(2) = p*m;
 ```
 To extract a matrix object, we use a subview (a slice) of a view.
-```
+```c++
 auto A = Kokkos::subview(A, i, Kokkos::ALL(), Kokkos::ALL());
 ```
 When ``Kokkos::LayoutRight`` is used, A follows a row major order where ``A.stride(0) = n`` and ``A.stride(1) = 1``. On the other hand, when ``Kokkos::LayoutLeft`` is used, the slice ``A`` is strided where ``A.stride(0) = p`` and ``A.stride(1) = p*m``. The standard BLAS and LAPACK interface requires either of the strides should be one and arbitrary strides needs to be repacked in order to interface BLAS and LAPACK libraries. As seen in this example, arbitrarily strided 2d view (matrix) can be created as a result of slicing a multidimensional array. Thus, Kokkos batched functor-level interface should allow arbitrary column and row strides<sup>[1](#kj1)</sup>.
@@ -75,7 +75,7 @@ As we target for small matrices, there are different algorithms and different im
 An execution policy descirbes how a parallel pattern should be executed. Kokkos provides two parallel execution policies i.e., ``Kokkos::RangePolicy`` and ``Kokkos::TeamPolicy``. A range policy executes a functor object in parallel for each work item within the range described by the policy. A single thread is mapped to processing a single work item. A team policy maps a group of threads (called team) to a single work item and all member threads in a team run concurrently. Team threads can access to team shared memory (scratchpad memory) and perform team collective operations such as barrier and reduce operations. The Kokkos team policy provides two nested parallel interface (a 2D thread grid) team and vector. Corresponding to various thread mapping cases, Kokkos batched APIs provide the following interfaces.
 
 1\. **Serial** interface can be used together with a range policy where each thread process a single work item. The interface does not require a member type and mimics the standard BLAS and LAPACK interface. An example usage is described as follows.
-```
+```c++
 /// Let's do a batched gemm C(:,i,j) += A(:,i,k)*B(:,k,j) using the serial interface
 typedef Kokkos::DefaultExecutionSpace SpT;
 
@@ -97,7 +97,7 @@ Kokkos::parallel_for(Kokkos::RangePolicy<SpT>(N), KOKKOS_LAMBDA(const int &idx) 
 Using the Kokkos polymorphic array layout (a different layout is used by default for CPUs and GPUs), the range policy would map a thread to a block of memory for CPUs while it allows coalesced memory access for GPUs. As Kokkos batched APIs supports arbitrary strides, the serial interface works. Note that the conventional BLAS and LAPACK interface that supports only column-major and row-major ordering does not work with Kokkos layout left. 
 
 2\. When a team policy is used, there are three nested parallel APIs i.e.,  **Team**, **Vector** and **TeamVector**. Provide nested team parallel interface, we must consider a way to interact with users' code. For instance, vector-level APIs can be nested within users' team parallel region. Team parallel region can be nested within users' vector parallel region. The following manufactured example will show different use cases of our team-level interfaces from a user perspective. 
-```
+```c++
 /// Let's do a batched gemm C(:,i,j) += A(:,i,k)*B(:,k,j) using different interfaces
 typedef Kokkos::DefaultExecutionSpace SpT;
 
@@ -174,7 +174,7 @@ Readers can consider that the case (a) and (b) are natural use cases that can be
 ## Implicit and Explicit Vectorization via SIMD
 
 Kokkos batched APIs include a SIMD type. Our SIMD type is simple that the object includes a fixed size of an array object matching the hardware vector units. All arithmetic operations between SIMD and built-in data type are overloaded by vector intrinsics such as Intel AVX2 and AVX512. The main reason that we consider this approach is to effectively vectorize a code for tiny matrix problems that cannot be easily vectorized by a compiler (see intel compact page and paper). A SIMD type can be defined and used as follows.
-```
+```c++
 using namespace KokkosBatched::Experimental;
 constexpr int vl = DefaultVectorLength<double,Kokkos::DefaultHostExecutionSpace>::value;
 typedef Vector<SIMD<double>,vl> simd_type;
@@ -194,7 +194,7 @@ Kokkos::parallel_for(Kokkos::RangePolicy<Kokkos::DefaultHostExecutionSpace>(N/vl
 
 ```
 Using a SIMD type for tiny problem sizes enables effective vectorization for tiny matrix problems. However, this approach is not portable to GPUs as it is. While a code on most host architectures is vectorized by a compiler, vectorization on GPUs should be explicitly made. In other words, a GPU code is vectorized by mapping contiguous threads IDs to a contiguous memory span. Since we already have the contiguous data array from the SIMD type, we need to figure out how to map a contiguous thread IDs to a SIMD object.
-```
+```c++
 using namespace KokkosBatched::Experimental;
 
 /// By default, we provide a default vector length but any vector length  works fine on GPUs  
@@ -227,7 +227,7 @@ Kokkos::parallel_for(policy, KOKKOS_LAMBDA(const member_type &member) {
 });
 ```
 This GPU code is vectorized and allows coalesced memory access even for tiny problem sizes though a SIMD type. A last question would be whether we can maintain a single version of the code. The above code can be used for both CPUs and GPUs with small modifications. A unified version is illustrated as follows.
-```
+```c++
 using namespace KokkosBatched::Experimental;
 
 typedef Kokkos::DefaultExecutionSpace SpT; /// either OpenMP or Cuda
