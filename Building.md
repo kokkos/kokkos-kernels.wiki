@@ -53,7 +53,7 @@ First install Kokkos:
   <KOKKOS_SOURCE>
 > make install
 ````
-Then install Kokkos Kernels, pointing to Kokkos:
+Then build Kokkos Kernels, pointing to Kokkos:
 ````
 > cmake \
   -DKokkos_ROOT=${HOME}/kokkos-install \
@@ -76,7 +76,7 @@ First install Kokkos:
   <KOKKOS_SOURCE>
 > make install
 ````
-Then install Kokkos Kernels, pointing to Kokkos:
+Then build Kokkos Kernels, pointing to Kokkos:
 ````
 > cmake \
   -DKokkos_ROOT=${HOME}/kokkos-install \
@@ -114,6 +114,7 @@ If building with Trilinos, the same set of CMake options apply. The only differe
 
 ## Running tests:
 
+Note, no tests will be available unless `-DKokkosKernels_ENABLE_TESTS=ON` is in your cmake command.
 To run the tests, simply execute a CMake build and then run:
 ````
 > make test
