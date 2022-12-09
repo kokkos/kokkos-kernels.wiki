@@ -37,16 +37,22 @@ The gmres function takes the following input paramters:
 The solver has a GMRESHandle struct to pass in solver options.  Available options are:
 
 **tol:** The convergence tolerance for GMRES.  Based upon the relative residual. The solver will terminate when norm(b-Ax)/norm(b) <= tol. (Default: 1e-8)
+
 **m:** The restart length (maximum subspace size) for GMRES.  (Default: 50)
+
 **maxRestart:** The maximum number of restarts (or 'cycles') that GMRES is to perform. (Default: 50)
+
 **ortho:** The orthogonalization type.  Can be "CGS2" (Default) or "MGS".  (Two iterations of Classical Gram-Schmidt, or one iteration of Modified Gram-Schmidt.)
+
 **verbose:** Tells solve to print more information
 
 ### Solver Output:
 The GMRESHandle struct is also used to pass back solver statistics. These include:
 
 **numIters**: The number of iterations the GMRES solver took before terminating.
+
 **endRelRes**: The ending relative residual norm attained in the GMRES solve.
+
 **convFlagVal**: An enum FLAG value which will return "Conv" if the solver converged, "NoConv" if the solver did not converge, or "LOA" if the solver converged with respect to the internally computed residual norm but lost accuracy from the true residual norm.
 
 ### Test files:
