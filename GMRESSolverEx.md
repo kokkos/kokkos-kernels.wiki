@@ -26,8 +26,11 @@ The GMRES solver has the following template parameters:
 The gmres function takes the following input paramters:
 
 **A:** A Kokkos::CrsMatrix for the linar system Ax=b.
+
 **B:** A Kokkos::View that is the system right-hand side. Must have B.extent(1)=1. (Currently only one right-hand side is supported.)
+
 **X:** A Kokkos::View that is used as both the initial vector for the GMRES iteration and the output for the solution vector.  (Must have X.extent(1)=1.)
+
 **M:** A pointer to a KokkosSparse::Experimental::Preconditioner. Only right preconditioning is supported at this time.
 
 ### Handle input parameters:
