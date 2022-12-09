@@ -24,25 +24,17 @@ The GMRES solver has the following template parameters:
 
 ### Solver input parameters:
 The gmres function takes the following input paramters:
-
-**A:** A Kokkos::CrsMatrix for the linar system Ax=b.
-
-**B:** A Kokkos::View that is the system right-hand side. Must have B.extent(1)=1. (Currently only one right-hand side is supported.)
-
-**X:** A Kokkos::View that is used as both the initial vector for the GMRES iteration and the output for the solution vector.  (Must have X.extent(1)=1.)
-
-**M:** A pointer to a KokkosSparse::Experimental::Preconditioner. Only right preconditioning is supported at this time.
+* **A:** A Kokkos::CrsMatrix for the linar system Ax=b.
+* **B:** A Kokkos::View that is the system right-hand side. Must have B.extent(1)=1. (Currently only one right-hand side is supported.)
+* **X:** A Kokkos::View that is used as both the initial vector for the GMRES iteration and the output for the solution vector.  (Must have X.extent(1)=1.)
+* **M:** A pointer to a KokkosSparse::Experimental::Preconditioner. Only right preconditioning is supported at this time.
 
 ### Handle input parameters:
 The solver has a GMRESHandle struct to pass in solver options.  Available options are:
-
-**tol:** The convergence tolerance for GMRES.  Based upon the relative residual. The solver will terminate when norm(b-Ax)/norm(b) <= tol. (Default: 1e-8)
-
-**m:** The restart length (maximum subspace size) for GMRES.  (Default: 50)
-
-**maxRestart:** The maximum number of restarts (or 'cycles') that GMRES is to perform. (Default: 50)
-
-**ortho:** The orthogonalization type.  Can be "CGS2" (Default) or "MGS".  (Two iterations of Classical Gram-Schmidt, or one iteration of Modified Gram-Schmidt.)
+* **tol:** The convergence tolerance for GMRES.  Based upon the relative residual. The solver will terminate when norm(b-Ax)/norm(b) <= tol. (Default: 1e-8)
+* **m:** The restart length (maximum subspace size) for GMRES.  (Default: 50)
+* **maxRestart:** The maximum number of restarts (or 'cycles') that GMRES is to perform. (Default: 50)
+* **ortho:** The orthogonalization type.  Can be "CGS2" (Default) or "MGS".  (Two iterations of Classical Gram-Schmidt, or one iteration of Modified Gram-Schmidt.)
 
 **verbose:** Tells solve to print more information
 
