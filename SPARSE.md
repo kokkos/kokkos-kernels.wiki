@@ -32,4 +32,5 @@ Functions in this category are extra SPARSE type functions.
 ## Functions: 
 * [[gauss_seidel|SPARSE::gauss_seidel]] Iterative method to solve `A*x=b`
 * [[spiluk|SPARSE::spiluk]] Incomplete LU factorization ILU(k) - symbolic and numeric phases
+* [[par_ilut|SPARSE::par_ilut]] A Parallel threshold incomplete LU factorization - symbolic and numeric phases
 
