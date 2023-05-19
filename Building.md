@@ -267,7 +267,7 @@ To run a specific test in the executable use the `--gtest_filter` flag:
   * Default: None. Default common library locations will be searched
 
 
-## Supported Third Party Libraries (in preparation):
+## Supported Third Party Libraries:
 
 | TPL Name | Min Version | Max Version |
 | --- | --- | --- |
