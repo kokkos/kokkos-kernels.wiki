@@ -280,6 +280,9 @@ BLE_CUDA is enabled may increase build times.
     * *under construction...*
 * CBLAS
   * CMake Options
+    * `KokkosKernels_ENABLE_TPL_CBLAS`: BOOL
+      * Whether to enable CBLAS
+      * Default: OFF
     * `CBLAS_ROOT`
     * `CBLAS_LIBRARIES`
     * `CBLAS_LIBRARY_DIRS`
@@ -288,6 +291,10 @@ BLE_CUDA is enabled may increase build times.
     * *under construction...*
 * CHOLMOD
   * CMake Options
+    * `KokkosKernels_ENABLE_TPL_CHOLMOD`: BOOL
+      * Whether to enable CHOLMOD
+      * Default: OFF
+    * `CHOLMOD_ROOT`
     * `CHOLMOD_LIBRARIES`
     * `CHOLMOD_LIBRARY_DIRS`
     * `CHOLMOD_INCLUDE_DIRS`
