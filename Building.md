@@ -252,8 +252,12 @@ BLE_CUDA is enabled may increase build times.
 * `KokkosKernels_NO_DEFAULT_CUDA_TPLS`: BOOL
   * Whether CUDA TPLs should be enabled by default.
   * Default: OFF
+* `KokkosKernels_NO_DEFAULT_ROCM_TPLS`: BOOL
 
 * ARMPL
+  * CMake Options
+    * `ARMPL_LIBRARY_DIRS`
+    * `ARMPL_LIBRARIES`
 * BLAS
   * CMake Options
     * `KokkosKernels_ENABLE_TPL_BLAS`: BOOL
@@ -269,7 +273,16 @@ BLE_CUDA is enabled may increase build times.
       * Optional override for the library directories that comprise TPL BLAS.
       * Default: None. Default common library locations will be searched
 * CBLAS
+  * CMake Options
+    * `CBLAS_ROOT`
+    * `CBLAS_LIBRARIES`
+    * `CBLAS_LIBRARY_DIRS`
+    * `CBLAS_INCLUDE_DIRS`
 * CHOLMOD
+  * CMake Options
+    * `CHOLMOD_LIBRARIES`
+    * `CHOLMOD_LIBRARY_DIRS`
+    * `CHOLMOD_INCLUDE_DIRS`
 * CUBLAS
   * CMake Options
     * `KokkosKernels_ENABLE_TPL_CUBLAS`: BOOL
@@ -284,6 +297,10 @@ BLE_CUDA is enabled may increase build times.
     * `CUBLAS_LIBRARY_DIRS`: STRING
       * Optional override for the library directories that comprise TPL CUBLAS.
       * Default: None. Default common library locations will be searched
+    * `CUBLAS_INCLUDE_DIRS`: STRING
+      * Optional override for the include directories that comprise TPL CUBLAS.
+      * Default: None. Default common include locations will be searched
+    * `TPLCUBLAS_ROOT`
 * CUSOLVER
 * CUSPARSE
   * CMake Options
