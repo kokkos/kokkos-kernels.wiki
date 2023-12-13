@@ -136,33 +136,16 @@ To run a specific test in the executable use the `--gtest_filter` flag:
 
 ## Kokkos Kernels CMake Option Listing
 
-* BLAS_LIBRARIES: STRING
-  * Optional override for the libraries that comprise TPL BLAS.
-  * Default: None. Default common library names will be searched
-* BLAS_LIBRARY_DIRS: STRING
-  * Optional override for the library directories that comprise TPL BLAS.
-  * Default: None. Default common library locations will be searched
-* CUBLAS_LIBRARIES: STRING
-  * Optional override for the libraries that comprise TPL CUBLAS.
-  * Default: None. Default common library names will be searched
-* CUBLAS_LIBRARY_DIRS: STRING
-  * Optional override for the library directories that comprise TPL CUBLAS.
-  * Default: None. Default common library locations will be searched
-* CUSPARSE_LIBRARIES: STRING
-  * Optional override for the libraries that comprise TPL CUSPARSE.
-  * Default: None. Default common library names will be searched
-* CUSPARSE_LIBRARY_DIRS: STRING
-  * Optional override for the library directories that comprise TPL CUSPARSE.
-  * Default: None. Default common library locations will be searched
+
+
+
 * KokkosKernels_BLAS_ROOT: PATH
   * Location of BLAS install root.
   * Default: None or the value of the environment variable BLAS_ROOT if set
 * KokkosKernels_CUBLAS_ROOT: PATH
   * Location of CUBLAS install root.
   * Default: None or the value of the environment variable CUBLAS_ROOT if set
-* KokkosKernels_CUSPARSE_ROOT: PATH
-  * Location of CUSPARSE install root.
-  * Default: None or the value of the environment variable CUSPARSE_ROOT if set
+
 * [x] KokkosKernels_ENABLE_EXAMPLES: BOOL
   * Whether to build examples.
   * Default: OFF
@@ -235,18 +218,10 @@ To run a specific test in the executable use the `--gtest_filter` flag:
 * [x] KokkosKernels_INST_ORDINAL_INT64_T: BOOL
   * Whether to pre instantiate kernels for the ordinal type int64_t.  This option is KokkosKernels_INST_ORDINAL_INT64_T=OFF by default.
   * Default: OFF
-* KokkosKernels_LAPACK_ROOT: PATH
-  * Location of LAPACK install root.
-  * Default: None or the value of the environment variable LAPACK_ROOT if set
 * [x] KokkosKernels_LINALG_OPT_LEVEL: BOOL
   * Optimization level for KokkosKernels computational kernels: a nonnegative integer.  Higher levels result in better performance that is more uniform for corner cases, but increase build time and library size.  The default value is 1, which should give performance within ten percent of optimal on most platforms, for most problems.
   * Default: 1
-* KokkosKernels_MAGMA_ROOT: PATH
-  * Location of MAGMA install root.
-  * Default: None or the value of the environment variable MAGMA_ROOT if set
-* KokkosKernels_MKL_ROOT: PATH
-  * Location of MKL install root.
-  * Default: None or the value of the environment variable MKL_ROOT if set
+
 * [x] KokkosKernels_NO_DEFAULT_CUDA_TPLS: BOOL
   * Whether CUDA TPLs should be enabled by default.
   * Default: OFF
@@ -307,6 +282,38 @@ BLE_CUDA is enabled may increase build times.
 
 ## Supported Third Party Libraries:
 
+* BLAS
+  * CMake Options
+    * BLAS_LIBRARIES: STRING
+      * Optional override for the libraries that comprise TPL BLAS.
+      * Default: None. Default common library names will be searched
+    * BLAS_LIBRARY_DIRS: STRING
+      * Optional override for the library directories that comprise TPL BLAS.
+      * Default: None. Default common library locations will be searched
+* CUBLAS
+  * CMake Options
+    * CUBLAS_LIBRARIES: STRING
+      * Optional override for the libraries that comprise TPL CUBLAS.
+      * Default: None. Default common library names will be searched
+    * CUBLAS_LIBRARY_DIRS: STRING
+      * Optional override for the library directories that comprise TPL CUBLAS.
+      * Default: None. Default common library locations will be searched
+* CUSPARSE
+  * CMake Options
+    * KokkosKernels_CUSPARSE_ROOT: PATH
+      * Location of CUSPARSE install root.
+      * Default: None or the value of the environment variable CUSPARSE_ROOT if set
+    * CUSPARSE_LIBRARIES: STRING
+      * Optional override for the libraries that comprise TPL CUSPARSE.
+      * Default: None. Default common library names will be searched
+    * CUSPARSE_LIBRARY_DIRS: STRING
+      * Optional override for the library directories that comprise TPL CUSPARSE.
+      * Default: None. Default common library locations will be searched
+* MAGMA
+  * CMake Options
+    * KokkosKernels_MAGMA_ROOT: PATH
+      * Location of MAGMA install root.
+      * Default: None or the value of the environment variable MAGMA_ROOT if set
 * MKL
   * supported versions:
   * CMake Options
@@ -316,6 +323,9 @@ BLE_CUDA is enabled may increase build times.
     * MKL_LIBRARY_DIRS: STRING
       * Optional override for the library directories that comprise TPL MKL.
       * Default: None. Default common library locations will be searched
+    * KokkosKernels_MKL_ROOT: PATH
+      * Location of MKL install root.
+      * Default: None or the value of the environment variable MKL_ROOT if set
 * LAPACK
   * CMake Options
     * LAPACK_LIBRARIES: STRING
@@ -324,17 +334,15 @@ BLE_CUDA is enabled may increase build times.
     * LAPACK_LIBRARY_DIRS: STRING
       * Optional override for the library directories that comprise TPL LAPACK.
       * Default: None. Default common library locations will be searched
-
+    * KokkosKernels_LAPACK_ROOT: PATH
+      * Location of LAPACK install root.
+      * Default: None or the value of the environment variable LAPACK_ROOT if set
 | TPL Name | Min Version | Max Version |
 | --- | --- | --- |
 | BLAS | |  |
-| LAPACK | | |
-| MAGMA | | |
 | CBLAS | | |
 | LAPACKE | | |
 | ARMPL | | |
-| CUBLAS  | | |
-| CUSPARSE  | | |
 | CUSOLVER  | | |
 | ROCBLAS | | |
 | ROCSPARSE  | | |
