@@ -391,20 +391,11 @@ BLE_CUDA is enabled may increase build times.
     * `METIS_ROOT`
     * `KokkosKernels_METIS_ROOT`
 * ROCBLAS
-  * CMake Options
-    * *under construction...*
-  * Environment Variables
-    * *under construction...*
+  * deferred to `find_package(ROCBLAS)`
 * ROCSOLVER
-  * CMake Options
-    * *under construction...*
-  * Environment Variables
-    * *under construction...*
+  * deferred to `find_package(ROCSOLVER)`
 * ROCSPARSE
-  * CMake Options
-    * *under construction...*
-  * Environment Variables
-    * *under construction...*
+  * deferred to `find_package(ROCSPARSE)`
 * SUPERLU
   * CMake Options
     * `SUPERLU_LIBRARIES`
