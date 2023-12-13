@@ -256,33 +256,43 @@ BLE_CUDA is enabled may increase build times.
 
 * ARMPL
   * CMake Options
-    * `ARMPL_LIBRARY_DIRS`
-    * `ARMPL_LIBRARIES`
+    * `KokkosKernels_ENABLE_TPL_ARMPL`: BOOL
+      * Whether to enable ARMPL
+      * Default: OFF
+    * `ARMPL_LIBRARIES`: STRING
+      * the name of the armpl library files to look for (possibly combined with above)
+    * `ARMPL_LIBRARY_DIRS`: STRING
+      * which directories to look for `armpl`/`armpl_mp` (optionally combined with below)
+  * Environment Variables
+    * *under construction...*
 * BLAS
   * CMake Options
     * `KokkosKernels_ENABLE_TPL_BLAS`: BOOL
       * Whether to enable BLAS
       * Default: OFF
-    * `KokkosKernels_BLAS_ROOT`: PATH
-      * Location of BLAS install root.
-      * Default: None or the value of the environment variable BLAS_ROOT if set
     * `BLAS_LIBRARIES`: STRING
       * Optional override for the libraries that comprise TPL BLAS.
       * Default: None. Default common library names will be searched
     * `BLAS_LIBRARY_DIRS`: STRING
       * Optional override for the library directories that comprise TPL BLAS.
       * Default: None. Default common library locations will be searched
+  * Environment Variables
+    * *under construction...*
 * CBLAS
   * CMake Options
     * `CBLAS_ROOT`
     * `CBLAS_LIBRARIES`
     * `CBLAS_LIBRARY_DIRS`
     * `CBLAS_INCLUDE_DIRS`
+  * Environment Variables
+    * *under construction...*
 * CHOLMOD
   * CMake Options
     * `CHOLMOD_LIBRARIES`
     * `CHOLMOD_LIBRARY_DIRS`
     * `CHOLMOD_INCLUDE_DIRS`
+  * Environment Variables
+    * *under construction...*
 * CUBLAS
   * CMake Options
     * `KokkosKernels_ENABLE_TPL_CUBLAS`: BOOL
@@ -301,6 +311,8 @@ BLE_CUDA is enabled may increase build times.
       * Optional override for the include directories that comprise TPL CUBLAS.
       * Default: None. Default common include locations will be searched
     * `TPLCUBLAS_ROOT`
+  * Environment Variables
+    * *under construction...*
 * CUSOLVER
 * CUSPARSE
   * CMake Options
@@ -316,6 +328,8 @@ BLE_CUDA is enabled may increase build times.
     * `CUSPARSE_LIBRARY_DIRS`: STRING
       * Optional override for the library directories that comprise TPL CUSPARSE.
       * Default: None. Default common library locations will be searched
+  * Environment Variables
+    * *under construction...*
 * MAGMA
   * CMake Options
     * `KokkosKernels_ENABLE_TPL_MAGMA`: BOOL
@@ -324,6 +338,8 @@ BLE_CUDA is enabled may increase build times.
     * `KokkosKernels_MAGMA_ROOT`: PATH
       * Location of MAGMA install root.
       * Default: None or the value of the environment variable MAGMA_ROOT if set
+  * Environment Variables
+    * *under construction...*
 * MKL
   * supported versions:
   * CMake Options
@@ -339,6 +355,8 @@ BLE_CUDA is enabled may increase build times.
     * `KokkosKernels_MKL_ROOT`: PATH
       * Location of MKL install root.
       * Default: None or the value of the environment variable MKL_ROOT if set
+  * Environment Variables
+    * *under construction...*
 * LAPACK
   * CMake Options
     * `KokkosKernels_ENABLE_TPL_LAPACK`: BOOL
@@ -353,12 +371,38 @@ BLE_CUDA is enabled may increase build times.
     * `KokkosKernels_LAPACK_ROOT`: PATH
       * Location of LAPACK install root.
       * Default: None or the value of the environment variable LAPACK_ROOT if set
+  * Environment Variables
+    * *under construction...*
 * LAPACKE
+  * CMake Options
+    * *under construction...*
+  * Environment Variables
+    * *under construction...*
 * METIS
+  * CMake Options
+    * *under construction...*
+  * Environment Variables
+    * *under construction...*
 * ROCBLAS
+  * CMake Options
+    * *under construction...*
+  * Environment Variables
+    * *under construction...*
 * ROCSOLVER
+  * CMake Options
+    * *under construction...*
+  * Environment Variables
+    * *under construction...*
 * ROCSPARSE
+  * CMake Options
+    * *under construction...*
+  * Environment Variables
+    * *under construction...*
 * SUPERLU
+  * CMake Options
+    * *under construction...*
+  * Environment Variables
+    * *under construction...*
 
 ## Other Options
 
