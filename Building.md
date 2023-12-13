@@ -166,28 +166,28 @@ To run a specific test in the executable use the `--gtest_filter` flag:
 * [x] KokkosKernels_ENABLE_EXAMPLES: BOOL
   * Whether to build examples.
   * Default: OFF
-* KokkosKernels_ENABLE_EXPERIMENTAL: BOOL
+* [x] KokkosKernels_ENABLE_EXPERIMENTAL: BOOL
   * Enable building and installation of experimental KokkosKernels features.
   * Default: OFF
 * [x] KokkosKernels_ENABLE_TESTS: BOOL
   * Whether to build tests.
   * Default: OFF
-* KokkosKernels_ENABLE_TPL_BLAS: BOOL
+* [x] KokkosKernels_ENABLE_TPL_BLAS: BOOL
   * Whether to enable BLAS
   * Default: OFF
-* KokkosKernels_ENABLE_TPL_CUBLAS: BOOL
+* [x] KokkosKernels_ENABLE_TPL_CUBLAS: BOOL
   * Whether to enable CUBLAS
   * Default: ON if CUDA-enabled Kokkos, otherwise OFF
-* KokkosKernels_ENABLE_TPL_CUSPARSE: BOOL
+* [x] KokkosKernels_ENABLE_TPL_CUSPARSE: BOOL
   * Whether to enable CUSPARSE
   * Default: ON if CUDA-enabled Kokkos, otherwise OFF
-* KokkosKernels_ENABLE_TPL_LAPACK: BOOL
+* [x] KokkosKernels_ENABLE_TPL_LAPACK: BOOL
   * Whether to enable LAPACK
   * Default: ON if BLAS is enabled, otherwise OFF
-* KokkosKernels_ENABLE_TPL_MAGMA: BOOL
+* [x] KokkosKernels_ENABLE_TPL_MAGMA: BOOL
   * Whether to enable MAGMA
   * Default: OFF
-* KokkosKernels_ENABLE_TPL_MKL: BOOL
+* [x] KokkosKernels_ENABLE_TPL_MKL: BOOL
   * Whether to enable MKL
   * Default: OFF
 * [x] KokkosKernels_ETI_ONLY: BOOL
@@ -238,7 +238,7 @@ To run a specific test in the executable use the `--gtest_filter` flag:
 * KokkosKernels_LAPACK_ROOT: PATH
   * Location of LAPACK install root.
   * Default: None or the value of the environment variable LAPACK_ROOT if set
-* KokkosKernels_LINALG_OPT_LEVEL: BOOL
+* [x] KokkosKernels_LINALG_OPT_LEVEL: BOOL
   * Optimization level for KokkosKernels computational kernels: a nonnegative integer.  Higher levels result in better performance that is more uniform for corner cases, but increase build time and library size.  The default value is 1, which should give performance within ten percent of optimal on most platforms, for most problems.
   * Default: 1
 * KokkosKernels_MAGMA_ROOT: PATH
@@ -247,7 +247,7 @@ To run a specific test in the executable use the `--gtest_filter` flag:
 * KokkosKernels_MKL_ROOT: PATH
   * Location of MKL install root.
   * Default: None or the value of the environment variable MKL_ROOT if set
-* KokkosKernels_NO_DEFAULT_CUDA_TPLS: BOOL
+* [x] KokkosKernels_NO_DEFAULT_CUDA_TPLS: BOOL
   * Whether CUDA TPLs should be enabled by default.
   * Default: OFF
 * [x] KokkosKernels_TEST_ETI_ONLY: BOOL
