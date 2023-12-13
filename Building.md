@@ -287,3 +287,5 @@ To run a specific test in the executable use the `--gtest_filter` flag:
 | SUPERLU  | | |
 | CHOLDMOD  | | |
 | METIS  | | |
+
+Generated using *`grep -r KOKKOSKERNELS_ADD_TPL_OPTION`*
