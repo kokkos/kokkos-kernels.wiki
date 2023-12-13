@@ -305,36 +305,26 @@ BLE_CUDA is enabled may increase build times.
     * `KokkosKernels_ENABLE_TPL_CUBLAS`: BOOL
       * Whether to enable CUBLAS
       * Default: ON if CUDA-enabled Kokkos, otherwise OFF
-    * `KokkosKernels_CUBLAS_ROOT`: PATH
-      * Location of CUBLAS install root.
-      * Default: None or the value of the environment variable CUBLAS_ROOT if set
-    * `CUBLAS_LIBRARIES`: STRING
-      * Optional override for the libraries that comprise TPL CUBLAS.
-      * Default: None. Default common library names will be searched
-    * `CUBLAS_LIBRARY_DIRS`: STRING
-      * Optional override for the library directories that comprise TPL CUBLAS.
-      * Default: None. Default common library locations will be searched
-    * `CUBLAS_INCLUDE_DIRS`: STRING
-      * Optional override for the include directories that comprise TPL CUBLAS.
-      * Default: None. Default common include locations will be searched
     * `TPLCUBLAS_ROOT`
+      * As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries
   * Environment Variables
     * *under construction...*
 * CUSOLVER
+  * CMake Options
+    * `KokkosKernels_ENABLE_TPL_CUSOLVER`: BOOL
+      * Whether to enable CUSOLVER
+      * Default: ON if CUDA-enabled Kokkos, otherwise OFF
+    * `TPLCUSOLVER_ROOT`
+      * As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries
+  * Environment Variables
+    * *under construction...*
 * CUSPARSE
   * CMake Options
     * `KokkosKernels_ENABLE_TPL_CUSPARSE`: BOOL
       * Whether to enable CUSPARSE
       * Default: ON if CUDA-enabled Kokkos, otherwise OFF
-    * `KokkosKernels_CUSPARSE_ROOT`: PATH
-      * Location of CUSPARSE install root.
-      * Default: None or the value of the environment variable CUSPARSE_ROOT if set
-    * `CUSPARSE_LIBRARIES`: STRING
-      * Optional override for the libraries that comprise TPL CUSPARSE.
-      * Default: None. Default common library names will be searched
-    * `CUSPARSE_LIBRARY_DIRS`: STRING
+    * `TPLCUSOLVER_ROOT: STRING
       * Optional override for the library directories that comprise TPL CUSPARSE.
-      * Default: None. Default common library locations will be searched
   * Environment Variables
     * *under construction...*
 * MAGMA
