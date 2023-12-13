@@ -271,5 +271,19 @@ To run a specific test in the executable use the `--gtest_filter` flag:
 
 | TPL Name | Min Version | Max Version |
 | --- | --- | --- |
-| TPL1 | i.j.k | I.J.K |
-| TPL2 | x.y.z | X.Y.Z |
+| BLAS | |  |
+| LAPACK | | |
+| MKL | | |
+| MAGMA | | |
+| CBLAS | | |
+| LAPACKE | | |
+| ARMPL | | |
+| CUBLAS  | | |
+| CUSPARSE  | | |
+| CUSOLVER  | | |
+| ROCBLAS | | |
+| ROCSPARSE  | | |
+| ROCSOLVER  | | |
+| SUPERLU  | | |
+| CHOLDMOD  | | |
+| METIS  | | |
