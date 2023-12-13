@@ -306,7 +306,7 @@ BLE_CUDA is enabled may increase build times.
       * Whether to enable CUBLAS
       * Default: ON if CUDA-enabled Kokkos, otherwise OFF
     * `TPLCUBLAS_ROOT`
-      * As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries
+      * Optional override for the library directories that comprise TPL CUSOLVER. As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries
   * Environment Variables
     * *under construction...*
 * CUSOLVER
@@ -315,7 +315,8 @@ BLE_CUDA is enabled may increase build times.
       * Whether to enable CUSOLVER
       * Default: ON if CUDA-enabled Kokkos, otherwise OFF
     * `TPLCUSOLVER_ROOT`
-      * As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries
+      * Optional override for the library directories that comprise TPL CUSOLVER. (As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries).
+      * Default: None
   * Environment Variables
     * *under construction...*
 * CUSPARSE
@@ -323,8 +324,9 @@ BLE_CUDA is enabled may increase build times.
     * `KokkosKernels_ENABLE_TPL_CUSPARSE`: BOOL
       * Whether to enable CUSPARSE
       * Default: ON if CUDA-enabled Kokkos, otherwise OFF
-    * `TPLCUSOLVER_ROOT: STRING
-      * Optional override for the library directories that comprise TPL CUSPARSE.
+    * `TPLCUSPARSE_ROOT`: STRING
+      * Optional override for the library directories that comprise TPL CUSPARSE. (As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries).
+      * Default: None
   * Environment Variables
     * *under construction...*
 * MAGMA
