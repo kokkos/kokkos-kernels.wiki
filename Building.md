@@ -337,8 +337,10 @@ BLE_CUDA is enabled may increase build times.
     * `KokkosKernels_MAGMA_ROOT`: PATH
       * Location of MAGMA install root.
       * Default: None or the value of the environment variable MAGMA_ROOT if set
+    * `MAGMA_LIBRARY_DIRS`
+    * `MAGMA_LIBRARIES`
   * Environment Variables
-    * *under construction...*
+    * `MAGMA_DIR`
 * MKL
   * supported versions:
   * CMake Options
@@ -355,7 +357,7 @@ BLE_CUDA is enabled may increase build times.
       * Location of MKL install root.
       * Default: None or the value of the environment variable MKL_ROOT if set
   * Environment Variables
-    * *under construction...*
+    * `MKLROOT`
 * LAPACK
   * CMake Options
     * `KokkosKernels_ENABLE_TPL_LAPACK`: BOOL
@@ -374,14 +376,20 @@ BLE_CUDA is enabled may increase build times.
     * *under construction...*
 * LAPACKE
   * CMake Options
-    * *under construction...*
+    * `LAPACKE_LIBRARIES`
+    * `LAPACKE_LIBRARY_DIRS`
+    * `LAPACKE_INCLUDE_DIRS`
   * Environment Variables
-    * *under construction...*
+    * `LAPACKE_ROOT`
+    * `KokkosKernels_LAPACKE_ROOT`
+    * `OPENBLAS_ROOT`
 * METIS
   * CMake Options
-    * *under construction...*
+    * `METIS_LIBRARY_DIRS`
+    * `METIS_INCLUDE_DIRS`
   * Environment Variables
-    * *under construction...*
+    * `METIS_ROOT`
+    * `KokkosKernels_METIS_ROOT`
 * ROCBLAS
   * CMake Options
     * *under construction...*
@@ -399,9 +407,12 @@ BLE_CUDA is enabled may increase build times.
     * *under construction...*
 * SUPERLU
   * CMake Options
-    * *under construction...*
+    * `SUPERLU_LIBRARIES`
+    * `SUPERLU_LIBRARY_DIRS`
+    * `SUPERLU_INCLUDE_DIRS`
   * Environment Variables
-    * *under construction...*
+    * `SUPERLU_ROOT`
+    * `KokkosKernels_SUPERLU_ROOT`
 
 ## Other Options
 
