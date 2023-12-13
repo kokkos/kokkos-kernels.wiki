@@ -1,16 +1,17 @@
 # Building
 
-KokkosKernels exists as a stand-alone sub-package of the Kokkos Ecosystem, as well as a package within the [Trilinos Project](https://github.com/trilinos/Trilinos)
+KokkosKernels is a stand-alone library in the Kokkos Ecosystem, as well as a package within the [Trilinos Project](https://github.com/trilinos/Trilinos)
 
-To use KokkosKernels as a stand-alone library requires use of the standalone CMake system. To use KokkosKernels as a package within Trilinos requires use of the CMake + TriBITS build system.
+Building KokkosKernels as a stand-alone library requires CMake.
+Using KokkosKernels as a package within Trilinos additionally requires the TriBITS build system.
 
 ## General Requirements:
 
-  * Compatible versions of Kokkos and KokkosKernels cloned or downloaded from https://github.com 
+  * Compatible versions of Kokkos and Kokkos Kernels cloned or downloaded from https://github.com 
   * Supported compiler and computing hardware - see Kokkos' [README](https://github.com/kokkos/kokkos/blob/master/README.md) for what is currently tested.
   * CUDA builds require use of the `nvcc_wrapper` script provided by Kokkos, unless using Clang-CUDA
 
-### Basic steps for building stand-alone KokkosKernels:
+### Basic steps for building stand-alone Kokkos Kernels:
 
   1. Create a build directory `<BUILD_DIR>` (different from source and install locations).
 ````
@@ -96,10 +97,7 @@ If you wish to enable certain CUDA third-party libraries (TPLs), you can also co
 ### Required
 
   * CMake >= 3.10
-  * BLAS, LAPACK (usually)
   * Compatible compiler and hardware
-  * CUDA support currently requires UVM for most Trilinos packages (Kokkos and KokkosKernels do not have this requirement)
-
 
 #### Trilinos
 
@@ -109,8 +107,6 @@ If building with Trilinos, the same set of CMake options apply. The only differe
     -D Trilinos_ENABLE_KokkosKernels:BOOL=ON \
   ...
 ````
-
-
 
 ## Running tests:
 
@@ -138,122 +134,122 @@ To run a specific test in the executable use the `--gtest_filter` flag:
 
 ### Test Options
 
-* KokkosKernels_ENABLE_TESTS: BOOL
+* `KokkosKernels_ENABLE_TESTS`: BOOL
   * Whether to build tests.
   * Default: OFF
-* KokkosKernels_TEST_ETI_ONLY: BOOL
+* `KokkosKernels_TEST_ETI_ONLY`: BOOL
   * Whether to restrict testing to ETI types.
   * Default: ON
-* KokkosKernels_ENABLE_PERFTESTS: STRING
+* `KokkosKernels_ENABLE_PERFTESTS`: STRING
   * Whether to build performance tests
   * Default: OFF
-* KokkosKernels_ENABLE_TESTS_AND_PERFSUITE: BOOL
+* `KokkosKernels_ENABLE_TESTS_AND_PERFSUITE`: BOOL
   * Whether to build performance tests and suite.
   * Default: OFF
 
 ### Examples Options
 
-* KokkosKernels_ENABLE_EXAMPLES: BOOL
+* `KokkosKernels_ENABLE_EXAMPLES`: BOOL
   * Whether to build examples.
   * Default: OFF
 
 ### Component Options
 
-* KokkosKernels_ENABLED_COMPONENTS: BOOL
+* `KokkosKernels_ENABLED_COMPONENTS`: BOOL
   * A list of components to enable in testing and building
   * Default: ALL
   * Valid: BATCHED BLAS LAPACK GRAPH SPARSE ALL
-* KokkosKernels_ENABLE_ALL_COMPONENTS
-* KokkosKernels_ENABLE_BATCHED
-* KokkosKernels_ENABLE_BLAS
-* KokkosKernels_ENABLE_LAPACK
-* KokkosKernels_ENABLE_SPARSE
-* KokkosKernels_ENABLE_GRAPH
-* KokkosKernels_ENABLE_ODE
+* `KokkosKernels_ENABLE_ALL_COMPONENTS`: BOOL
+* `KokkosKernels_ENABLE_BATCHED`: BOOL
+* `KokkosKernels_ENABLE_BLAS`: BOOL
+* `KokkosKernels_ENABLE_LAPACK`: BOOL
+* `KokkosKernels_ENABLE_SPARSE`: BOOL
+* `KokkosKernels_ENABLE_GRAPH`: BOOL
+* `KokkosKernels_ENABLE_ODE`: BOOL
 
 ### ETI Options
 
-* KokkosKernels_INST_HALF: BOOL
+* `KokkosKernels_INST_HALF`: BOOL
   * Whether to pre instantiate kernels for the scalar type Kokkos::Experimental::half_t.  Disabling this may 
 increase build times
   * Default: OFF
-* KokkosKernels_INST_BHALF: BOOL
+* `KokkosKernels_INST_BHALF`: BOOL
   * Whether to pre instantiate kernels for the scalar type Kokkos::Experimental::bhalf_t.  Disabling this may 
 increase build times
   * Default: OFF
-* KokkosKernels_ETI_ONLY: BOOL
+* `KokkosKernels_ETI_ONLY`: BOOL
   * Whether to restrict availability of kernels to ETI types only. Turning this on guarantees that kernels are never built inside of object files which simply call KokkosKernels functions.
   * Default: OFF
-* KokkosKernels_INST_COMPLEX_DOUBLE: BOOL
+* `KokkosKernels_INST_COMPLEX_DOUBLE`: BOOL
   * Whether to pre instantiate kernels for the scalar type complex<double>.  Disabling this may increase build times.
   * Default: OFF or unless enabled during a Trilinos build with Trilinos_ENABLE_COMPLEX_DOUBLE.
-* KokkosKernels_INST_COMPLEX_FLOAT: BOOL
+* `KokkosKernels_INST_COMPLEX_FLOAT`: BOOL
   * Whether to pre instantiate kernels for the scalar type complex<float>.  Disabling this may increase build times.
   * Default: OFF or unless enabled during a Trilinos build with Trilinos_ENABLE_COMPLEX_FLOAT.
-* KokkosKernels_INST_DOUBLE: BOOL
+* `KokkosKernels_INST_DOUBLE`: BOOL
   * Whether to pre instantiate kernels for the scalar type double.  This option is KokkosKernels_INST_DOUBLE=ON by default.  Disabling this may increase build times.
   * Default: ON
-* KokkosKernels_INST_EXECSPACE_OPENMP: BOOL
+* `KokkosKernels_INST_EXECSPACE_OPENMP`: BOOL
   * Whether to pre instantiate kernels for the execution space Kokkos::OpenMP.  Disabling this when Kokkos_ENABLE_OpenMP is enabled may increase build times.
   * Default: ON if Kokkos is OpenMP-enabled, OFF otherwise.
-* KokkosKernels_INST_EXECSPACE_SERIAL: BOOL
+* `KokkosKernels_INST_EXECSPACE_SERIAL`: BOOL
   * Whether to build kernels for the execution space Kokkos::Serial.  If explicit template instantiation (ETI) is enabled in Trilinos, disabling this when Kokkos_ENABLE_SERIAL is enabled may increase build times.
   * Default: ON when Kokkos is Serial-enabled, OFF otherwise.
-* KokkosKernels_INST_EXECSPACE_THREADS: BOOL
+* `KokkosKernels_INST_EXECSPACE_THREADS`: BOOL
   * Whether to build kernels for the execution space Kokkos::Threads.  If explicit template instantiation (ETI) is enabled in Trilinos, disabling this when Kokkos_ENABLE_PTHREAD is enabled may increase build times.
   * Default: ON if Kokkos is Threads-enabled, OFF otherwise.
-* KokkosKernels_INST_FLOAT: BOOL
+* `KokkosKernels_INST_FLOAT`: BOOL
   * Whether to pre instantiate kernels for the scalar type float.  Disabling this may increase build times.
   * Default: OFF or unless enabled during a Trilinos build with Trilinos_ENABLE_FLOAT.
-* KokkosKernels_INST_LAYOUTLEFT: BOOL
+* `KokkosKernels_INST_LAYOUTLEFT`: BOOL
   * Whether to pre instantiate kernels for the view layout LayoutLeft.  This option is KokkosKernels_INST_LAYOUTLEFT=ON by default.  Disabling this may increase build times.
   * Default: ON
-* KokkosKernels_INST_LAYOUTRIGHT: BOOL
+* `KokkosKernels_INST_LAYOUTRIGHT`: BOOL
   * Whether to pre instantiate kernels for the view layout LayoutRight.  This option is KokkosKernels_INST_LAYOUTRIGHT=OFF by default.  Disabling this may increase build times.
   * Default: OFF
-* KokkosKernels_INST_MEMSPACE_HOSTSPACE: BOOL
+* `KokkosKernels_INST_MEMSPACE_HOSTSPACE`: BOOL
   * Whether to pre instantiate kernels for the memory space Kokkos::HostSpace.  Disabling this when one of the Host execution spaces is enabled may increase build times.
   * Default: ON
-* KokkosKernels_INST_OFFSET_INT: BOOL
+* `KokkosKernels_INST_OFFSET_INT`: BOOL
   * Whether to pre instantiate kernels for the offset type int. This option is KokkosKernels_INST_OFFSET_INT=ON by default.
   * Default: ON
-* KokkosKernels_INST_OFFSET_SIZE_T: BOOL
+* `KokkosKernels_INST_OFFSET_SIZE_T`: BOOL
   * Whether to pre instantiate kernels for the offset type size_t.  This option is KokkosKernels_INST_OFFSET_SIZE_T=OFF by default.
   * Default: ON
-* KokkosKernels_INST_ORDINAL_INT: BOOL
+* `KokkosKernels_INST_ORDINAL_INT`: BOOL
   * Whether to pre instantiate kernels for the ordinal type int.  This option is KokkosKernels_INST_ORDINAL_INT=ON by default.
   * Default: ON
-* KokkosKernels_INST_ORDINAL_INT64_T: BOOL
+* `KokkosKernels_INST_ORDINAL_INT64_T`: BOOL
   * Whether to pre instantiate kernels for the ordinal type int64_t.  This option is KokkosKernels_INST_ORDINAL_INT64_T=OFF by default.
   * Default: OFF
-* KokkosKernels_ADD_DEFAULT_ETI: BOOL
+* `KokkosKernels_ADD_DEFAULT_ETI`: BOOL
   * Whether to include a set of default ETI instantiations (otherwise only those explicitly requested will be included
   * Default: OFF
-* KokkosKernels_INST_EXECSPACE_CUDA: BOOL
+* `KokkosKernels_INST_EXECSPACE_CUDA`: BOOL
   * Whether to pre instantiate kernels for the execution space Kokkos::Cuda. Disabling this when Kokkos_ENABLE_CU
 DA is enabled may increase build times.
   * Default: ON if Kokkos is CUDA-enabled, OFF otherwise
-* KokkosKernels_INST_MEMSPACE_CUDAUVMSPACE: BOOL
+* `KokkosKernels_INST_MEMSPACE_CUDAUVMSPACE`: BOOL
   * Whether to pre instantiate kernels for the memory space Kokkos::CudaUVMSpace.  Disabling this when Kokkos_ENA
 BLE_CUDA is enabled may increase build times.
   * Default: OFF.
-* KokkosKernels_INST_EXECSPACE_HIP: BOOL
-* KokkosKernels_INST_MEMSPACE_HIPSPACE: BOOL
-* KokkosKernels_INST_EXECSPACE_SYCL: BOOL
-* KokkosKernels_INST_MEMSPACE_SYCLSPACE: BOOL
-* KokkosKernels_INST_EXECSPACE_OPENMPTARGET: BOOL
-* KokkosKernels_INST_MEMSPACE_OPENMPTARGETSPACE: BOOL
-* KokkosKernels_INST_MEMSPACE_HBWSPACE: BOOL
+* `KokkosKernels_INST_EXECSPACE_HIP`: BOOL
+* `KokkosKernels_INST_MEMSPACE_HIPSPACE`: BOOL
+* `KokkosKernels_INST_EXECSPACE_SYCL`: BOOL
+* `KokkosKernels_INST_MEMSPACE_SYCLSPACE`: BOOL
+* `KokkosKernels_INST_EXECSPACE_OPENMPTARGET`: BOOL
+* `KokkosKernels_INST_MEMSPACE_OPENMPTARGETSPACE`: BOOL
+* `KokkosKernels_INST_MEMSPACE_HBWSPACE`: BOOL
 
 ### Documentation Options
 
-* KokkosKernels_ENABLE_DOCS: BOOL
+* `KokkosKernels_ENABLE_DOCS`: BOOL
   * Whether to build documentation
   * Default: OFF
 
 ### Supported Third-party Libraries and Related CMake Options
 
-* KokkosKernels_NO_DEFAULT_CUDA_TPLS: BOOL
+* `KokkosKernels_NO_DEFAULT_CUDA_TPLS`: BOOL
   * Whether CUDA TPLs should be enabled by default.
   * Default: OFF
 
@@ -276,31 +272,31 @@ BLE_CUDA is enabled may increase build times.
 * CHOLMOD
 * CUBLAS
   * CMake Options
-    * KokkosKernels_ENABLE_TPL_CUBLAS: BOOL
+    * `KokkosKernels_ENABLE_TPL_CUBLAS`: BOOL
       * Whether to enable CUBLAS
       * Default: ON if CUDA-enabled Kokkos, otherwise OFF
-    * KokkosKernels_CUBLAS_ROOT: PATH
+    * `KokkosKernels_CUBLAS_ROOT`: PATH
       * Location of CUBLAS install root.
       * Default: None or the value of the environment variable CUBLAS_ROOT if set
-    * CUBLAS_LIBRARIES: STRING
+    * `CUBLAS_LIBRARIES`: STRING
       * Optional override for the libraries that comprise TPL CUBLAS.
       * Default: None. Default common library names will be searched
-    * CUBLAS_LIBRARY_DIRS: STRING
+    * `CUBLAS_LIBRARY_DIRS`: STRING
       * Optional override for the library directories that comprise TPL CUBLAS.
       * Default: None. Default common library locations will be searched
 * CUSOLVER
 * CUSPARSE
   * CMake Options
-    * KokkosKernels_ENABLE_TPL_CUSPARSE: BOOL
+    * `KokkosKernels_ENABLE_TPL_CUSPARSE`: BOOL
       * Whether to enable CUSPARSE
       * Default: ON if CUDA-enabled Kokkos, otherwise OFF
-    * KokkosKernels_CUSPARSE_ROOT: PATH
+    * `KokkosKernels_CUSPARSE_ROOT`: PATH
       * Location of CUSPARSE install root.
       * Default: None or the value of the environment variable CUSPARSE_ROOT if set
-    * CUSPARSE_LIBRARIES: STRING
+    * `CUSPARSE_LIBRARIES`: STRING
       * Optional override for the libraries that comprise TPL CUSPARSE.
       * Default: None. Default common library names will be searched
-    * CUSPARSE_LIBRARY_DIRS: STRING
+    * `CUSPARSE_LIBRARY_DIRS`: STRING
       * Optional override for the library directories that comprise TPL CUSPARSE.
       * Default: None. Default common library locations will be searched
 * MAGMA
@@ -314,30 +310,30 @@ BLE_CUDA is enabled may increase build times.
 * MKL
   * supported versions:
   * CMake Options
-    * KokkosKernels_ENABLE_TPL_MKL: BOOL
+    * `KokkosKernels_ENABLE_TPL_MKL`: BOOL
       * Whether to enable MKL
       * Default: OFF
-    * MKL_LIBRARIES: STRING
+    * `MKL_LIBRARIES`: STRING
       * Optional override for the libraries that comprise TPL MKL.
       * Default: None. Default common library names will be searched
-    * MKL_LIBRARY_DIRS: STRING
+    * `MKL_LIBRARY_DIRS`: STRING
       * Optional override for the library directories that comprise TPL MKL.
       * Default: None. Default common library locations will be searched
-    * KokkosKernels_MKL_ROOT: PATH
+    * `KokkosKernels_MKL_ROOT`: PATH
       * Location of MKL install root.
       * Default: None or the value of the environment variable MKL_ROOT if set
 * LAPACK
   * CMake Options
-    * KokkosKernels_ENABLE_TPL_LAPACK: BOOL
+    * `KokkosKernels_ENABLE_TPL_LAPACK`: BOOL
       * Whether to enable LAPACK
       * Default: ON if BLAS is enabled, otherwise OFF
-    * LAPACK_LIBRARIES: STRING
+    * `LAPACK_LIBRARIES`: STRING
       * Optional override for the libraries that comprise TPL LAPACK.
       * Default: None. Default common library names will be searched
-    * LAPACK_LIBRARY_DIRS: STRING
+    * `LAPACK_LIBRARY_DIRS`: STRING
       * Optional override for the library directories that comprise TPL LAPACK.
       * Default: None. Default common library locations will be searched
-    * KokkosKernels_LAPACK_ROOT: PATH
+    * `KokkosKernels_LAPACK_ROOT`: PATH
       * Location of LAPACK install root.
       * Default: None or the value of the environment variable LAPACK_ROOT if set
 * LAPACKE
@@ -349,10 +345,10 @@ BLE_CUDA is enabled may increase build times.
 
 ## Other Options
 
-* [x] KokkosKernels_ENABLE_EXPERIMENTAL: BOOL
+* KokkosKernels_ENABLE_EXPERIMENTAL: BOOL
   * Enable building and installation of experimental KokkosKernels features.
   * Default: OFF
-* [x] KokkosKernels_LINALG_OPT_LEVEL: BOOL
+* KokkosKernels_LINALG_OPT_LEVEL: BOOL
   * Optimization level for KokkosKernels computational kernels: a nonnegative integer.  Higher levels result in better performance that is more uniform for corner cases, but increase build time and library size.  The default value is 1, which should give performance within ten percent of optimal on most platforms, for most problems.
   * Default: 1
 * `KokkosKernels_ENABLE_SUPERNODAL_SPTRSV`: BOOL
