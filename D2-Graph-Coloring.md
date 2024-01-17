@@ -36,6 +36,7 @@ GraphColorDistance2HandleType* KokkosKernelsHandle::get_distance2_graph_coloring
 color_view_type GraphColorDistance2Handle::get_vertex_colors();
 nnz_lno_type GraphColorDistance2Handle::get_num_colors();
 ```
+Note: color values use 1-based numbering, i.e. 1 is the first color and so on.
 
 ## Handle Cleanup
 ```c++
