@@ -19,10 +19,16 @@ KokkosGraph::Experimental::graph_color (
 
 ### Requirements: 
 
-  * `row_map` and `entries` are a compressed sprase row matrix data structure and the passed matrix is symmetric. (<https://en.wikipedia.org/wiki/Sparse_matrix#Compressed_sparse_row_(CSR,_CRS_or_Yale_format)>)
+  * `row_map` and `entries` represent the graph in [compressed sparse row format](<https://en.wikipedia.org/wiki/Sparse_matrix#Compressed_sparse_row_(CSR,_CRS_or_Yale_format)>)
+  * `num_rows == num_cols`
+  * The input graph must be structurally symmetric, meaning that if `(i,j)` is an entry, then so is `(j,i)`.
+    * Except: any entry `(i,j)` where `j >= num_rows` is ignored. This is useful for coloring the local subgraph of a distributed matrix. 
+  * Diagonal entries (self-loops) are ignored.
 
-  * Creates a coloring returned by `handle->get_graph_coloring_handle()->get_vertex_colors();`
-
+### Outputs:
+  * Get the view of colors: `handle->get_graph_coloring_handle()->get_vertex_colors();`
+    * **Note:** color values use 1-based numbering, i.e. 1 is the first color and so on.
+  * Get the number of colors used: `handle->get_graph_coloring_handle()->get_num_colors()`
 
 ### Coloring Algorithms:
 
