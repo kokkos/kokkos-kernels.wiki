@@ -38,7 +38,7 @@ to canonical math libraries on various hardware platforms.
 
 ----
 
-# [The Kokkos Eco-System](https://github.com/kokkos)
+# [The Kokkos Ecosystem](https://github.com/kokkos)
 
 The KokkosKernels library is not the only resource available. In addition to the 
 Kokkos Programming model there are a number of auxiliary projects which could be
