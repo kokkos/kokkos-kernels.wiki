@@ -307,8 +307,8 @@ BLE_CUDA is enabled may increase build times.
       * Default: ON if CUDA-enabled Kokkos, otherwise OFF
     * `TPLCUBLAS_ROOT`
       * Optional override for the library directories that comprise TPL CUSOLVER. As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries
-    * `CUBLAS_ROOT`: root of CUBLAS install (contains e.g. `include`, `lib64`)
-    * `KokkosKernels_CUBLAS_ROOT`: root of CUBLAS install (contains e.g. `include`, `lib64`)
+    * `CUBLAS_ROOT`: Optional override for the root directory of CUBLAS install (contains e.g. `include`, `lib64`)
+    * `KokkosKernels_CUBLAS_ROOT`: Optional override for the root directory of CUBLAS install (contains e.g. `include`, `lib64`)
     * `CUBLAS_LIBRARIES`: paths to CUBLAS libraries
     * `CUBLAS_INCLUDE_DIRS`: paths to CUBLAS include dirs
     * `CUBLAS_LIBRARY_DIRS`: paths directories containing CUBLAS libraries
@@ -322,6 +322,11 @@ BLE_CUDA is enabled may increase build times.
     * `TPLCUSOLVER_ROOT`
       * Optional override for the library directories that comprise TPL CUSOLVER. (As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries).
       * Default: None
+    * `CUSOLVER_ROOT`: Optional override for the root directory of CUSOLVER install (contains e.g. `include`, `lib64`)
+    * `KokkosKernels_CUSOLVER_ROOT`: Optional override for the root directory of CUSOLVER install (contains e.g. `include`, `lib64`)
+    * `CUSOLVER_LIBRARIES`: paths to CUSOLVER libraries
+    * `CUSOLVER_INCLUDE_DIRS`: paths to CUSOLVER include dirs
+    * `CUSOLVER_LIBRARY_DIRS`: paths directories containing CUSOLVER libraries
   * Environment Variables
     * *under construction...*
 * CUSPARSE
@@ -332,6 +337,11 @@ BLE_CUDA is enabled may increase build times.
     * `TPLCUSPARSE_ROOT`: STRING
       * Optional override for the library directories that comprise TPL CUSPARSE. (As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries).
       * Default: None
+    * `CUSPARSE_ROOT`: Optional override for the root directory of CUSPARSE install (contains e.g. `include`, `lib64`)
+    * `KokkosKernels_CUSOLVER_ROOT`: Optional override for the root directory of CUSPARSE install (contains e.g. `include`, `lib64`)
+    * `CUSPARSE_LIBRARIES`: paths to CUSPARSE libraries
+    * `CUSPARSE_INCLUDE_DIRS`: paths to CUSPARSE include dirs
+    * `CUSPARSE_LIBRARY_DIRS`: paths directories containing CUSPARSE libraries
   * Environment Variables
     * *under construction...*
 * MAGMA
