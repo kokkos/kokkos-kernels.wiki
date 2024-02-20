@@ -307,6 +307,11 @@ BLE_CUDA is enabled may increase build times.
       * Default: ON if CUDA-enabled Kokkos, otherwise OFF
     * `TPLCUBLAS_ROOT`
       * Optional override for the library directories that comprise TPL CUSOLVER. As a side-effect of `find_library` being called from within `find_package(CUDA)` which we use to find the CUDA libraries
+    * `CUBLAS_ROOT`: root of CUBLAS install (contains e.g. `include`, `lib64`)
+    * `KokkosKernels_CUBLAS_ROOT`: root of CUBLAS install (contains e.g. `include`, `lib64`)
+    * `CUBLAS_LIBRARIES`: paths to CUBLAS libraries
+    * `CUBLAS_INCLUDE_DIRS`: paths to CUBLAS include dirs
+    * `CUBLAS_LIBRARY_DIRS`: paths directories containing CUBLAS libraries
   * Environment Variables
     * *under construction...*
 * CUSOLVER
