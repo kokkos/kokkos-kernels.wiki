@@ -90,9 +90,13 @@ spmv(const ExecutionSpace& space,
 
 * space: The execution space instance on which to run the kernel. If none provided, the default-constructed instance is used.
 * handle: a pointer to a ``KokkosSparse::SPMVHandle``. On the first call to ``spmv`` with a given handle instance, the handle's internal data will be initialized automatically. On all later calls to ``spmv``, this internal data will be reused. If no handle is provided, any internal data or matrix analysis will be created internally and then discarded.
-* mode: Select A's operator mode: "N" for normal, "T" for transpose, "C" for conjugate *non-transpose* or "H" for conjugate transpose.
+* mode: selects the operator mode Op(A):
+  - "N": normal
+  - "T": transpose
+  - "C": conjugate *non-transpose*
+  - "H": conjugate transpose
 * alpha: Scalar multiplier for the matrix A.
-* A: The sparse matrix A. If handle has previously been passed to ``spmv``, A must be identical to the A passed in to that first call.
+* A: The sparse matrix to apply. If handle has previously been passed to ``spmv``, A must be identical to the A passed in to that first call.
 * x: A vector to multiply on the left by A.
 * beta: Scalar multiplier for the vector y.
 * y: Result vector.
