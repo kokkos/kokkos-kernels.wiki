@@ -150,17 +150,17 @@ Below are tables summarizing the currently supported function calls and third pa
 
 ### BLAS 3
 
-| BLAS Call | std::blas  | Kokkos Kernels Call | Reference | TPL BLAS | TPL CUBLAS | TPL ROCBLAS | TPL oneMKL| Complex Special |
-| -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| SGEMM | y | [gemm(transA,transB,a,A,B,b,C)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Agemm) | X | X | X | X | -- | N/A |
-| SSYMM | y | -- | -- | -- | -- | -- | -- | -- |
-| SSYRK | y | -- | -- | -- | -- | -- | -- | -- |
-| SSYR2K | y | -- | -- | -- | -- | -- | -- | -- |
-| CHEMM | y | -- | -- | -- | -- | -- | -- | OC |
-| CHERK | y | -- | -- | -- | -- | -- | -- | OC |
-| CHER2K | y | -- | -- | -- | -- | -- | -- | OC |
-| STRMM | y | [trmm(side, uplo, trans, diag, a, A, B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrmm) | X | X | X | -- | -- | -- |
-| STRSM | y | [trsm(side, uplo, trans, diag, a, A, B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrsm) | X | X | X | -- | -- | -- |
+| BLAS Call | Kokkos Kernels Call | Reference | TPL BLAS | TPL CUBLAS | TPL ROCBLAS | TPL oneMKL| Complex Special |
+| -- | -- | -- | -- | -- | -- | -- | -- |
+| SGEMM | [gemm(transA,transB,a,A,B,b,C)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Agemm) | X | X | X | X | -- | N/A |
+| SSYMM | -- | -- | -- | -- | -- | -- | -- |
+| SSYRK | -- | -- | -- | -- | -- | -- | -- |
+| SSYR2K | -- | -- | -- | -- | -- | -- | -- |
+| CHEMM | -- | -- | -- | -- | -- | -- | OC |
+| CHERK | -- | -- | -- | -- | -- | -- | OC |
+| CHER2K | -- | -- | -- | -- | -- | -- | OC |
+| STRMM | [trmm(side, uplo, trans, diag, a, A, B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrmm) | X | X | X | -- | -- | -- |
+| STRSM | [trsm(side, uplo, trans, diag, a, A, B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrsm) | X | X | X | -- | -- | -- |
 
 
 ## Team Level Functions:
