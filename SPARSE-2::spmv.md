@@ -26,10 +26,9 @@ SPMVHandle(SPMVAlgorithm algo = SPMV_DEFAULT);
     - Always used internally by spmv interfaces without handle argument
   * ``SPMV_NATIVE``: use KokkosKernels implementation even when a TPL implementation is available
   * ``SPMV_MERGE_PATH``: KokkosKernels implementation that performs better for matrices with imbalanced entries per row (CrsMatrix only)
-  * ``SPMV_BSR_V41``: KokkosKernels 4.1 implementation (BsrMatrix only). ``SPMV_BSR_V42`` recommended for better performance.
   * ``SPMV_BSR_V42``: KokkosKernels 4.2 implementation (BsrMatrix only)
   * ``SPMV_BSR_TC``: KokkosKernels implementation targeting NVIDIA Tensor Cores (BsrMatrix only, expert usage). Has additional requirements on A, x and y scalar types depending on GPU architecture. 
-
+  * ``SPMV_BSR_V41``: KokkosKernels 4.1 implementation (BsrMatrix only). ``SPMV_BSR_V42`` recommended for better performance.
 ## Interfaces: ``KokkosSparse::spmv``
 
 ```c++
