@@ -2,16 +2,38 @@
 
 Header File: `KokkosSparse_spmv.hpp`
 
-Usage: `KokkosSparse::spmv(mode,alpha,A,x,beta,y);`
+Usage:
+```c++
+KokkosSparse::spmv(mode,alpha,A,x,beta,y);
+KokkosSparse::spmv(space,mode,alpha,A,x,beta,y);
+KokkosSparse::spmv(&handle,mode,alpha,A,x,beta,y);
+KokkosSparse::spmv(space,&handle,mode,alpha,A,x,beta,y);
+```
 
-Computes the product for matrix `A` and vector `x(:)` or each `x(:,j)` the absolute value, and assigns it to `y(:)` or `y(:,j)` respectively (assuming alpha == 1.0 and beta == 0.0)
+Computes ``y := beta*y + alpha*Op(A)*x`` where ``Op(A)`` is determined by ``mode`` (see below).
 
-In general, computes 
-```y = beta*y + alpha*Op(A)*x```
+## Handle type
+```c++
+template<typename DeviceType, typename AMatrix, typename XVector, typename YVector>
+struct KokkosSparse::SPMVHandle;
 
-## Interface
+// Constructor
+SPMVHandle(SPMVAlgorithm algo = SPMV_DEFAULT);
+```
+## SPMVAlgorithm Choices
+  * ``SPMV_DEFAULT``: best performance for repeated spmv calls with the same handle
+  * ``SPMV_FAST_SETUP``: best performance for a single spmv call
+    - Always used internally by spmv interfaces without handle argument
+  * ``SPMV_NATIVE``: use KokkosKernels implementation even when a TPL implementation is available
+  * ``SPMV_MERGE_PATH``: KokkosKernels implementation that performs better for matrices with imbalanced entries per row (CrsMatrix only)
+  * ``SPMV_BSR_V41``: KokkosKernels 4.1 implementation (BsrMatrix only). ``SPMV_BSR_V42`` recommended for better performance.
+  * ``SPMV_BSR_V42``: KokkosKernels 4.2 implementation (BsrMatrix only)
+  * ``SPMV_BSR_TC``: KokkosKernels implementation targeting NVIDIA Tensor Cores (BsrMatrix only, expert usage). Has additional requirements on A, x and y scalar types depending on GPU architecture. 
+
+## Interfaces: ``KokkosSparse::spmv``
 
 ```c++
+// Default space instance, and no handle
 template <class AlphaType, class AMatrix, class XVector, class BetaType, class YVector>
 void
 spmv(const char mode[],
@@ -20,24 +42,80 @@ spmv(const char mode[],
      const XVector& x,
      const BetaType& beta,
      const YVector& y);
+
+// Space instance provided, but no handle
+template <class ExecutionSpace, class AlphaType, class AMatrix, class XVector, class BetaType, class YVector>
+void
+spmv(const ExecutionSpace& space,
+     const char mode[],
+     const AlphaType& alpha,
+     const AMatrix& A,
+     const XVector& x,
+     const BetaType& beta,
+     const YVector& y);
+
+// Default space instance, but handle provided
+template <class Handle, class AlphaType, class AMatrix, class XVector, class BetaType, class YVector>
+void
+spmv(Handle* handle,
+     const char mode[],
+     const AlphaType& alpha,
+     const AMatrix& A,
+     const XVector& x,
+     const BetaType& beta,
+     const YVector& y);
+
+// Both space instance and handle provided
+template <class ExecutionSpace, class Handle, class AlphaType, class AMatrix, class XVector, class BetaType, class YVector>
+void
+spmv(const ExecutionSpace& space,
+     Handle* handle,
+     const char mode[],
+     const AlphaType& alpha,
+     const AMatrix& A,
+     const XVector& x,
+     const BetaType& beta,
+     const YVector& y);
 ```
+### Template Parameters:
+  * ExecutionSpace: A Kokkos execution space. Must be able to access the memory spaces of A, x, and y. Must match ``Handle::ExecutionSpaceType``.
+  * Handle: Specialization of ``KokkosSparse::SPMVHandle``.
+  * AlphaType: Type of coefficient alpha. Must be convertible to ``YVector::value_type``.
+  * AMatrix: A ``KokkosSparse::CrsMatrix``, or ``KokkosSparse::Experimental::BsrMatrix``. Must be identical to ``Handle::AMatrixType``.
+  * XVector: Type of x, must be a rank-1 or 2 ``Kokkos::View``. Must be identical to ``Handle::XVectorType``.
+  * BetaType: Type of coefficient beta. Must be convertible to ``YVector::value_type``.
+  * YVector: Type of y, must be a rank-1 or 2 ``Kokkos::View`` and its rank must match that of ``XVector``. Must be identical to ``Handle::YVectorType``.
+
 ### Parameters:
 
-  * InputMode: "N" for no transpose, "T" for transpose, or "C" for conjugate transpose.
-  * InputScalarType: Scalar multiplier for InputMatrix
-  * InputMatrix: A `KokkosSparse::CrsMatrix`
-  * InputVector: A rank-1 or rank-2 `Kokkos::View` with non-const data type.
-  * InputScalarType Scalar multiplier for InputVector
-  * Input/OutputVector: A rank-1 or rank-2 `Kokkos::View` with non-const data type.
+* space: The execution space instance on which to run the kernel. If none provided, the default-constructed instance is used.
+* handle: a pointer to a ``KokkosSparse::SPMVHandle``. On the first call to ``spmv`` with a given handle instance, the handle's internal data will be initialized automatically. On all later calls to ``spmv``, this internal data will be reused. If no handle is provided, any internal data or matrix analysis will be created internally and then discarded.
+* mode: Select A's operator mode: "N" for normal, "T" for transpose, "C" for conjugate *non-transpose* or "H" for conjugate transpose.
+* alpha: Scalar multiplier for the matrix A.
+* A: The sparse matrix A. If handle has previously been passed to ``spmv``, A must be identical to the A passed in to that first call.
+* x: A vector to multiply on the left by A.
+* beta: Scalar multiplier for the vector y.
+* y: Result vector.
 
 ### Requirements:
 
-  * `OutputVector::value_type == OutputVector::non_const_value_type`
-  * `A.rank == 2`
-  * `y.rank == x.rank`
-  * `y.rank == 1` or `y.rank == 2`
-  * `y.extent(0) == x.extent(0)`
+  * ExecutionSpace can access A, x, and y
+  * If handle is provided, then A is the same matrix that has been used in all previous spmv calls with this handle
+  * y is not const-valued
+  * `XVector::rank() == YVector::rank()`
+  * `XVector::rank() == 1` or `XVector::rank() == 2`
   * `y.extent(1) == x.extent(1)`
+  * `y.extent(0)` and `x.extent(0)` match the dimensions of ``Op(A)``
+    - for ``BsrMatrix`` A, the dimensions are ``A.numRows()*A.blockDim()`` x ``A.numCols()*A.blockDim()``.
+
+## Notes
+  * spmv is potentially asynchronous.
+  * If alpha is zero and x contains NaN and/or infinity on input, then the non-finite values resulting from ``Op(A)*x`` will not be written to y.
+  * Likewise, if beta is zero and y contains NaN and/or infinity on input, then y will be zeroed out before computing ``y := alpha*Op(A)*x``.
+  * The handle can be reused:
+    - with different space arguments
+    - with different x/y arguments, even if the numbers of columns has changed
+    - with different mode arguments
 
 ## Example
 
@@ -131,5 +209,3 @@ int main(int argc, char* argv[]) {
   return 0;
 }
 ```
-## TPL support
-When the cuSPARSE TPL is enabled at configuration, kokkos-kenels uses the cuSPARSE backend for the SpMV kernel. The merge algorithm implemented in cuSPARSE is also available using runtime parameters.
