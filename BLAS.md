@@ -185,36 +185,6 @@ Functions which use a full execution space instance:
 * [[sum|BLAS-1::team-sum]] Sum of all elements in a vector. `sum = SUM_i( x[i] )`
 * [[update|BLAS-1::team-update]] Vector addition `z[i] = gamma * z[i] + alpha * x[i] + beta * y[i]`
 
-# TPL Support for BLAS functions using cuBLAS
-
-KokkosKernels allows calling cuBLAS functions through KokkosKernels interfaces. The current supported functions are:
-* [[axpy|BLAS-1::axpy]] Vector addition `y = y + alpha * x`
-* [[axpby|BLAS-1::axpby]] Vector addition `y = beta * y + alpha * x`
-  * Equivalent cuBLAS functions: `cublasSaxpy`,`cublasDaxpy`, `cublasCaxpy`, `cublasZaxpy`
-* [[dot|BLAS-1::dot]] Inner product.
-  * Equivalent cuBLAS functions: `cublasSdot`, `cublasDdot`, `cublasCdotu`, `cublasZdotu`
-* [[iamax|BLAS-1::iamax]] Find index of element having max. absolute value of a vector.
-  * Equivalent cuBLAS functions: `cublasIsamax`, `cublasIdamax`, `cublasIcamax`, `cublasIzamax`
-* [[nrm1|BLAS-1::nrm1]] 1-Norm of a vector.
-  * Equivalent cuBLAS functions: `cublasSasum`, `cublasDasum`, `cublasScasum`, `cublasDzasum`
-* [[nrm2|BLAS-1::nrm2]] 2-Norm of a vector.
-  * Equivalent cuBLAS functions: `cublasSnrm2`, `cublasDnrm2`, `cublasScnrm2`, `cublasDznrm2`
-* [[nrm_inf|BLAS-1::nrm_inf]] Inf-Norm of a vector.
-  * Equivalent cuBLAS functions: ` cublasIsamax`, `cublasIdamax`,`cublasIcamax`,`cublasIzamax`
-* [[scal|BLAS-1::scal]] Element wise multiplication of a vector with a scalar. `y = alpha * x`
-  * Equivalent cuBLAS functions: `cublasSscal`, `cublasDscal`, `cublasCscal`, `cublasZscal`
-* [[gemv|BLAS-2::gemv]] Matrix Vector Multiplication `y = beta * y + alpha * A * x`
-  * Equivalent cuBLAS functions: `cublasSgemv`, `cublasDgemv`, `cublasCgemv`, `cublasZgemv`
-* [[gemm|BLAS-3::gemm]] Matrix Matrix Multiplication `C = gamma * C + alpha * A * B`
-  * Equivalent cuBLAS functions: `cublasSgemm`, `cublasDgemm`, `cublasCgemm`, `cublasZgemm`
-* [[trsm|BLAS-3::trsm]] Triangular solve with multiple right-hand sides `op(A)*X = alpha*B` or `X*op(A) = alpha*B`.
-  * Equivalent cuBLAS functions: `cublasStrsm`, `cublasDtrsm`, `cublasCtrsm`, `cublasZtrsm`
-* [[trmm|BLAS-3::trmm]] Triangular matrix multiply `B = alpha*B*op(A)` or `B = alpha*op(A)*B`.
-  * Equivalent cuBLAS functions: `cublasStrmm`, `cublasDtrmm`, `cublasCtrmm`, `cublasZtrmm`
-
-Usage: Enable the use of TPL cuBLAS by adding `KOKKOSKERNELS_ENABLE_TPLS=cublas` in the Makefile.
-
-
 # TPL Support for BLAS/LAPACK functions using MAGMA
 
 KokkosKernels allows calling MAGMA functions through KokkosKernels interfaces. The current supported functions are:
