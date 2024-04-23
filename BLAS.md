@@ -134,10 +134,10 @@ Below are tables summarizing the currently supported function calls and third pa
 | SSYMV | -- | -- | -- | -- | -- | -- | -- |
 | SSBMV | -- | -- | -- | -- | -- | -- | -- |
 | SSPMV | -- | -- | -- | -- | -- | -- | -- |
-| STRMV | [trmm(side,uplo,trans,diag,alpha,A,B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrmm) | X | X | X | -- | -- | -- |
+| STRMV | [trmm(side,uplo,trans, diag,alpha,A,B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrmm) | X | X | X | -- | -- | -- |
 | STBMV | -- | -- | -- | -- | -- | -- | -- |
 | STPMV | -- | -- | -- | -- | -- | -- | -- |
-| STRSV | [trsm(side,uplo,trans,diag,alpha,A,B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrsm) | X | X | X | -- | -- | -- |
+| STRSV | [trsm(side,uplo,trans, diag,alpha,A,B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrsm) | X | X | X | -- | -- | -- |
 | STBSV | -- | -- | -- | -- | -- | -- | -- |
 | STPSV | -- | -- | -- | -- | -- | -- | -- |
 | SGER | ger(trans,a,x,y,A) | X | X | X | X | -- | NC |
