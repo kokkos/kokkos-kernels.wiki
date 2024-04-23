@@ -95,7 +95,7 @@ Below are tables summarizing the currently supported function calls and third pa
 | SROTG | [rotg(a, b, c, s)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-1::rotg) | X | X | X | X | -- | -- |
 | SROTMG | [rotmg(d1, d2, x1, y1, param)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-1::rotmg) | X | X | X | X | -- | NC |
 | SROT | [rot(X, Y, c, s)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-1::rot) | X | X | X | X | -- | -- |
-| SROTM | rotm(X, Y, param) | X | X | X | -- | -- | NC |
+| SROTM | [rotm(X, Y, param)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-1::rotm) | X | X | X | -- | -- | NC |
 | SSWAP | swap(X, Y) | X | X | X | X | -- | N/A |
 | SSCAL | [scal(y,a,x)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-1%3A%3Ascal) | X | X | X | X | -- | N/A |
 | CSSCAL | [scal(y,a,x)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-1%3A%3Ascal) | X | X | X | X | -- | OC |
