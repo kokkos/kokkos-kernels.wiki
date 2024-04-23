@@ -89,7 +89,7 @@ spmv(const ExecutionSpace& space,
 ### Parameters:
 
 * space: The execution space instance on which to run the kernel. If none provided, the default-constructed instance is used.
-* handle: a pointer to a ``KokkosSparse::SPMVHandle``. On the first call to ``spmv`` with a given handle instance, the handle's internal data will be initialized automatically. On all later calls to ``spmv``, this internal data will be reused. If no handle is provided, any internal data or matrix analysis will be created internally and then discarded.
+* handle: a pointer to a ``KokkosSparse::SPMVHandle``. On the first call to ``spmv`` with a given handle instance, the handle's internal data will be initialized automatically. On all later calls to ``spmv``, this internal data will be reused. If no handle is provided, any internal data or matrix analysis will be created internally for the ``spmv`` call and then discarded.
 * mode: selects the operator mode Op(A):
   - "N": normal
   - "T": transpose
