@@ -143,9 +143,9 @@ Below are tables summarizing the currently supported function calls and third pa
 | SGER | [ger(trans,a,x,y,A)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-2::ger) | X | X | X | X | -- | NC |
 | CGERU | [ger(trans,a,x,y,A)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-2::ger) | X | X | X | X | -- | OC |
 | CGERC | [ger(trans,a,x,y,A)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-2::ger) | X | X | X | X | -- | OC |
-| SSYR | syr(trans,uplo,a,x,A) | X | X | X | X | -- | -- |
+| SSYR | [syr(trans,uplo,a,x,A)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-2::syr) | X | X | X | X | -- | -- |
 | SSPR | -- | -- | -- | -- | -- | -- | -- |
-| SSYR2 | syr2(trans,uplo,a,x,y,A) | X | X | X | X | -- | -- |
+| SSYR2 | [syr2(trans,uplo,a,x,y,A)]() | X | X | X | X | -- | -- |
 | SSPR2 | -- | -- | -- | -- | -- | -- | -- |
 
 ### BLAS 3
