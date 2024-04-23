@@ -9,6 +9,7 @@
   * ### **[[BLAS-3|BLAS#blas-3-kernels]]**
   * ### **[[cuBLAS Support|BLAS#TPLcuBLAS]]**
   * ### **[[MAGMA Support|BLAS#TPLMAGMA]]**
+* ## **[[LAPACK|LAPACK]]**
 * ## **[[Batched BLAS and LAPACK|Batched-BLAS-and-LAPACK]]**
   * ### **[[Available Functions|Batched-BLAS-and-LAPACK#list-of-available-functions]]**
 * ## **[[SPARSE|SPARSE]]**
