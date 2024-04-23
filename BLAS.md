@@ -127,26 +127,26 @@ Below are tables summarizing the currently supported function calls and third pa
 
 ### BLAS 2
 
-| BLAS Call | std::blas | Kokkos Kernels Call | Reference | TPL BLAS | TPL CUBLAS | TPL ROCBLAS | TPL oneMKL | Complex Special |
-| -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| SGEMV | y | [gemv(trans,a,A,x,b,y)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-2%3A%3Agemv) | X | X | X | X | X | N/A |
-| SGBMV | n | -- | -- | -- | -- | -- | -- | -- |
-| SSYMV | y | -- | -- | -- | -- | -- | -- | -- |
-| SSBMV | n | -- | -- | -- | -- | -- | -- | -- |
-| SSPMV | y | -- | -- | -- | -- | -- | -- | -- |
-| STRMV | y | [trmm(side,uplo,trans,diag,alpha,A,B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrmm) | X | X | X | -- | -- | -- |
-| STBMV | n | -- | -- | -- | -- | -- | -- | -- |
-| STPMV | y | -- | -- | -- | -- | -- | -- | -- |
-| STRSV  | y | [trsm(side,uplo,trans,diag,alpha,A,B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrsm) | X | X | X | -- | -- | -- |
-| STBSV | n | -- | -- | -- | -- | -- | -- | -- |
-| STPSV | y | -- | -- | -- | -- | -- | -- | -- |
-| SGER | y | ger(trans,a,x,y,A) | X | X | X | X | -- | NC |
-| CGERU | y | ger(trans,a,x,y,A) | X | X | X | X | -- | OC |
-| CGERC | y | ger(trans,a,x,y,A) | X | X | X | X | -- | OC |
-| SSYR | y | syr(trans,uplo,a,x,A) | X | X | X | X | -- | -- |
-| SSPR | y | -- | -- | -- | -- | -- | -- | -- |
-| SSYR2 | y | syr2(trans,uplo,a,x,y,A) | X | X | X | X | -- | -- |
-| SSPR2 | y | -- | -- | -- | -- | -- | -- | -- |
+| BLAS Call | Kokkos Kernels Call | Reference | TPL BLAS | TPL CUBLAS | TPL ROCBLAS | TPL oneMKL | Complex Special |
+| -- | -- | -- | -- | -- | -- | -- | -- |
+| SGEMV | [gemv(trans,a,A,x,b,y)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-2%3A%3Agemv) | X | X | X | X | X | N/A |
+| SGBMV | -- | -- | -- | -- | -- | -- | -- |
+| SSYMV | -- | -- | -- | -- | -- | -- | -- |
+| SSBMV | -- | -- | -- | -- | -- | -- | -- |
+| SSPMV | -- | -- | -- | -- | -- | -- | -- |
+| STRMV | [trmm(side,uplo,trans,diag,alpha,A,B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrmm) | X | X | X | -- | -- | -- |
+| STBMV | -- | -- | -- | -- | -- | -- | -- |
+| STPMV | -- | -- | -- | -- | -- | -- | -- |
+| STRSV | [trsm(side,uplo,trans,diag,alpha,A,B)](https://github.com/kokkos/kokkos-kernels/wiki/BLAS-3%3A%3Atrsm) | X | X | X | -- | -- | -- |
+| STBSV | -- | -- | -- | -- | -- | -- | -- |
+| STPSV | -- | -- | -- | -- | -- | -- | -- |
+| SGER | ger(trans,a,x,y,A) | X | X | X | X | -- | NC |
+| CGERU | ger(trans,a,x,y,A) | X | X | X | X | -- | OC |
+| CGERC | ger(trans,a,x,y,A) | X | X | X | X | -- | OC |
+| SSYR | syr(trans,uplo,a,x,A) | X | X | X | X | -- | -- |
+| SSPR | -- | -- | -- | -- | -- | -- | -- |
+| SSYR2 | syr2(trans,uplo,a,x,y,A) | X | X | X | X | -- | -- |
+| SSPR2 | -- | -- | -- | -- | -- | -- | -- |
 
 ### BLAS 3
 
