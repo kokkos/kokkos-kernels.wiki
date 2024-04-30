@@ -160,12 +160,12 @@ To run a specific test in the executable use the `--gtest_filter` flag:
   * Default: ALL
   * Valid: BATCHED BLAS LAPACK GRAPH SPARSE ALL
 * `KokkosKernels_ENABLE_ALL_COMPONENTS`: BOOL
-* `KokkosKernels_ENABLE_BATCHED`: BOOL
-* `KokkosKernels_ENABLE_BLAS`: BOOL
-* `KokkosKernels_ENABLE_LAPACK`: BOOL
-* `KokkosKernels_ENABLE_SPARSE`: BOOL
-* `KokkosKernels_ENABLE_GRAPH`: BOOL
-* `KokkosKernels_ENABLE_ODE`: BOOL
+* `KokkosKernels_ENABLE_COMPONENT_BATCHED`: BOOL
+* `KokkosKernels_ENABLE_COMPONENT_BLAS`: BOOL
+* `KokkosKernels_ENABLE_COMPONENT_LAPACK`: BOOL
+* `KokkosKernels_ENABLE_COMPONENT_SPARSE`: BOOL
+* `KokkosKernels_ENABLE_COMPONENT_GRAPH`: BOOL
+* `KokkosKernels_ENABLE_COMPONENT_ODE`: BOOL
 
 ### ETI Options
 
