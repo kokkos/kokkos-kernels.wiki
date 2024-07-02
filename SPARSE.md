@@ -26,12 +26,23 @@ Functions in this category are the equivalent of standard SPARSE-3 type function
 * [[spadd|SPARSE-3::spadd]] Matrix Matrix Addition - symbolic and numeric phases
 * [[spgemm|SPARSE-3::spgemm]] Matrix Matrix Multiplication - symbolic and numeric phases
 
-# SPARSE Extra Kernels
+# SPARSE Solvers and Preconditioners
 
-Functions in this category are extra SPARSE type functions.
+Functions in this category are SPARSE solvers preconditioners type functions.
 
 ## Functions: 
+* [[gmres|]] Iterative linear solver for positive definite systems of equations
 * [[gauss_seidel|SPARSE::gauss_seidel]] Iterative method to solve `A*x=b`
 * [[spiluk|SPARSE::spiluk]] Incomplete LU factorization ILU(k) - symbolic and numeric phases
 * [[par_ilut|SPARSE::par_ilut]] A Parallel threshold incomplete LU factorization - symbolic and numeric phases
+
+# SPARSE Extra Kernels
+
+Functions in this category are Extra SPARSE used for convenience while writing algorithms
+
+## Functions:
+* [[SortCrs|]] Sorts and merge the entries in a Crs Matrix such that column indices are strictly increasing within each row
+* [[coo2crs|]] Converts a coo matrix into a Crs Matrix
+* [[getDiagCopy|]] Extract a copy of the diagonal of a Crs Matrix
+* [[findRelOffset|]] Extract the indices of diagonal entires of a Crs Matrix
 
