@@ -17,7 +17,7 @@
   * ### **[[SPARSE-1|SPARSE#sparse-1-kernels]]**
   * ### **[[SPARSE-2|SPARSE#sparse-2-kernels]]**
   * ### **[[SPARSE-3|SPARSE#sparse-3-kernels]]**
-  * ### **[[Sparse solvers|]]**
+  * ### **[[Sparse solvers|SPARSE#sparse-solvers-and-preconditioners]]**
   * ### **[[Additonal Kernels|SPARSE#sparse-extra-kernels]]**
 * ## **[[GRAPH|GRAPH]]**
   * ### **[[Graph Coloring (Distance-1)|Graph-Coloring]]**
