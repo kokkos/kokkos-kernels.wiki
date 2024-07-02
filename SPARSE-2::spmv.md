@@ -120,6 +120,8 @@ spmv(const ExecutionSpace& space,
     - with different x/y arguments, even if the numbers of columns has changed
     - with different mode arguments
 
+## TPL support
+
 ## Example
 
 example source location: `example/wiki/sparse/KokkosSparse_wiki_spmv.cpp`
