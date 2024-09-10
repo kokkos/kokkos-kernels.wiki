@@ -55,7 +55,15 @@ When satisfied your code is ready to be considered for the kokkos-kernels repo, 
 
    In the case of a long and messy commit history please squash commits using a `git rebase`. This may require a force push of the updated branch its github repository.
 
-3. Push the updated branch to Github
+3. Make sure your branch is formatted with `clang-format-16`:
+
+```bash
+cd your/kokkos-kernels/source/tree
+modified_files=$(git status -s | grep "^ M" | awk '{print $2}')
+podman run --rm -v "${PWD}":/src ghcr.io/cwpearson/clang-format-16:latest clang-format "$modified_files"
+```
+
+4. Push the updated branch to Github
 
 ```
    git checkout feature-branch
