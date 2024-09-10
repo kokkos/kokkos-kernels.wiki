@@ -58,7 +58,7 @@ When satisfied your code is ready to be considered for the kokkos-kernels repo, 
 3. Make sure your branch is formatted with `clang-format-16`:
 
 ```bash
-cd your/kokkos-kernels/source/tree
+cd <KOKKOSKERNELS_PATH>
 modified_files=$(git status -s | grep "^ M" | awk '{print $2}')
 podman run --rm -v "${PWD}":/src ghcr.io/cwpearson/clang-format-16:latest clang-format -i "$modified_files"
 ```
