@@ -60,7 +60,7 @@ When satisfied your code is ready to be considered for the kokkos-kernels repo, 
 ```bash
 cd your/kokkos-kernels/source/tree
 modified_files=$(git status -s | grep "^ M" | awk '{print $2}')
-podman run --rm -v "${PWD}":/src ghcr.io/cwpearson/clang-format-16:latest clang-format "$modified_files"
+podman run --rm -v "${PWD}":/src ghcr.io/cwpearson/clang-format-16:latest clang-format -i "$modified_files"
 ```
 
 4. Push the updated branch to Github
