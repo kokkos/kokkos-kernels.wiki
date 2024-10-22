@@ -59,7 +59,7 @@ When satisfied your code is ready to be considered for the kokkos-kernels repo, 
 
 ```bash
 cd <KOKKOSKERNELS_PATH>
-modified_files=$(git status -s | grep "^ M" | awk '{print $2}' | grep -E '\.(cpp|hpp|in)$')
+modified_files=$(git status -s | grep "^ M" | awk '{print $2}' | grep -E '\.(cpp|hpp)$')
 podman run --rm -v "${PWD}":/src ghcr.io/cwpearson/clang-format-16:latest clang-format -i $modified_files
 ```
 
