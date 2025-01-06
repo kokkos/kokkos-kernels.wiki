@@ -9,9 +9,9 @@ Computes the modified Givens rotation coefficients that zeroes out the second en
 | flag=-1.0 | flag= 0.0 | flag= 1.0 | flag=-2.0 |
 | ---------- | ---------- | ---------- | ---------- |
 | [h11  h12] | [1.0  h12] | [h11  1.0] | [1.0  0.0] |
-| [h21  h22] | [h21  1.0] | [-1.  h12] | [0.0  1.0] |
+| [h21  h22] | [h21  1.0] | [-1.  h22] | [0.0  1.0] |
 
-Note that the values -1.0, 0.0 and 1.0 implied by the flag are not stored in `params`.
+Note that the values -1.0, 0.0 and 1.0 implied by the flag are not stored explicitly in `params`.
 
 ## Interface
 ```c++
