@@ -1,5 +1,7 @@
 # KokkosKernels: Portable Math Kernels for HPC
 
+**Note: this wiki is deprecated. The [new one is available here on kokkos.org](https://kokkos.org/kokkos-kernels/docs/).**
+
 KokkosKernels provides math kernels for dense and sparse linear algebra as well 
 as graph computations. It has multiple aims:
 * Provide a portable Kokkos bases interface to BLAS, Sparse and Graph kernels 
